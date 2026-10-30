@@ -1,0 +1,72 @@
+# =============================================================
+# COMITÊ VELLUS — CONFIGURAÇÃO
+# Aqui ficam as REGRAS do comitê. Nenhum dado é digitado à mão:
+# empresas, fundamentos, médias históricas, Basileia e preços são buscados sozinhos.
+# Percentuais em decimal: 0.18 = 18%
+# =============================================================
+
+# Classificação (nota de 0 a 10)
+classificacao:
+  comprar: 7          # nota >= 7 -> COMPRAR (se passar nos vetos)
+  manter: 4           # nota 4 a 6,9 -> MANTER | abaixo de 4 -> SAIR/EVITAR
+  solidez_minima: 0.5 # VETO: para COMPRAR, o pilar Solidez precisa ter >= 50% dos pontos
+
+# VETO de liquidez: volume médio diário mínimo (R$) para poder ser COMPRAR
+liquidez_minima: 1000000
+
+# Pontuação: "absoluto" (só a régua abaixo), "relativo" (só a posição entre os pares)
+# ou "hibrido" (média das duas — recomendado)
+modo_pontuacao: hibrido
+minimo_pares_relativo: 5   # abaixo disso de empresas com dado, usa só a régua absoluta
+
+# Mínimo de indicadores com dado para dar nota
+minimo_indicadores: 4
+
+# CDI usado se o Banco Central não responder
+cdi_reserva: 0.14
+
+# -------------------------------------------------------------
+# INDICADORES POR SETOR — pilares: Qualidade, Solidez, Preço
+# maior/menor: limites [2 pts, 1 pt]
+# vs_media:    desvio contra a média de 5 anos (limite = 15%)
+# delta:       variação em 1 ano, em pontos percentuais (subir é bom)
+# variacao:    variação relativa em 1 ano (subir é ruim)
+# -------------------------------------------------------------
+setores:
+  bancos:
+    cvm_setor: "^bancos$"     # para descobrir bancos novos no cadastro da CVM
+    indicadores:
+      - {nome: "ROE 12m",                 pilar: Qualidade, campo: roe,                tipo: maior,    limites: [0.18, 0.14]}
+      - {nome: "ROE tendência (1 ano)",   pilar: Qualidade, campo: roe_tend,           tipo: delta,    faixa: 0.01}
+      - {nome: "Eficiência",              pilar: Qualidade, campo: eficiencia,         tipo: menor,    limites: [0.40, 0.50]}
+      - {nome: "Basileia",                pilar: Solidez,   campo: basileia,           tipo: maior,    limites: [0.14, 0.12]}
+      - {nome: "Capital Principal",       pilar: Solidez,   campo: capital_principal,  tipo: maior,    limites: [0.11, 0.09]}
+      - {nome: "Custo do crédito (tend.)",pilar: Solidez,   campo: custo_credito_tend, tipo: variacao, faixa: 0.05}
+      - {nome: "P/VP vs média 5a",        pilar: Preço,     campo: pvp,                tipo: vs_media, limite: 0.15}
+      - {nome: "Dividend yield 12m",      pilar: Preço,     campo: dy,                 tipo: maior,    limites: [0.07, 0.04]}
+
+  tecnologia:
+    cvm_setor: "comunica[cç][aã]o e inform[aá]tica"
+    indicadores:
+      - {nome: "Cresc. receita 12m",      pilar: Qualidade, campo: cresc_receita,      tipo: maior,    limites: [0.15, 0.08]}
+      - {nome: "Margem EBITDA",           pilar: Qualidade, campo: margem_ebitda,      tipo: maior,    limites: [0.20, 0.10]}
+      - {nome: "Margem tendência (1 ano)",pilar: Qualidade, campo: margem_tend,        tipo: delta,    faixa: 0.01}
+      - {nome: "ROIC",                    pilar: Qualidade, campo: roic,               tipo: maior,    limites: [0.15, 0.10]}
+      - {nome: "Dív. líq./EBITDA",        pilar: Solidez,   campo: div_ebitda,         tipo: menor,    limites: [1.0, 2.0]}
+      - {nome: "Cobertura de juros",      pilar: Solidez,   campo: cobertura_juros,    tipo: maior,    limites: [5.0, 2.0]}
+      - {nome: "Conversão de caixa",      pilar: Solidez,   campo: conversao_caixa,    tipo: maior,    limites: [0.80, 0.50]}
+      - {nome: "EV/EBITDA vs média 5a",   pilar: Preço,     campo: ev_ebitda,          tipo: vs_media, limite: 0.15}
+
+# -------------------------------------------------------------
+# ALERTAS DE SAÍDA AUTOMÁTICA (sobrepõem a nota)
+# Recuperação judicial é lida sozinha do cadastro da CVM.
+# -------------------------------------------------------------
+alertas:
+  basileia_minima: 0.115
+  cobertura_juros_minima: 1.5
+  div_ebitda_max_tech: 3.0
+  queda_dia_acao: 0.05
+  queda_dia_carteira: 0.03
+
+# Saúde do robô: avisa se um indicador tiver dado em menos de 60% das empresas
+cobertura_minima: 0.6

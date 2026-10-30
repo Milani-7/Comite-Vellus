@@ -1,0 +1,44 @@
+# Lê seus comandos do Telegram (/compra, /venda, /carteira...) de hora em hora, das 8h às 20h.
+name: Comandos Vellus
+
+on:
+  schedule:
+    - cron: "0 11-23 * * *"   # 11h-23h UTC = 8h-20h em Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vellus
+  cancel-in-progress: false
+
+jobs:
+  comandos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas requests
+      - name: Processar comandos
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python comandos.py
+      - name: Salvar carteira
+        run: |
+          git config user.name "Comitê Vellus"
+          git config user.email "actions@github.com"
+          git add dados/ || true
+          git diff --cached --quiet || git commit -m "Carteira atualizada pelo Telegram"
+          git pull --rebase --autostash || true
+          git push
+      - name: Avisar se falhou
+        if: failure()
+        run: |
+          curl -s -X POST "https://api.telegram.org/bot${{ secrets.TELEGRAM_TOKEN }}/sendMessage" \
+            -d chat_id="${{ secrets.TELEGRAM_CHAT_ID }}" \
+            -d text="❌ Não consegui processar seus comandos agora. Tento de novo na próxima hora."

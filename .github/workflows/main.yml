@@ -1,0 +1,67 @@
+name: Comitê Vellus diário
+
+on:
+  schedule:
+    - cron: "0 22 * * 1-5"
+    - cron: "0 12 1 * *"
+  workflow_dispatch:
+    inputs:
+      backtest:
+        description: "Rodar também o backtest de 5 anos?"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vellus
+  cancel-in-progress: false
+
+jobs:
+  comite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Cache dos arquivos da CVM e do Banco Central
+        uses: actions/cache@v4
+        with:
+          path: cache
+          key: vellus-cache-${{ github.run_id }}
+          restore-keys: vellus-cache-
+      - name: Instalar bibliotecas
+        run: pip install -r requirements.txt
+      - name: Rodar o comitê
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          BACKTEST: ${{ (github.event.schedule == '0 12 1 * *' || inputs.backtest) && '1' || '0' }}
+        run: python comite.py
+      - name: Salvar histórico no repositório
+        if: always()
+        run: |
+          git config user.name "Comitê Vellus"
+          git config user.email "actions@github.com"
+          git add dados/ || true
+          git diff --cached --quiet || git commit -m "Comitê $(date +%Y-%m-%d)"
+          git pull --rebase --autostash || true
+          git push || true
+      - name: Guardar o Excel do dia
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: comite-${{ github.run_id }}
+          path: saida/*.xlsx
+          retention-days: 90
+          if-no-files-found: ignore
+      - name: Avisar no Telegram se o robô quebrou
+        if: failure()
+        run: |
+          curl -s -X POST "https://api.telegram.org/bot${{ secrets.TELEGRAM_TOKEN }}/sendMessage" \
+            -d chat_id="${{ secrets.TELEGRAM_CHAT_ID }}" \
+            -d text="❌ O Comitê Vellus não terminou a execução de hoje. Veja: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

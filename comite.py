@@ -66,8 +66,11 @@ def montar_universo(cfg, saude, cad, mapa_tk):
         r = sit.loc[cnpj]
         return str(r["situacao"]), str(r["situacao_emissor"])
 
+    raiz2cnpj = {}
+    for tk, cn in tk2cnpj.items():
+        raiz2cnpj.setdefault(tk[:4], cn)
     for _, r in semente.iterrows():
-        cnpj = tk2cnpj.get(r["ticker"], "")
+        cnpj = tk2cnpj.get(r["ticker"]) or raiz2cnpj.get(r["ticker"][:4], "")
         s, se = situacao(cnpj)
         if s and s.upper() != "ATIVO":
             saude.aviso(f"{r['ticker']} saiu do universo: registro na CVM está '{s}'")
@@ -143,7 +146,15 @@ def coletar(cfg, saude, modo_demo, fazer_backtest):
             sem.append(e["ticker"])
     saude.fonte("Yahoo · preços", len(merc) > 0, f"{len(merc)}/{len(empresas)} ações")
     if sem and len(merc):  # se nenhuma veio, a falha da fonte já diz tudo
-        saude.aviso(f"Sem cotação hoje (pode ter saído da bolsa ou mudado de código): {', '.join(sem)}")
+        estado = ler_estado()
+        ja = set(estado.get("sem_cotacao", []))
+        novos = [t for t in sem if t not in ja]
+        if novos:
+            saude.aviso(f"Sem cotação (saiu da bolsa ou mudou de código; fica fora da análise): {', '.join(novos)}")
+        saude.detalhe(f"Sem cotação hoje: {', '.join(sem)}")
+        estado["sem_cotacao"] = sorted(set(sem))
+        DADOS.mkdir(exist_ok=True)
+        ESTADO.write_text(json.dumps(estado, indent=1))
 
     cnpjs = [e["cnpj"] for e in empresas if e["cnpj"]]
     fund = {}
@@ -205,13 +216,13 @@ def avaliar_setores(cfg, saude, d):
         for e in emps:
             f = d["fund"].get(e["cnpj"])
             if f is None:
-                saude.aviso(f"{e['ticker']}: sem demonstrações na CVM (CNPJ {'não encontrado' if not e['cnpj'] else e['cnpj']})")
+                saude.aviso(f"{e['ticker']}: sem demonstrações na CVM ({'CNPJ não encontrado' if not e['cnpj'] else 'CNPJ ' + e['cnpj']})")
             ind, avisos = analise.calcular(setor, f, d["merc"][e["ticker"]])
             if setor == "bancos":
                 cap = d["capital"].loc[e["cnpj"]].to_dict() if d["capital"] is not None and e["cnpj"] in d["capital"].index else None
                 analise.anexar_capital(ind, cap)
             for a in avisos:
-                saude.aviso(f"{e['ticker']}: {a}")
+                saude.detalhe(f"{e['ticker']}: {a}")
             inds[e["ticker"]] = ind
         pts = analise.pontuar_setor(inds, regras, cfg)
         linhas = []

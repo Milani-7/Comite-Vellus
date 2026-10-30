@@ -345,6 +345,9 @@ def series_trimestrais(linhas):
     out = pd.DataFrame(linhas_out)
     if not len(out):
         return out
+    for col in ("receita_q", "receita_interm_q"):  # receita trimestral nunca é negativa: é erro de dado
+        if col in out.columns:
+            out.loc[out[col] < 0, col] = float("nan")
     out = out[out["data"].dt.month.isin([3, 6, 9, 12])]
     return out.sort_values(["cnpj", "data"]).reset_index(drop=True)
 

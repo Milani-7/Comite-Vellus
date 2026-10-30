@@ -96,73 +96,103 @@ def _cadastro_individual(periodo):
             if b and str(b) not in ("nan", "None", "")}
 
 
-def _valores_capital(periodo):
-    """Relatório 5 (Informações de Capital) dos conglomerados prudenciais, com cache por trimestre."""
-    CACHE.mkdir(exist_ok=True)
-    arq = CACHE / f"ifdata_capital_{periodo}.csv"
-    if arq.exists():
-        return pd.read_csv(arq, dtype={"CodInst": str})
+def _baixar_odata(periodo, tipo, relatorio="5"):
+    """Baixa um relatório do IF.data. Tenta CSV e, se não vier, JSON. Devolve DataFrame (pode ser vazio)."""
     partes, skip, top = [], 0, 20000
     while True:
-        params = {"@AnoMes": str(periodo), "@TipoInstituicao": "1", "@Relatorio": "'5'",
-                  "$format": "text/csv", "$top": str(top), "$skip": str(skip)}
-        r = requests.get(ODATA, params=params, headers=HEADERS, timeout=180)
+        base = {"@AnoMes": str(periodo), "@TipoInstituicao": str(tipo), "@Relatorio": f"'{relatorio}'",
+                "$top": str(top), "$skip": str(skip)}
+        r = requests.get(ODATA, params={**base, "$format": "text/csv"},
+                         headers={**HEADERS, "Accept": "text/csv, application/json, */*"}, timeout=180)
         r.raise_for_status()
         txt = r.text.strip()
-        if not txt or "<!DOCTYPE" in txt[:100]:
-            break
-        df = pd.read_csv(io.StringIO(txt), dtype=str)
+        df = None
+        if txt and "<" not in txt[:20]:
+            try:
+                df = pd.read_csv(io.StringIO(txt), dtype=str)
+            except Exception:
+                df = None
+        if df is None or "Saldo" not in df.columns:  # plano B: JSON
+            rj = requests.get(ODATA, params={**base, "$format": "json"}, headers=HEADERS, timeout=180)
+            rj.raise_for_status()
+            df = pd.DataFrame(rj.json().get("value", [])).astype(str)
         if not len(df):
             break
         partes.append(df)
         if len(df) < top:
             break
         skip += top
-    if not partes:
-        return pd.DataFrame()
-    df = pd.concat(partes)
+    return pd.concat(partes) if partes else pd.DataFrame()
+
+
+def _valores_capital(periodo, tipo):
+    """Relatório 5 (Informações de Capital), com cache para trimestres antigos."""
+    CACHE.mkdir(exist_ok=True)
+    arq = CACHE / f"ifdata_capital_{periodo}_{tipo}.csv"
+    if arq.exists():
+        return pd.read_csv(arq, dtype={"CodInst": str})
+    df = _baixar_odata(periodo, tipo)
+    if not len(df):
+        return pd.DataFrame(columns=["CodInst", "indicador", "valor"])
+    faltando = {"CodInst", "NomeColuna", "Saldo"} - set(df.columns)
+    if faltando:
+        raise KeyError(f"colunas {faltando} (vieram {list(df.columns)[:10]})")
     nome = df["NomeColuna"].fillna("").str.replace(r"\s+", " ", regex=True).str.lower()
     df["indicador"] = None
     df.loc[nome.str.contains(r"[ií]ndice de basileia"), "indicador"] = "basileia"
     df.loc[nome.str.contains(r"[ií]ndice de capital principal"), "indicador"] = "capital_principal"
     df = df.dropna(subset=["indicador"])
     df["valor"] = pd.to_numeric(df["Saldo"].str.replace(",", ".", regex=False), errors="coerce")
+    df["CodInst"] = df["CodInst"].astype(str).str.strip()
     df = df[["CodInst", "indicador", "valor"]]
-    if periodo not in _trimestres_recentes(2):  # trimestres antigos não mudam mais: guarda
+    if periodo not in _trimestres_recentes(2):
         df.to_csv(arq, index=False)
     return df
 
 
 def capital_bancos(cnpjs, n_trimestres=1, saude=None):
     """Basileia e Capital Principal por banco (CNPJ de 14 dígitos), nos trimestres mais recentes.
+    Procura 1º no conglomerado prudencial do banco; se não achar, na instituição individual (CNPJ raiz).
     Devolve DataFrame: cnpj, periodo, basileia, capital_principal."""
-    linhas = []
-    periodos = periodos_disponiveis()
-    achados = 0
-    for p in periodos:
+    linhas, erros, achados = [], [], 0
+    for p in periodos_disponiveis():
         if achados >= n_trimestres:
             break
         try:
-            vals = _valores_capital(p)
-        except Exception:
-            continue
-        if not len(vals):
-            continue
-        try:
             conglo = _cadastro_individual(p)
-        except Exception:
+        except Exception as e:
             conglo = {}
+            erros.append(f"{p} cadastro: {resumir(e)}")
+        tabelas = {}
+        for tipo in (1, 3):
+            try:
+                v = _valores_capital(p, tipo)
+                if len(v):
+                    tabelas[tipo] = v.pivot_table(index="CodInst", columns="indicador", values="valor", aggfunc="first")
+            except Exception as e:
+                erros.append(f"{p} tipo {tipo}: {resumir(e)}")
+        if not tabelas:
+            continue
         achados += 1
-        piv = vals.pivot_table(index="CodInst", columns="indicador", values="valor", aggfunc="first")
         for cnpj in cnpjs:
             raiz = str(cnpj)[:8]
-            for cod in (conglo.get(raiz), raiz):  # 1º o conglomerado; 2º a própria instituição
-                if cod and cod in piv.index:
+            for tipo, cod in ((1, conglo.get(raiz)), (3, raiz), (1, raiz)):
+                piv = tabelas.get(tipo)
+                if cod and piv is not None and cod in piv.index:
                     linhas.append({"cnpj": cnpj, "periodo": p, **piv.loc[cod].to_dict()})
                     break
     df = pd.DataFrame(linhas)
     if saude is not None:
-        saude.fonte("Banco Central · IF.data", len(df) > 0,
-                    f"{df['cnpj'].nunique() if len(df) else 0}/{len(cnpjs)} bancos com Basileia"
-                    + (f" (data-base {df['periodo'].max()})" if len(df) else ""))
+        n = df["cnpj"].nunique() if len(df) else 0
+        det = f"{n}/{len(cnpjs)} bancos com Basileia" + (f" (data-base {df['periodo'].max()})" if len(df) else "")
+        if erros:
+            det += " · erros: " + " | ".join(erros[:4])
+        saude.fonte("Banco Central · IF.data", n > 0, det)
     return df
+
+
+def resumir(e):
+    resp = getattr(e, "response", None)
+    if resp is not None and getattr(resp, "status_code", None):
+        return f"HTTP {resp.status_code}"
+    return f"{e.__class__.__name__}: {str(e)[:90]}"

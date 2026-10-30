@@ -25,7 +25,8 @@ class Saude:
     def __init__(self):
         self.fontes = {}       # nome -> (ok, detalhe)
         self.cobertura = {}    # (setor, indicador) -> [com dado, total]
-        self.avisos = []       # avisos livres (ex.: divergência de dados)
+        self.avisos = []       # vão para o Telegram
+        self.detalhes = []     # só para a aba Saúde do Excel
 
     def fonte(self, nome, ok, detalhe=""):
         self.fontes[nome] = (bool(ok), detalhe)
@@ -45,6 +46,10 @@ class Saude:
         if texto not in self.avisos:
             self.avisos.append(texto)
 
+    def detalhe(self, texto):
+        if texto not in self.detalhes:
+            self.detalhes.append(texto)
+
     def problemas(self, cobertura_minima=0.6):
         """Lista o que merece atenção: fontes com falha e indicadores com pouca cobertura."""
         lista = [f"Fonte com falha: {n} ({d})" for n, (ok, d) in self.fontes.items() if not ok]
@@ -59,4 +64,5 @@ class Saude:
         linhas += [{"Tipo": "Cobertura", "Item": f"{s.capitalize()} · {i}", "Status": f"{c}/{t}",
                     "Detalhe": f"{c / t:.0%}" if t else "-"} for (s, i), (c, t) in self.cobertura.items()]
         linhas += [{"Tipo": "Aviso", "Item": a, "Status": "", "Detalhe": ""} for a in self.avisos]
+        linhas += [{"Tipo": "Detalhe", "Item": a, "Status": "", "Detalhe": ""} for a in self.detalhes]
         return linhas

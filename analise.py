@@ -81,7 +81,8 @@ def _metricas_trimestre(setor, f, i):
         caixa = _soma(_v(f, "caixa", i), _v(f, "aplic_cp", i)) or 0.0
         r.update(receita=receita, ebit=ebit, ebitda=ebitda, divida=divida, caixa=caixa)
         r["margem_ebitda"] = _div(ebitda, receita)
-        cap_inv = (pl or 0) + divida - caixa
+        # Capital investido = PL + dívida líquida; com muito caixa, usa no mínimo metade do PL
+        cap_inv = max((pl or 0) + divida - caixa, 0.5 * (pl or 0))
         r["roic"] = ebit * (1 - ALIQUOTA_IR) / cap_inv if ebit is not None and cap_inv > 0 else None
         if ebitda is not None:
             r["div_ebitda"] = (divida - caixa) / ebitda if ebitda > 0 else 99.0

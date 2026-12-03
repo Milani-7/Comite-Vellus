@@ -1,8 +1,8 @@
-name: Comitê Vellus diário
+name: Comitê Vellus (a cada 6 horas)
 
 on:
   schedule:
-    - cron: "0 22 * * 1-5"
+    - cron: "0 */6 * * *"   # a cada 6 horas: 21h, 03h, 09h e 15h de Brasília
     - cron: "0 12 1 * *"
   workflow_dispatch:
     inputs:

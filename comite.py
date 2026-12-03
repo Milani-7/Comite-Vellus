@@ -486,6 +486,8 @@ def rodar(modo_demo=False, fazer_backtest=False):
     print("\n" + re.sub(r"<[^>]+>", "", texto))
     if mensageria.enviar(texto):
         mensageria.enviar_arquivo(arq, "Relatório completo do Comitê Vellus")
+    elif mensageria.configurado():
+        print("::warning::Telegram recusou a mensagem. Confira o segredo TELEGRAM_TOKEN (token revogado ou errado).")
     if not modo_demo:
         DADOS.mkdir(exist_ok=True)
         estado = ler_estado()

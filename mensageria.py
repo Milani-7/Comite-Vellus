@@ -45,6 +45,8 @@ def enviar(texto, html=True):
         if r.status_code != 200 and html:  # se o HTML der problema, manda como texto puro
             dados.pop("parse_mode")
             r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage", data=dados, timeout=30)
+        if r.status_code != 200:
+            print(f"Telegram respondeu {r.status_code}: {r.text[:200]}")
         ok &= r.status_code == 200
     return ok
 

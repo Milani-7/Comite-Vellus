@@ -1,37 +1,29 @@
-ticker,setor,empresa,observacao
-ITUB4,bancos,Itaú Unibanco,
-BBDC4,bancos,Bradesco,
-BBAS3,bancos,Banco do Brasil,
-SANB11,bancos,Santander Brasil,
-BPAC11,bancos,BTG Pactual,
-BNBR3,bancos,Banco do Nordeste,
-BMEB4,bancos,Banco Mercantil do Brasil,
-BRSR6,bancos,Banrisul,
-ABCB4,bancos,ABC Brasil,
-BAZA3,bancos,Banco da Amazônia,
-BMGB4,bancos,Banco BMG,
-BEES3,bancos,Banestes,
-PINE4,bancos,Banco Pine,
-BRBI11,bancos,BR Partners,banco de investimento
-BSLI3,bancos,BRB Banco de Brasília,
-BGIP4,bancos,Banese,
-BPAN4,bancos,Banco Pan,verificar se segue listado
-BRIV4,bancos,Banco Alfa,verificar se segue listado
-BPAR3,bancos,Banpará,verificar se segue listado
-BMIN4,bancos,Banco Mercantil de Investimentos,verificar se segue listado
-TOTS3,tecnologia,TOTVS,programas e serviços
-LWSA3,tecnologia,Locaweb,programas e serviços
-BMOB3,tecnologia,Bemobi,programas e serviços
-CASH3,tecnologia,Méliuz,programas e serviços
-NGRD3,tecnologia,Neogrid,programas e serviços
-PDTC3,tecnologia,Padtec,programas e serviços
-IFCM3,tecnologia,Infracommerce,programas e serviços
-ENJU3,tecnologia,Enjoei,programas e serviços
-QUSW3,tecnologia,Quality Software,programas e serviços
-BRQB3,tecnologia,BRQ,programas e serviços
-LVTC3,tecnologia,WDC Networks,programas e serviços
-TRAD3,tecnologia,TC (Traders Club),programas e serviços
-CSUD3,tecnologia,CSU Digital,programas e serviços
-INTB3,tecnologia,Intelbras,computadores e equipamentos
-POSI3,tecnologia,Positivo Tecnologia,computadores e equipamentos
-MLAS3,tecnologia,Grupo Multi (Multilaser),computadores e equipamentos
+ticker,setor,empresa,observacao,cnpj
+ITUB4,bancos,Itaú Unibanco,,
+BBDC4,bancos,Bradesco,,
+BBAS3,bancos,Banco do Brasil,,
+SANB11,bancos,Santander Brasil,,
+BPAC11,bancos,BTG Pactual,,30306294000145
+BNBR3,bancos,Banco do Nordeste,,
+BMEB4,bancos,Banco Mercantil do Brasil,,
+BRSR6,bancos,Banrisul,,
+ABCB4,bancos,ABC Brasil,,
+BAZA3,bancos,Banco da Amazônia,,
+BMGB4,bancos,Banco BMG,,
+BEES3,bancos,Banestes,,
+PINE4,bancos,Banco Pine,,
+BRBI11,bancos,BR Partners,banco de investimento,
+BGIP4,bancos,Banese,,
+BPAR3,bancos,Banpará,verificar se segue listado,
+BMIN4,bancos,Banco Mercantil de Investimentos,verificar se segue listado,
+TOTS3,tecnologia,TOTVS,programas e serviços,
+LWSA3,tecnologia,Locaweb,programas e serviços,
+BMOB3,tecnologia,Bemobi,programas e serviços,
+CASH3,tecnologia,Méliuz,programas e serviços,
+PDTC3,tecnologia,Padtec,programas e serviços,
+IFCM3,tecnologia,Infracommerce,programas e serviços,
+ENJU3,tecnologia,Enjoei,programas e serviços,
+CSUD3,tecnologia,CSU Digital,programas e serviços,
+INTB3,tecnologia,Intelbras,computadores e equipamentos,
+POSI3,tecnologia,Positivo Tecnologia,computadores e equipamentos,
+MLAS3,tecnologia,Grupo Multi (Multilaser),computadores e equipamentos,

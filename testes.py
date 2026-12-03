@@ -104,7 +104,7 @@ def teste_ifdata():
         if "relatorios" in url:
             return R(js=[{"dt": 202606}, {"dt": 202603}])
         if "arquivos" in url:
-            return R(js=[{"c0": "60701190", "c12": "C0080099"}])
+            return R(js=[{"c0": "60701190", "c15": "C0080099"}])
         return R(txt=csv)
 
     with mock.patch.object(fontes_bcb.requests, "get", side_effect=falso_get), \

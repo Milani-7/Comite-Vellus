@@ -75,12 +75,11 @@ def periodos_disponiveis():
     try:
         r = requests.get(f"{REST}/relatorios", headers=HEADERS, timeout=30)
         r.raise_for_status()
-        ps = sorted({int(x["dt"]) for x in r.json() if str(x.get("dt", "")).isdigit()}, reverse=True)
-        if ps:
-            return ps
+        ps = {int(x["dt"]) for x in r.json() if str(x.get("dt", "")).isdigit()}
     except Exception:
-        pass
-    return _trimestres_recentes(12)  # plano B: tenta os últimos trimestres
+        ps = set()
+    # A lista do BC não mostra as datas-base de 2025 em diante (ficam em outra pasta): soma os trimestres recentes
+    return sorted(ps | set(_trimestres_recentes(8)), reverse=True)
 
 
 def _cadastro_individual(periodo):
@@ -92,7 +91,8 @@ def _cadastro_individual(periodo):
     df = pd.DataFrame(r.json())
     if not len(df) or "c0" not in df.columns:
         return {}
-    return {str(a).zfill(8): str(b) for a, b in zip(df["c0"], df.get("c12", pd.Series(dtype=str)))
+    # c15 = código do conglomerado prudencial (ex.: C0080099); c12 é o segmento (S1..S5), não serve
+    return {str(a).zfill(8): str(b) for a, b in zip(df["c0"], df.get("c15", pd.Series(dtype=str)))
             if b and str(b) not in ("nan", "None", "")}
 
 
@@ -158,11 +158,6 @@ def capital_bancos(cnpjs, n_trimestres=1, saude=None):
     for p in periodos_disponiveis():
         if achados >= n_trimestres:
             break
-        try:
-            conglo = _cadastro_individual(p)
-        except Exception as e:
-            conglo = {}
-            erros.append(f"{p} cadastro: {resumir(e)}")
         tabelas = {}
         for tipo in (1, 3):
             try:
@@ -172,7 +167,12 @@ def capital_bancos(cnpjs, n_trimestres=1, saude=None):
             except Exception as e:
                 erros.append(f"{p} tipo {tipo}: {resumir(e)}")
         if not tabelas:
-            continue
+            continue  # data-base ainda não publicada
+        try:
+            conglo = _cadastro_individual(p)
+        except Exception as e:
+            conglo = {}
+            erros.append(f"{p} cadastro: {resumir(e)}")
         achados += 1
         for cnpj in cnpjs:
             raiz = str(cnpj)[:8]

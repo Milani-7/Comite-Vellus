@@ -70,7 +70,8 @@ def montar_universo(cfg, saude, cad, mapa_tk):
     for tk, cn in tk2cnpj.items():
         raiz2cnpj.setdefault(tk[:4], cn)
     for _, r in semente.iterrows():
-        cnpj = tk2cnpj.get(r["ticker"]) or raiz2cnpj.get(r["ticker"][:4], "")
+        cnpj = (r.get("cnpj", "").replace(".", "").replace("/", "").replace("-", "").strip()
+                or tk2cnpj.get(r["ticker"]) or raiz2cnpj.get(r["ticker"][:4], ""))
         s, se = situacao(cnpj)
         if s and s.upper() != "ATIVO":
             saude.aviso(f"{r['ticker']} saiu do universo: registro na CVM está '{s}'")

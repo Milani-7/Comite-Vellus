@@ -18,9 +18,15 @@ import pandas as pd
 from vellus.config import PASTA_DADOS
 
 
-def _chave(df: pd.DataFrame, colunas: list[str]) -> pd.Series:
-    """Texto único por linha a partir das colunas-chave (vazios viram '')."""
-    return df[colunas].map(lambda x: "" if pd.isna(x) else str(x)).agg("|".join, axis=1)
+def _so_novas(df: pd.DataFrame, arq: Path, chave: list[str]) -> pd.DataFrame:
+    """Linhas de `df` cuja chave ainda não existe no Parquet (anti-join no DuckDB; vazios contam como iguais)."""
+    con = duckdb.connect()
+    con.register("novo", df)
+    cond = " and ".join(f'n."{c}" is not distinct from a."{c}"' for c in chave)
+    return con.execute(
+        f"select n.* from novo n where not exists "
+        f"(select 1 from read_parquet('{arq.as_posix()}') a where {cond})"
+    ).df()
 
 
 class Armazem:
@@ -45,11 +51,10 @@ class Armazem:
         df = df.drop_duplicates(subset=chave, keep="last")
         arq = self.caminho(tabela)
         if arq.exists():
-            antigo = pd.read_parquet(arq)
-            novas = df[~_chave(df, chave).isin(set(_chave(antigo, chave)))]
+            novas = _so_novas(df, arq, chave)
             if not len(novas):
                 return 0
-            tudo = pd.concat([antigo, novas], ignore_index=True)
+            tudo = pd.concat([pd.read_parquet(arq), novas], ignore_index=True)
         else:
             novas = tudo = df
         tmp = arq.with_suffix(".tmp")

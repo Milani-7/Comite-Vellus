@@ -1,0 +1,134 @@
+{
+ "base": 48.9698558001486,
+ "preco": 56.95,
+ "ke_impl": 0.14262062071840886,
+ "testes": [
+  {
+   "nome": "Prêmio de risco (Ke)",
+   "delta": "±1 p.p.",
+   "mais": 41.7605153483237,
+   "menos": 58.7714148677572,
+   "impacto": 8.50544975971675,
+   "conf": "🔴",
+   "onde": "Valuation · Custo de capital"
+  },
+  {
+   "nome": "ROE de longo prazo (perpetuidade)",
+   "delta": "±2 p.p.",
+   "mais": 52.9111402491384,
+   "menos": 45.0285713511588,
+   "impacto": 3.941284448989798,
+   "conf": "🔴",
+   "onde": "Valuation · ROE de longo prazo (Base)"
+  },
+  {
+   "nome": "Alíquota de IR",
+   "delta": "±2 p.p.",
+   "mais": 47.7941967538553,
+   "menos": 50.1552630619218,
+   "impacto": 1.1805331540332489,
+   "conf": "🟡",
+   "onde": "Build Up · Alíquota"
+  },
+  {
+   "nome": "Crescimento da carteira Corporate",
+   "delta": "±2 p.p./ano",
+   "mais": 50.010993585301,
+   "menos": 48.0171943267209,
+   "impacto": 0.996899629290052,
+   "conf": "🟡",
+   "onde": "Build Up · Corporate Lending (Base)"
+  },
+  {
+   "nome": "Sales & Trading / PL",
+   "delta": "±1 p.p.",
+   "mais": 49.8997774894198,
+   "menos": 48.0563958590093,
+   "impacto": 0.921690815205249,
+   "conf": "🟡",
+   "onde": "Build Up · Sales & Trading"
+  },
+  {
+   "nome": "Despesas administrativas / receita",
+   "delta": "±1 p.p.",
+   "mais": 48.1937474272722,
+   "menos": 49.7501378320717,
+   "impacto": 0.7781952023997505,
+   "conf": "🟡",
+   "onde": "Build Up · Despesas"
+  },
+  {
+   "nome": "Payout",
+   "delta": "±10 p.p.",
+   "mais": 48.3069495464535,
+   "menos": 49.664815603398,
+   "impacto": 0.6789330284722475,
+   "conf": "🟡",
+   "onde": "Build Up · Payout"
+  },
+  {
+   "nome": "Margem do Corporate Lending",
+   "delta": "±0,2 p.p.",
+   "mais": 49.6486932157609,
+   "menos": 48.2910183845363,
+   "impacto": 0.6788374156122998,
+   "conf": "🟡",
+   "onde": "Build Up · Receita / carteira média"
+  },
+  {
+   "nome": "CDI médio",
+   "delta": "±1 p.p.",
+   "mais": 49.6476669742442,
+   "menos": 48.3008326100243,
+   "impacto": 0.6734171821099508,
+   "conf": "🟢",
+   "onde": "Build Up · CDI (Focus)"
+  },
+  {
+   "nome": "Crescimento da carteira Consumer",
+   "delta": "±2 p.p./ano",
+   "mais": 49.6135037337677,
+   "menos": 48.3807101971196,
+   "impacto": 0.6163967683240514,
+   "conf": "🟡",
+   "onde": "Build Up · Consumer Finance (Base)"
+  },
+  {
+   "nome": "Crescimento de Wealth Management",
+   "delta": "±2 p.p./ano",
+   "mais": 49.6137496873749,
+   "menos": 48.3838119546383,
+   "impacto": 0.6149688663683008,
+   "conf": "🟡",
+   "onde": "Build Up · Wealth (Base)"
+  },
+  {
+   "nome": "Crescimento de Investment Banking",
+   "delta": "±5 p.p./ano",
+   "mais": 49.4851180603014,
+   "menos": 48.5626218263175,
+   "impacto": 0.4612481169919498,
+   "conf": "🔴",
+   "onde": "Build Up · Investment Banking (Base)"
+  },
+  {
+   "nome": "Crescimento real de longo prazo (g)",
+   "delta": "±0,5 p.p.",
+   "mais": 49.3501196960998,
+   "menos": 48.6259589771935,
+   "impacto": 0.3620803594531523,
+   "conf": "🟡",
+   "onde": "Valuation · PIB longo prazo"
+  }
+ ],
+ "cenarios": {
+  "Base Case": 48.9698558001486,
+  "Upside Case": 58.321470817419,
+  "Downside Case": 38.4022671005834
+ },
+ "erros": [
+  "Histórico!C55=Error"
+ ],
+ "justo": 43.661915751664,
+ "ke": 0.163505525
+}

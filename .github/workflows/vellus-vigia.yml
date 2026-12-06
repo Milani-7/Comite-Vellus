@@ -1,0 +1,72 @@
+# Comitê Vellus v2 — vigia (leve, < 1 minuto de processamento): documentos novos na CVM, notícias, queda da carteira,
+# comandos do Telegram e alertas imediatos. Escreve SÓ o branch `vigia` (o comitê diário escreve o `data`).
+#
+# Horários em UTC (Brasília = UTC − 3); o GitHub pode atrasar 5–20 min e, em horários de pico, pular execuções.
+# Dias úteis 7h–22h a cada 30 min; fim de semana a cada 2 h. Agendamentos só disparam a partir do main.
+
+name: Vellus v2 · vigia
+
+on:
+  schedule:
+    - cron: "*/30 10-23 * * 1-5"   # 07h00–20h30 de Brasília, seg–sex
+    - cron: "0,30 0 * * 2-6"       # 21h00 e 21h30 de Brasília, seg–sex
+    - cron: "0 1 * * 2-6"          # 22h00 de Brasília, seg–sex
+    - cron: "0 */2 * * 0,6"        # fim de semana, a cada 2 h
+  workflow_dispatch:
+  push:
+    branches: [claude/serene-bohr-spq8jy]
+    paths: ["vellus/eventos/**", "vellus/carteira/**", "config/eventos.yaml", ".github/workflows/vellus-vigia.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vellus-vigia
+  cancel-in-progress: false
+
+jobs:
+  vigia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      VELLUS_DADOS: ${{ github.workspace }}/data-branch
+      VELLUS_VIGIA: ${{ github.workspace }}/vigia-branch
+      VELLUS_CACHE: ${{ github.workspace }}/cache
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      CARTEIRA_CHAVE: ${{ secrets.CARTEIRA_CHAVE }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Trazer só o necessário do branch data (universo e notas) e o branch vigia
+        run: |
+          URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          git clone --quiet --branch data --single-branch --depth 1 --filter=blob:none --no-checkout "$URL" data-branch
+          (cd data-branch && git sparse-checkout set --no-cone tratado/universo.parquet tratado/notas.parquet \
+             tratado/eventos_hist.parquet && git checkout --quiet data)
+          if git ls-remote --exit-code --heads origin vigia >/dev/null; then
+            git clone --quiet --branch vigia --single-branch --depth 1 "$URL" vigia-branch
+          else
+            mkdir vigia-branch
+          fi
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Instalar
+        run: uv sync --frozen
+
+      - name: Vigia
+        run: uv run vellus vigia ${{ github.event_name == 'push' && '--sem-envio' || '' }}
+
+      - name: Guardar no branch vigia
+        run: |
+          cd vigia-branch
+          rm -rf .git
+          git init --quiet -b vigia
+          git config user.name "Comitê Vellus"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit --quiet -m "Vigia $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
+          git push --force --quiet "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" vigia

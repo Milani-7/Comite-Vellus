@@ -209,9 +209,12 @@ def _mudanca_reapresentacao(arm: Armazem, cnpj: str, dt_refer: pd.Timestamp, ver
 def nota_eventos(arm: Armazem, data: pd.Timestamp, cnpjs: list[str], cfg: dict[str, Any]) -> dict[str, float]:
     """Pilar de eventos: 50 = neutro; cada evento classificado soma direção × materialidade, com meia-vida.
     Sem eventos classificados no período, a empresa fica sem nota no pilar (o peso vai para os outros)."""
-    if not arm.existe("eventos"):
+    from vellus.eventos.coleta import todos
+
+    ev = todos(arm)
+    if not len(ev):
         return {}
-    ev = arm.ate("eventos", data)
+    ev = ev[ev["data_divulgacao"] <= data + pd.Timedelta(hours=23, minutes=59)]  # inclui o que saiu ao longo do dia
     janela = cfg["eventos"].get("janela_dias", 90)
     meia_vida = cfg["eventos"].get("meia_vida_dias", 30)
     ev = ev[ev["cnpj"].isin(cnpjs) & (ev["data_divulgacao"] > data - pd.Timedelta(days=janela))
@@ -219,7 +222,8 @@ def nota_eventos(arm: Armazem, data: pd.Timestamp, cnpjs: list[str], cfg: dict[s
     out = {}
     for cnpj, g in ev.groupby("cnpj"):
         idade = (data - g["data_divulgacao"]).dt.days.clip(lower=0)
-        soma = float((g["direcao"] * g["materialidade"] * 0.5 ** (idade / meia_vida)).sum())
+        peso = np.where(g["fonte"] == "Google News", cfg["eventos"].get("peso_noticia", 0.5), 1.0)
+        soma = float((g["direcao"] * g["materialidade"] * peso * 0.5 ** (idade / meia_vida)).sum())
         out[cnpj] = float(np.clip(50 + 10 * soma, 0, 100))
     return out
 

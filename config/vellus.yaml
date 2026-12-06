@@ -186,9 +186,43 @@ filtros:
 eventos:
   janela_dias: 90                    # eventos que entram no pilar de eventos
   meia_vida_dias: 30                 # peso do evento cai pela metade a cada 30 dias
+  peso_noticia: 0.5                  # notícia pesa metade de um documento da CVM no pilar de eventos
   materialidade_alerta_carteira: 3
   materialidade_alerta_fora: 4
   queda_intradiaria_alerta: 0.05
+
+noticias:                            # Google News RSS (secundária; a CVM é a fonte primária)
+  janela_dias_vigia: 2
+  similaridade_duplicada: 0.6        # títulos com ≥ 60% das palavras em comum (ou 75% do título menor) = mesma notícia
+  apelidos:                          # como a imprensa chama a empresa (sem apelido: nome da CVM sem S.A.)
+    ITUB4: "Itaú Unibanco"
+    BBAS3: "Banco do Brasil"
+    BPAC11: "BTG Pactual"
+    BBDC4: "Bradesco"
+    SANB11: "Santander Brasil"
+    BRSR6: "Banrisul"
+    ABCB4: "ABC Brasil"
+    BMGB4: "Banco BMG"
+    PINE4: "Banco Pine"
+    BMEB4: "Mercantil do Brasil"
+    BAZA3: "Banco da Amazônia"
+    BEES3: "Banestes"
+    BGIP4: "Banese"
+    BNBR3: "Banco do Nordeste"
+    BMIN4: "Mercantil de Investimentos"
+    ITSA4: "Itaúsa"
+    BRBI11: "BR Partners"
+    RPAD5: "Alfa Holdings"
+    ARND3: "Arandu"
+    AXIA3: "Axia Energia"
+    CPLE3: "Copel"
+    ISAE4: "ISA Energia"
+    CMIG4: "Cemig"
+    TAEE11: "Taesa"
+    CPFE3: "CPFL"
+    EGIE3: "Engie Brasil"
+    ALUP11: "Alupar"
+    AFLT3: "Afluente"
 
 carteira:
   fonte: telegram                    # /compra e /venda; guardada CRIPTOGRAFADA no branch data
@@ -198,3 +232,13 @@ carteira:
 saidas:
   dossie_top_n: 5
   excel: true
+
+# -------------------------------------------------------------
+# BACKTEST point-in-time (sábado, incremental)
+# -------------------------------------------------------------
+backtest:
+  inicio: "2019-06-28"               # 1º fim de mês avaliado: IF.data começa em 12/2016 e o ROE 12m precisa de 2 anos
+  meses_por_rodada: 24               # quantos fins de mês novos o sábado calcula (o resto fica para a próxima)
+  top_k: 6                           # carteira simulada: as K melhores do ranking, pesos iguais
+  custo_por_lado: 0.001              # corretagem + emolumentos + spread, por compra ou venda
+  fracao_treino: 0.6                 # primeiros 60% dos meses = treino; o resto = teste (nunca usado para ajustar)

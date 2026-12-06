@@ -120,12 +120,14 @@ def participacao_economica(acion: pd.DataFrame, holding: str, empresa: str) -> f
     return sum(peso(i) for i in a.index[a["cnpj_acionista"] == holding])
 
 
-def calcular(data: str | dt.date | pd.Timestamp | None = None, arm: Armazem | None = None) -> Resultado:
+def calcular(data: str | dt.date | pd.Timestamp | None = None, arm: Armazem | None = None,
+             universo: pd.DataFrame | None = None) -> Resultado:
+    """`universo`: só no backtest (universo com deslistadas, para não ter viés de sobrevivência)."""
     cfg = carregar()
     arm = arm or Armazem()
     data = pd.Timestamp(data or dt.date.today()).normalize()
     alertas: list[str] = []
-    uni = universo_em(arm, data)
+    uni = universo if universo is not None else universo_em(arm, data)
     mkt = Mercado(arm, data, uni)
 
     # ---------------------------------------------------------------- macro
@@ -266,7 +268,8 @@ def calcular(data: str | dt.date | pd.Timestamp | None = None, arm: Armazem | No
         mapa = emp.set_index("cnpj")[c] if c in emp else None
         if mapa is not None:
             sel = lei["indicador"] == c
-            lei.loc[sel, "nivel"] = lei.loc[sel, "cnpj"].map(mapa)
+            if sel.any():
+                lei.loc[sel, "nivel"] = pd.to_numeric(lei.loc[sel, "cnpj"].map(mapa), errors="coerce").astype(float)
     # indicadores de mercado (sem histórico próprio): só nível e percentil entre pares
     merc_cols = ["liquidez_21d", "volatilidade_1a", "beta_1a", "retorno_1m", "retorno_3m", "retorno_12m",
                  "momentum_12_1", "momentum_rel_setor", "drawdown_52s", "dy_12m_liquido", "valor_mercado",

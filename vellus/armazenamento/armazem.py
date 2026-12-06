@@ -15,7 +15,10 @@ from pathlib import Path
 import duckdb
 import pandas as pd
 
-from vellus.config import PASTA_DADOS
+from vellus.config import PASTA_DADOS, PASTA_VIGIA
+
+# tabelas que só o vigia escreve (branch `vigia`); o resto é do comitê diário (branch `data`)
+TABELAS_VIGIA = {"eventos", "alertas_enviados", "alertas_pendentes", "vigia_execucoes", "carteira", "telegram"}
 
 
 def _so_novas(df: pd.DataFrame, arq: Path, chave: list[str]) -> pd.DataFrame:
@@ -30,12 +33,14 @@ def _so_novas(df: pd.DataFrame, arq: Path, chave: list[str]) -> pd.DataFrame:
 
 
 class Armazem:
-    def __init__(self, pasta: Path | None = None) -> None:
+    def __init__(self, pasta: Path | None = None, pasta_vigia: Path | None = None) -> None:
         self.pasta = Path(pasta or PASTA_DADOS) / "tratado"
+        self.pasta_vigia = Path(pasta_vigia or (Path(pasta) / "vigia" if pasta else PASTA_VIGIA)) / "tratado"
         self.pasta.mkdir(parents=True, exist_ok=True)
+        self.pasta_vigia.mkdir(parents=True, exist_ok=True)
 
     def caminho(self, tabela: str) -> Path:
-        return self.pasta / f"{tabela}.parquet"
+        return (self.pasta_vigia if tabela in TABELAS_VIGIA else self.pasta) / f"{tabela}.parquet"
 
     def existe(self, tabela: str) -> bool:
         return self.caminho(tabela).exists()
@@ -78,6 +83,6 @@ class Armazem:
 
     def sql(self, consulta: str, parametros: list | None = None) -> pd.DataFrame:
         con = duckdb.connect()
-        for arq in self.pasta.glob("*.parquet"):
+        for arq in [*self.pasta.glob("*.parquet"), *self.pasta_vigia.glob("*.parquet")]:
             con.execute(f"create view {arq.stem} as select * from read_parquet('{arq.as_posix()}')")
         return con.execute(consulta, parametros or []).df()

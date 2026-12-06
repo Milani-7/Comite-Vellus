@@ -1,0 +1,84 @@
+# =============================================================
+# COMITÊ VELLUS v2 — CLASSIFICAÇÃO DE EVENTOS POR REGRAS (sem LLM, custo zero)
+#
+# Cada documento da CVM (fato relevante, comunicado, aviso…) e cada notícia é lido como texto:
+# categoria + assunto + (para fatos relevantes e comunicados novos) as 2 primeiras páginas do PDF.
+# As expressões abaixo são regex em minúsculas e SEM acento (o texto é normalizado antes).
+# Nada aqui gera número: o resumo é o assunto escrito pela própria empresa, com o link.
+# =============================================================
+
+# materialidade inicial pela categoria do documento na CVM (1 = rotina, 5 = muda a tese)
+base_cvm:
+  "fato relevante": 3
+  "comunicado ao mercado": 2
+  "aviso aos acionistas": 2
+  "reuniao da administracao": 1
+  "assembleia": 1
+  "calendario de eventos corporativos": 1
+  "valores mobiliarios negociados e detidos": 1
+  "dados economico-financeiros": 2
+  "informacoes de companhias em recuperacao judicial ou extrajudicial": 4
+  "outros": 1
+base_noticia: 2
+max_noticia: 3          # notícia é secundária: sozinha nunca passa de 3
+
+# categorias na ordem de prioridade (a primeira que casar define a categoria);
+# ajuste = quanto soma à materialidade; horizonte = curto | estrutural
+categorias:
+  - nome: governança/controle
+    regex: "alienacao d[oe] controle|mudanca d[oe] controle|transferencia d[oe] controle|novo controlador|oferta publica de aquisicao|\\bopa\\b|acordo de acionistas|fechamento de capital|cancelamento de registro|privatiza|desestatiza|incorporacao de acoes"
+    ajuste: 2
+    horizonte: estrutural
+  - nome: jurídico
+    regex: "recuperacao judicial|recuperacao extrajudicial|falencia|intervencao|liquidacao extrajudicial|regime de administracao especial|\\braet\\b|operacao policial|busca e apreensao|denuncia|acao civil publica|investigacao|inquerito|processo administrativo sancionador|\\bpas\\b|multa|autuacao|auto de infracao|arbitragem|condenacao|decisao judicial|liminar"
+    ajuste: 1
+    horizonte: estrutural
+  - nome: dividendos/JCP
+    regex: "dividendo|juros sobre (?:o )?capital proprio|\\bjcp\\b|proventos|recompra de acoes|programa de recompra|acoes de (?:sua )?(?:propria )?emissao(?: da propria companhia)?|emissao da propria companhia|acoes em tesouraria|bonificacao|desdobramento|grupamento|reducao de capital|politica de distribuicao"
+    ajuste: 0
+    horizonte: curto
+  - nome: M&A
+    regex: "aquisicao|alienacao de participacao|venda de participacao|\\bfusao\\b|incorporacao|\\bcisao\\b|joint venture|combinacao de negocios|desinvestimento|compra de (?:carteira|participacao|ativos)|venda de (?:carteira|ativos)"
+    ajuste: 1
+    horizonte: estrutural
+  - nome: rating
+    regex: "rating|classificacao de risco|agencia de risco|moody|fitch|standard & poor|s&p global|perspectiva (?:negativa|positiva|estavel)"
+    ajuste: 0
+    horizonte: estrutural
+  - nome: leilão/projeto
+    regex: "leilao|\\blote\\b|certame|arrematou|vencedor|empreendimento|linha de transmissao|subestacao|entrada em operacao|energizacao|reforcos? e melhorias|licenca (?:previa|de instalacao|de operacao)|projeto(?! de lei)"
+    ajuste: 0
+    horizonte: estrutural
+  - nome: regulatório (BCB/ANEEL)
+    regex: "\\baneel\\b|banco central|\\bbacen\\b|\\bbcb\\b|conselho monetario|\\bcmn\\b|resolucao|revisao tarifaria|reajuste tarifario|receita anual permitida|\\brap\\b|\\brbse\\b|basileia|requerimento de capital|4\\.966|caducidade|prorrogacao (?:da|de) concess|renovacao (?:da|de) concess|regulat"
+    ajuste: 0
+    horizonte: estrutural
+  - nome: crédito/inadimplência
+    regex: "inadimpl|provisao para (?:creditos|perdas)|perda esperada|carteira de credito|risco de credito|cessao de credito|\\bnpl\\b|estagio 3|ativos problematicos|renegocia"
+    ajuste: 0
+    horizonte: curto
+  - nome: resultado/guidance
+    regex: "resultado|lucro|prejuizo|guidance|projec|estimativ|demonstracoes financeiras|\\bitr\\b|\\bdfp\\b|reapresenta|desempenho|release|teleconferencia|\\bebitda\\b|balanco"
+    ajuste: 0
+    horizonte: curto
+  - nome: macro/tributário
+    regex: "tributa|imposto|reforma tributaria|\\bir\\b sobre|aliquota|copom|selic|inflacao|\\bipca\\b|cambio|fiscal|medida provisoria|projeto de lei"
+    ajuste: 0
+    horizonte: estrutural
+  - nome: governança/controle
+    regex: "renuncia|eleicao|eleito|diretor|presidente|conselho de administracao|conselheiro|ceo|cfo|sucessao|remuneracao|estatuto"
+    ajuste: 0
+    horizonte: curto
+
+# documentos de rotina: materialidade fixa 1, direção neutra (a não ser que o texto tenha uma palavra forte)
+rotina: "aquisicao/alienacao de participacao acionaria|declaracao de (?:aquisicao|alienacao) de participacao|debentur|prospecto|nota promissoria|convocacao|edital de convocacao|ata da|mapa de voto|mapa sintetico|boletim de voto|calendario de eventos|valores mobiliarios negociados|apresentacao institucional|teleconferencia de resultados|regimento|codigo de conduta|politica de|relatorio de sustentabilidade|formulario de referencia"
+
+# palavras que puxam a direção (contadas no assunto com peso 2 e no texto com peso 1, até 3 vezes cada)
+negativas: "prejuizo|queda|\\bcai\\b|\\bcaem\\b|recua|despenc|tomba|encolhe|inadimplencia (?:sobe|aumenta|cresce|dispara)|reducao do lucro|rebaix|downgrade|perspectiva negativa|corte|suspensao|suspende|cancelamento|cancela|cancelou|interrup|intervencao|recuperacao judicial|falencia|liquidacao extrajudicial|multa|autuacao|auto de infracao|condenacao|investigacao|inquerito|operacao policial|busca e apreensao|renuncia|deterior|aumento da inadimpl|piora|impairment|baixa contabil|reapresentacao (?:das|de) (?:demonstracoes|informacoes)|ressalva|perda|caducidade|atraso|adiamento|nao pagamento|default|vencimento antecipado|waiver|rescisao|contingencia|desenquadramento|reducao de dividendo|reducao dos dividendos|revisao para baixo"
+positivas: "recorde|\\bvence\\b|venceu|aumento do lucro|lucro (?:sobe|cresce|avanca|salta|dispara)|supera (?:as )?(?:estimativas|projecoes|expectativas)|crescimento|elevacao do rating|upgrade|perspectiva positiva|eleva(?:cao|do|da)? (?:o|a)? ?(?:rating|guidance|dividendo|payout)|aprovacao|aprovado|aprovou|vencedor|arrematou|conquista|recompra|dividendos? (?:intermediarios|intercalares|extraordinarios|adicionais)|juros sobre (?:o )?capital proprio|bonificacao|reajuste positivo|aumento da rap|entrada em operacao|energizacao|conclusao|concluiu|acordo|sinergia|desalavanc"
+# documentos de base 1 (assembleia, reunião) ficam no máximo em 2, a não ser com termo forte ≥ 2
+teto_base_baixa: 2
+# termos que, sozinhos, elevam a materialidade (independente da categoria)
+fortes:
+  "recuperacao judicial|falencia|intervencao|liquidacao extrajudicial|alienacao d[oe] controle|transferencia d[oe] controle|oferta publica de aquisicao|fechamento de capital|vencimento antecipado|default|caducidade|operacao policial|reapresentacao (?:das|de) (?:demonstracoes|informacoes trimestrais|itr|dfp)": 2
+  "rebaix|downgrade|corte|suspensao|reducao de dividendo|impairment|guidance|renuncia (?:do|da) (?:presidente|ceo|diretor presidente)": 1

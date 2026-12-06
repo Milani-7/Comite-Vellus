@@ -106,14 +106,22 @@ def _ranking(w: pd.ExcelWriter, n: Notas) -> None:
     ws.auto_filter.ref = ws.dimensions
 
 
-def exportar(res: Resultado, notas: Notas | None = None, pasta: Path | None = None) -> Path:
+def exportar(res: Resultado, notas: Notas | None = None, pasta: Path | None = None,
+             extras: dict[str, pd.DataFrame] | None = None, monitor: Any = None, nome: str | None = None) -> Path:
+    """Excel do comitê. `extras`: abas adicionais (Eventos, Calendário, Resultados). `monitor`: abas da carteira —
+    SÓ na cópia privada enviada pelo Telegram (o repositório é público)."""
     pasta = pasta or RAIZ / "saida"
     pasta.mkdir(parents=True, exist_ok=True)
-    arq = pasta / f"comite_{res.data:%Y-%m-%d}.xlsx"
+    arq = pasta / (nome or f"comite_{res.data:%Y-%m-%d}.xlsx")
     emp = res.empresas
     with pd.ExcelWriter(arq, engine="openpyxl") as w:
+        if monitor is not None and len(monitor.posicoes):
+            _carteira(w, monitor)
         if notas is not None:
             _ranking(w, notas)
+        for nome_aba, df in (extras or {}).items():
+            if df is not None and len(df):
+                _aba(w, nome_aba, df, {})
         # Macro: foto do dia + histórico de 36 meses
         m = res.macro
         foto = pd.DataFrame([{"Indicador": k, "Valor": v} for k, v in m.items() if k != "data"])
@@ -182,6 +190,36 @@ def exportar(res: Resultado, notas: Notas | None = None, pasta: Path | None = No
         for j in range(3, 7):
             ws.column_dimensions[get_column_letter(j)].width = 16
     return arq
+
+
+def _carteira(w: pd.ExcelWriter, m: Any) -> None:
+    p = m.posicoes.rename(columns={"ticker": "Ticker", "setor": "Setor", "quantidade": "Quantidade (base de hoje)",
+                                   "preco_medio": "Preço médio", "preco": "Preço", "valor": "Valor (R$)",
+                                   "peso": "Peso", "resultado_pct": "Resultado (preço)", "resultado_rs":
+                                   "Resultado (R$)", "proventos_recebidos": "Proventos recebidos (R$)",
+                                   "nota": "Nota", "quadrante": "Quadrante", "status": "Status",
+                                   "motivos": "Por quê", "tese": "Tese"})
+    _aba(w, "Carteira", p, {"Peso": "pct", "Resultado (preço)": "pct", "Nota": "num0", "Preço": "num",
+                            "Preço médio": "num", "Valor (R$)": "num", "Resultado (R$)": "num",
+                            "Proventos recebidos (R$)": "num"})
+    ws = w.sheets["Carteira"]
+    lin = len(p) + 3
+    for k, v in m.totais.items():
+        ws.cell(row=lin, column=1).value, ws.cell(row=lin, column=2).value = k, v
+        lin += 1
+    d = m.desempenho.rename(columns={"periodo": "Período", "carteira": "Carteira", "cdi_liquido": "CDI líquido",
+                                     "ibovespa": "Ibovespa", "setor": "Setor"})
+    _aba(w, "Desempenho", d, {c: "pct" for c in ["Carteira", "CDI líquido", "Ibovespa", "Setor"]})
+    ws = w.sheets["Desempenho"]
+    a = m.atribuicao.rename(columns={"ticker": "Ticker", "preco_rs": "Preço (R$)", "proventos_rs": "Proventos (R$)",
+                                     "total_rs": "Total (R$)"})
+    a.to_excel(w, sheet_name="Desempenho", index=False, startrow=len(d) + 3)
+    extra = [("Gatilhos", m.gatilhos), ("Política e trocas", pd.DataFrame(
+        {"Item": [*m.politica, *m.trocas] or ["nada fora da política; nenhuma troca sugerida"]}))]
+    for nome, df in extra:
+        if len(df):
+            _aba(w, nome, df, {})
+            w.sheets[nome].column_dimensions["A"].width = 100 if nome != "Gatilhos" else 12
 
 
 def resumo_texto(res: Resultado) -> str:

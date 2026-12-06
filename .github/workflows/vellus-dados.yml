@@ -1,19 +1,24 @@
-# Comitê Vellus v2 — dados e indicadores: verifica as fontes, baixa o histórico, calcula os indicadores
-# (point-in-time), gera o Excel e guarda tudo no branch `data`.
-# Roda ao enviar código novo para o branch de desenvolvimento ou manualmente (Actions → Run workflow).
+# Comitê Vellus v2 — comitê diário (dias úteis) e relatório de sábado.
+# Baixa os dados, calcula indicadores e notas (point-in-time), avalia a carteira, manda Telegram + Excel e guarda tudo
+# no branch `data`. Lê (sem escrever) o branch `vigia`, que é do vigia de 30 em 30 minutos.
+#
+# Horários em UTC (Brasília = UTC − 3). O GitHub pode atrasar o início em 5–20 minutos.
+# Agendamentos só disparam a partir do branch padrão (main).
 
-name: Vellus v2 · dados
+name: Vellus v2 · comitê
 
 on:
   schedule:
-    # comitê diário: dias úteis às 20h47 de Brasília (23h47 UTC). A B3 publica o arquivo de cotações do dia
-    # por volta das 20h20; o GitHub pode atrasar o início em 5–20 minutos.
-    - cron: "47 23 * * 1-5"
+    - cron: "47 23 * * 1-5"   # diário: 20h47 de Brasília (a B3 publica as cotações do dia ~20h20)
+    - cron: "17 12 * * 6"     # sábado 9h17 de Brasília: relatório da semana + backtest incremental
   workflow_dispatch:
     inputs:
-      anos:
-        description: "Anos de histórico"
-        default: "10"
+      modo:
+        description: "diario, semanal ou backtest"
+        default: "diario"
+      meses:
+        description: "backtest: quantos fins de mês calcular (vazio = padrão do YAML)"
+        default: ""
   push:
     branches: [claude/serene-bohr-spq8jy]
     paths: ["vellus/**", "config/**", ".github/workflows/vellus-dados.yml", "pyproject.toml"]
@@ -26,23 +31,30 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  dados:
+  comite:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 300
     env:
       VELLUS_DADOS: ${{ github.workspace }}/data-branch
+      VELLUS_VIGIA: ${{ github.workspace }}/vigia-branch
       VELLUS_CACHE: ${{ github.workspace }}/cache
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      CARTEIRA_CHAVE: ${{ secrets.CARTEIRA_CHAVE }}
+      MODO: ${{ github.event.schedule == '17 12 * * 6' && 'semanal' || inputs.modo || (github.event_name == 'push' && 'teste' || 'diario') }}
     steps:
       - uses: actions/checkout@v4
 
-      - name: Trazer o branch data (ou criar)
+      - name: Trazer os branches data e vigia
         run: |
           URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
-          if git ls-remote --exit-code --heads origin data >/dev/null; then
-            git clone --quiet --branch data --single-branch --depth 1 "$URL" data-branch
-          else
-            mkdir data-branch
-          fi
+          for b in data vigia; do
+            if git ls-remote --exit-code --heads origin $b >/dev/null; then
+              git clone --quiet --branch $b --single-branch --depth 1 "$URL" $b-branch
+            else
+              mkdir $b-branch
+            fi
+          done
 
       - uses: astral-sh/setup-uv@v6
         with:
@@ -61,35 +73,47 @@ jobs:
       - name: Testes
         run: uv run pytest -q
 
-      - name: Ingestão + verificação das fontes
-        run: uv run vellus fase1 --anos ${{ inputs.anos || '10' }}
+      - name: Verificar as fontes
+        if: env.MODO != 'backtest'
+        run: uv run vellus verificar-fontes
 
-      - name: Indicadores + Excel
-        run: uv run vellus indicadores
+      - name: Comitê (modo ${{ env.MODO }})
+        run: |
+          case "$MODO" in
+            diario)   uv run vellus diario ;;
+            semanal)  uv run vellus semanal ${{ inputs.meses && format('--meses {0}', inputs.meses) || '' }} ;;
+            backtest) uv run vellus backtest ${{ inputs.meses && format('--meses {0}', inputs.meses) || '' }} ;;
+            teste)    uv run vellus ingerir && uv run vellus indicadores ;;   # push de código: sem Telegram
+          esac
 
-      - name: Excel para download (Actions → esta execução → Artifacts)
+      - name: Excel e dossiês para download (sem a carteira; Actions → esta execução → Artifacts)
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: indicadores
-          path: saida/*.xlsx
+          name: comite
+          path: |
+            saida/*.xlsx
+            saida/dossies/
+            docs/BACKTEST.md
           if-no-files-found: warn
           retention-days: 30
 
       - name: Relatório no resumo da execução
         if: always()
-        run: cat docs/RELATORIO_FONTES.md >> "$GITHUB_STEP_SUMMARY" || true
+        run: |
+          cat docs/RELATORIO_FONTES.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+          cat docs/BACKTEST.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
 
-      - name: Guardar dados no branch data (uma foto por execução, sem inchar o repositório)
+      - name: Guardar no branch data (uma foto por execução, sem inchar o repositório)
         if: always()
         run: |
-          cp docs/RELATORIO_FONTES.md data-branch/ 2>/dev/null || true
-          mkdir -p data-branch/saida && cp saida/*.xlsx data-branch/saida/ 2>/dev/null || true
+          cp docs/RELATORIO_FONTES.md docs/BACKTEST.md data-branch/ 2>/dev/null || true
+          mkdir -p data-branch/saida && cp -r saida/* data-branch/saida/ 2>/dev/null || true
           cd data-branch
-          rm -rf .git
+          rm -rf .git vigia
           git init --quiet -b data
           git config user.name "Comitê Vellus"
           git config user.email "actions@github.com"
           git add -A
-          git commit --quiet -m "Dados $(date -u +%Y-%m-%dT%H:%MZ) · execução ${{ github.run_id }}"
+          git commit --quiet -m "Dados $(date -u +%Y-%m-%dT%H:%MZ) · $MODO · execução ${{ github.run_id }}"
           git push --force --quiet "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" data

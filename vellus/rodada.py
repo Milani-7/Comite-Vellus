@@ -79,11 +79,13 @@ def diario(data: str | None = None, enviar: bool = True) -> dict[str, Any]:
     if parado:
         msg += f"\n⚠️ {telegram.esc(parado)}"
     if enviar:
-        telegram.enviar(msg)
+        ok_msg = telegram.enviar(msg)
         privado = Path(tempfile.mkdtemp()) / f"comite_{res.data:%Y-%m-%d}.xlsx"
         excel.exportar(res, notas, pasta=privado.parent, extras=extras, monitor=mon, nome=privado.name)
-        telegram.enviar_arquivo(privado, f"Comitê Vellus {res.data:%d/%m/%Y}")
+        ok_arq = telegram.enviar_arquivo(privado, f"Comitê Vellus {res.data:%d/%m/%Y}")
         privado.unlink(missing_ok=True)
+        print(f"Telegram: mensagem {'enviada' if ok_msg else 'NÃO enviada'} · "
+              f"Excel {'enviado' if ok_arq else 'NÃO enviado'}")
     elif not os.environ.get("CI"):
         print(msg)
     return {"excel": publico, "dossies": len(arqs) // 2, "notas": notas, "res": res,
@@ -113,11 +115,13 @@ def semanal(enviar: bool = True, meses_backtest: int | None = None) -> dict[str,
         extras["Backtest"] = bt["mensal"]
     publico = excel.exportar(res, notas, extras=extras, nome=f"semanal_{res.data:%Y-%m-%d}.xlsx")
     if enviar:
-        telegram.enviar(msg)
+        ok_msg = telegram.enviar(msg)
         privado = Path(tempfile.mkdtemp()) / f"semanal_{res.data:%Y-%m-%d}.xlsx"
         excel.exportar(res, notas, pasta=privado.parent, extras=extras, monitor=mon, nome=privado.name)
-        telegram.enviar_arquivo(privado, f"Comitê Vellus — semana até {res.data:%d/%m/%Y}")
+        ok_arq = telegram.enviar_arquivo(privado, f"Comitê Vellus — semana até {res.data:%d/%m/%Y}")
         privado.unlink(missing_ok=True)
+        print(f"Telegram: mensagem {'enviada' if ok_msg else 'NÃO enviada'} · "
+              f"Excel {'enviado' if ok_arq else 'NÃO enviado'}")
     elif not os.environ.get("CI"):
         print(msg)
     return {"excel": publico, "backtest": bt}

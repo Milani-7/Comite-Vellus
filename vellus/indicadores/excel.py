@@ -1,12 +1,12 @@
-"""Excel dos indicadores: uma aba por assunto, números formatados, nomes em português.
+"""Excel do comitê: uma aba por assunto, números formatados, nomes em português.
 
-Abas: Macro · Bancos · Holdings · Transmissão · Mercado · Leituras · Dicionário · Saúde
+Abas: Ranking · Decomposição · Macro · Bancos · Holdings · Transmissão · Mercado · Leituras · Dicionário · Saúde
 """
 
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import pandas as pd
 from openpyxl.styles import Alignment, Font, PatternFill
@@ -16,7 +16,11 @@ from vellus.config import RAIZ
 from vellus.indicadores.calculo import IND_BANCOS, IND_CVM, IND_HOLDING, IND_MODALIDADES, Resultado
 from vellus.indicadores.dicionario import FORMATO, NOME, D
 
-FMT = {"pct": "0.0%", "x": '0.00"x"', "brl": '#,##0.0,,," bi";-#,##0.0,,," bi"', "num": "0.00", "data": "dd/mm/yyyy"}
+if TYPE_CHECKING:
+    from vellus.pontuacao.motor import Notas
+
+FMT = {"num0": "0", "pct": "0.0%", "x": '0.00"x"', "brl": '#,##0.0,,," bi";-#,##0.0,,," bi"', "num": "0.00",
+       "data": "dd/mm/yyyy"}
 CABECALHO = PatternFill("solid", fgColor="1F3864")
 MERCADO = ["preco", "valor_mercado", "liquidez_21d", "volatilidade_1a", "beta_1a", "retorno_1m", "retorno_3m",
            "retorno_12m", "momentum_12_1", "momentum_rel_setor", "drawdown_52s", "dy_12m", "dy_12m_liquido",
@@ -60,12 +64,56 @@ def _colunas(emp: pd.DataFrame, cols: list[str]) -> list[str]:
     return [c for c in cols if c in emp.columns]
 
 
-def exportar(res: Resultado, pasta: Path | None = None) -> Path:
+RANKING = ["rank_geral", "ticker", "nome", "setor", "perfil", "nota", "confianca", "quadrante", "bate_cdi",
+           "no_top", "nota_valor", "nota_qualidade", "nota_momento", "nota_dividendo", "nota_risco", "nota_eventos",
+           "retorno_implicito", "hurdle_calculo", "confianca_porque", "excluido", "motivo_exclusao", "porque_valor",
+           "porque_qualidade", "porque_momento", "porque_dividendo", "porque_risco"]
+NOMES_RANKING = {"rank_geral": "#", "nota": "Nota", "confianca": "Confiança", "quadrante": "Quadrante",
+                 "bate_cdi": "Bate o CDI?", "no_top": "No top (histerese)", "nota_valor": "Valor",
+                 "nota_qualidade": "Qualidade", "nota_momento": "Momento", "nota_dividendo": "Dividendo",
+                 "nota_risco": "Risco", "nota_eventos": "Eventos", "hurdle_calculo": "Cálculo do hurdle",
+                 "confianca_porque": "Por que essa confiança", "excluido": "Excluído?",
+                 "motivo_exclusao": "Motivo da exclusão", "porque_valor": "Valor: o que pesou",
+                 "porque_qualidade": "Qualidade: o que pesou", "porque_momento": "Momento: o que pesou",
+                 "porque_dividendo": "Dividendo: o que pesou", "porque_risco": "Risco: o que pesou"}
+
+
+def _ranking(w: pd.ExcelWriter, n: Notas) -> None:
+    t = n.notas.sort_values(["excluido", "rank_geral", "nota"], ascending=[True, True, False])
+    t = t[[c for c in RANKING if c in t.columns]]
+    _aba(w, "Ranking", t, {c: "num0" for c in t.columns if c.startswith("nota")})
+    ws = w.sheets["Ranking"]
+    for j, c in enumerate(t.columns, start=1):
+        ws.cell(row=1, column=j).value = NOMES_RANKING.get(c, ws.cell(row=1, column=j).value)
+        if c.startswith("porque") or c in ("hurdle_calculo", "motivo_exclusao", "confianca_porque"):
+            ws.column_dimensions[get_column_letter(j)].width = 60
+    cores = {"OPORTUNIDADE": "C6EFCE", "ARMADILHA DE VALOR": "FFC7CE", "QUALIDADE": "DDEBF7", "EVITAR": "EDEDED"}
+    jq = list(t.columns).index("quadrante") + 1
+    for i, q in enumerate(t["quadrante"], start=2):
+        if q in cores:
+            ws.cell(row=i, column=jq).fill = PatternFill("solid", fgColor=cores[q])
+    f = n.fatores.copy()
+    f["nome_indicador"] = f["indicador"].map(NOME).fillna(f["indicador"])
+    f = f[["ticker", "setor", "pilar", "nome_indicador", "leitura", "sentido", "peso", "valor", "nota_pares",
+           "nota_hist", "nota", "n_pares"]].sort_values(["setor", "ticker", "pilar"])
+    _aba(w, "Decomposição", f, {"nota_pares": "num0", "nota_hist": "num0", "nota": "num0", "valor": "num"})
+    nomes = {"pilar": "Pilar", "nome_indicador": "Fator", "leitura": "Leitura", "sentido": "Sentido (+1 maior melhor)",
+             "peso": "Peso no pilar", "valor": "Valor", "nota_pares": "Nota vs pares", "nota_hist": "Nota vs histórico",
+             "nota": "Nota do fator", "n_pares": "Nº de pares"}
+    ws = w.sheets["Decomposição"]
+    for j, c in enumerate(f.columns, start=1):
+        ws.cell(row=1, column=j).value = nomes.get(c, ws.cell(row=1, column=j).value)
+    ws.auto_filter.ref = ws.dimensions
+
+
+def exportar(res: Resultado, notas: Notas | None = None, pasta: Path | None = None) -> Path:
     pasta = pasta or RAIZ / "saida"
     pasta.mkdir(parents=True, exist_ok=True)
-    arq = pasta / f"indicadores_{res.data:%Y-%m-%d}.xlsx"
+    arq = pasta / f"comite_{res.data:%Y-%m-%d}.xlsx"
     emp = res.empresas
     with pd.ExcelWriter(arq, engine="openpyxl") as w:
+        if notas is not None:
+            _ranking(w, notas)
         # Macro: foto do dia + histórico de 36 meses
         m = res.macro
         foto = pd.DataFrame([{"Indicador": k, "Valor": v} for k, v in m.items() if k != "data"])
@@ -125,7 +173,8 @@ def exportar(res: Resultado, pasta: Path | None = None) -> Path:
         _aba(w, "Dicionário", dic, {})
         w.sheets["Dicionário"].column_dimensions["C"].width = 80
 
-        saude = pd.DataFrame({"Alerta": res.alertas or ["nenhum alerta"]})
+        todos = res.alertas + (notas.alertas + notas.mudancas if notas is not None else [])
+        saude = pd.DataFrame({"Alerta": todos or ["nenhum alerta"]})
         _aba(w, "Saúde", saude, {})
         ws = w.sheets["Saúde"]
         ws.column_dimensions["A"].width = 120

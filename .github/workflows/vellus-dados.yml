@@ -1,11 +1,14 @@
 # Comitê Vellus v2 — dados e indicadores: verifica as fontes, baixa o histórico, calcula os indicadores
 # (point-in-time), gera o Excel e guarda tudo no branch `data`.
 # Roda ao enviar código novo para o branch de desenvolvimento ou manualmente (Actions → Run workflow).
-# Horários definitivos (diário 19h30, vigia, semanal) entram na Fase 6.
 
 name: Vellus v2 · dados
 
 on:
+  schedule:
+    # comitê diário: dias úteis às 20h47 de Brasília (23h47 UTC). A B3 publica o arquivo de cotações do dia
+    # por volta das 20h20; o GitHub pode atrasar o início em 5–20 minutos.
+    - cron: "47 23 * * 1-5"
   workflow_dispatch:
     inputs:
       anos:

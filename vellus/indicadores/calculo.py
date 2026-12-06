@@ -203,6 +203,7 @@ def calcular(data: str | dt.date | pd.Timestamp | None = None, arm: Armazem | No
         mm = mkt.p.mercado(r["ticker"], cnpj, ibov_s)
         e |= {k: v for k, v in mm.items()}
         e["valor_mercado"] = mkt.valor(r, data)
+        e |= mkt.p.cortes_dividendo(r["ticker"], cnpj)
         if not mm:
             alertas.append(f"{r['ticker']}: menos de 30 pregões de histórico")
         elif mm.get("dy_12m") == 0:
@@ -239,6 +240,11 @@ def calcular(data: str | dt.date | pd.Timestamp | None = None, arm: Armazem | No
                                        e.get("divida_liquida", np.nan), e.get("pl_nao_controladores", np.nan),
                                        e.get("ebitda_12m", np.nan), e.get("fco_12m", np.nan),
                                        e.get("dy_12m", np.nan), m["ntnb_10a"])
+        if setor == "transmissao":
+            # retorno de triagem (aproximação sem RAP): DY líquido + inflação esperada (receita corrigida por índice,
+            # crescimento real zero). Sinalizado como aproximação no dicionário.
+            e["retorno_implicito"] = e.get("dy_12m_liquido", np.nan) + m["ipca_esperado_12m"]
+            e["retorno_vs_cdi"] = e["retorno_implicito"] - m["cdi_liquido"]
         linhas.append(e)
 
     emp = pd.DataFrame(linhas)
@@ -265,7 +271,7 @@ def calcular(data: str | dt.date | pd.Timestamp | None = None, arm: Armazem | No
     merc_cols = ["liquidez_21d", "volatilidade_1a", "beta_1a", "retorno_1m", "retorno_3m", "retorno_12m",
                  "momentum_12_1", "momentum_rel_setor", "drawdown_52s", "dy_12m_liquido", "valor_mercado",
                  "pvp_justo", "gap_pvp", "retorno_implicito", "retorno_vs_cdi", "desconto_holding", "ev_ebitda",
-                 "ev_fco"]
+                 "ev_fco", "cortes_dividendo_5a", "anos_pagando_5a", "div_cresc_medio_5a", "pct_transmissao"]
     extra = emp.melt(id_vars=["cnpj", "ticker", "setor", "perfil"], value_vars=[c for c in merc_cols if c in emp],
                      var_name="indicador", value_name="nivel").dropna(subset=["nivel"])
     extra["data"], extra["frequencia"] = data, "diária"

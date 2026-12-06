@@ -44,7 +44,8 @@ D: dict[str, tuple[str, str, str, str, int]] = {
     "pl_preco_lucro": ("P/L", "valor de mercado / lucro 12m", "B3 + IF.data/CVM", "x", -1),
     "pvp_justo": ("P/VP justo (Gordon)", "(ROE sustentável − g) / (Ke − g)", "cálculo", "x", 0),
     "gap_pvp": ("Desconto para o P/VP justo", "P/VP justo / P/VP − 1", "cálculo", "pct", 1),
-    "retorno_implicito": ("Retorno implícito", "ROE sustentável / P/VP × payout sustentável + g", "cálculo", "pct", 1),
+    "retorno_implicito": ("Retorno implícito", "bancos: ROE sustentável / P/VP × payout sustentável + g; transmissão "
+                          "(aproximação sem RAP): DY líquido + IPCA esperado", "cálculo", "pct", 1),
     "retorno_vs_cdi": ("Retorno implícito − CDI líquido", "retorno implícito − CDI × (1 − IR)", "cálculo", "pct", 1),
     "desconto_holding": ("Desconto da holding",
                          "1 − valor de mercado / Σ(participação econômica × valor das investidas listadas no universo)",
@@ -76,6 +77,13 @@ D: dict[str, tuple[str, str, str, str, int]] = {
     "drawdown_52s": ("Queda desde a máxima de 52 semanas", "preço ajustado / máxima 52s − 1", "B3", "pct", 0),
     "dy_12m": ("Dividend yield 12m (bruto)", "proventos com data-com nos últimos 12m / preço", "B3", "pct", 1),
     "dy_12m_liquido": ("Dividend yield 12m líquido", "JCP com 15% de IR", "B3", "pct", 1),
+    "cortes_dividendo_5a": ("Cortes de dividendo (5 anos)", "anos com proventos por ação > 30% abaixo do ano anterior",
+                            "B3", "num", -1),
+    "anos_pagando_5a": ("Anos pagando proventos (de 5)", "anos-calendário com algum provento", "B3", "num", 1),
+    "div_cresc_medio_5a": ("Crescimento mediano do provento", "mediana da variação anual do provento por ação", "B3",
+                           "pct", 1),
+    "pct_transmissao": ("% transmissão (estimado)", "(ativo de contrato + participações) / (ativo − caixa)", "CVM DFP",
+                        "pct", 1),
     "faca_caindo": ("Faca caindo", "retorno 3m abaixo do limite e 1m negativo (YAML)", "B3", "flag", -1),
 }
 

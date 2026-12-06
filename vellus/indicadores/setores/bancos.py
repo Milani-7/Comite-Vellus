@@ -188,7 +188,8 @@ def indicadores(ifd: pd.DataFrame, cdi_12m: pd.Series | None = None, cfg: dict[s
     return out
 
 
-INDICADORES_COM_QUEBRA = {"npl", "cobertura", "formacao_npl_12m", "custo_do_risco", "credito_cresc_12m",
+INDICADORES_COM_QUEBRA = {"npl", "cobertura", "formacao_npl_12m", "custo_do_risco", "credito_cresc_12m", "eficiencia",
+                          "servicos_receita",
                           "custo_captacao", "custo_captacao_pct_cdi", "margem_financeira"}
 
 

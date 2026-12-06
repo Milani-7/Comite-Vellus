@@ -135,7 +135,8 @@ class Precos:
         df = self.bruta(ticker, cnpj).copy()
         if not len(df):
             return df
-        df["fech_aj"] = df["fechamento"] * self.fatores_split(df)
+        df["fator"] = self.fatores_split(df)
+        df["fech_aj"] = df["fechamento"] * df["fator"]
         # proventos da classe (por ação, na base de hoje) — data ex = 1º pregão depois da data-com
         p = self.prov_classe(ticker)
         df["provento"] = 0.0
@@ -143,7 +144,8 @@ class Precos:
             ex = df.index[df.index > r["data_com"]]
             if len(ex):
                 df.at[ex[0], "provento"] += r["valor_por_acao"]
-        ret = (df["fech_aj"] + df["provento"]) / df["fech_aj"].shift(1) - 1
+        df["provento_aj"] = df["provento"] * df["fator"]  # provento antigo na base de ações de hoje
+        ret = (df["fech_aj"] + df["provento_aj"]) / df["fech_aj"].shift(1) - 1
         df["ret"] = ret
         df["indice_rt"] = (1 + ret.fillna(0)).cumprod()
         sem = (df["ret"].abs() > 0.4) & (df.index >= self.ate - pd.Timedelta(days=ALERTA_SALTO_DIAS))
@@ -220,6 +222,22 @@ class Precos:
         return {"dy_12m": bruto / preco if preco else float("nan"),
                 "dy_12m_liquido": liquido / preco if preco else float("nan"),
                 "proventos_12m_por_acao": bruto}
+
+    def cortes_dividendo(self, ticker: str, cnpj: str, anos: int = 5, queda: float = 0.30) -> dict[str, float]:
+        """Histórico de proventos por ação (na base de hoje) por ano-calendário fechado: quantos cortes de mais de
+        `queda` houve nos últimos `anos` anos e a variação média anual."""
+        df = self.ajustada(ticker, cnpj)
+        if not len(df):
+            return {}
+        por_ano = df["provento_aj"].groupby(df.index.year).sum()
+        ult_ano = self.ate.year - 1
+        por_ano = por_ano.reindex(range(ult_ano - anos, ult_ano + 1)).fillna(0.0)
+        if df.index[0].year > ult_ano - anos:
+            por_ano = por_ano[por_ano.index > df.index[0].year]  # ano incompleto de histórico não conta
+        var = por_ano.pct_change().replace([np.inf, -np.inf], np.nan).dropna()
+        cortes = int(((por_ano.shift(1) > 0) & (por_ano < por_ano.shift(1) * (1 - queda))).sum())
+        return {"cortes_dividendo_5a": float(cortes), "anos_pagando_5a": float((por_ano.iloc[-anos:] > 0).sum()),
+                "div_cresc_medio_5a": float(var.median()) if len(var) else float("nan")}
 
     def serie_mensal(self, ticker: str, cnpj: str) -> pd.Series:
         """Fechamento (não ajustado) no último pregão de cada mês — para valuation histórico."""

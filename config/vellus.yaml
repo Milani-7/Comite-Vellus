@@ -14,7 +14,7 @@ llm: desligado            # classificação de eventos por regras; sem API paga
 dashboard: desligado      # saídas = Telegram + Excel
 
 horarios:                 # horário de Brasília (o GitHub roda em UTC = Brasília + 3h e pode atrasar 5–20 min)
-  diario: "19:30"         # dias úteis, rodada completa
+  diario: "20:47"         # dias úteis, rodada completa (a B3 publica as cotações do dia ~20h20)
   semanal: "sab 09:00"
   vigia_util: {inicio: "07:00", fim: "22:00", a_cada_min: 30}
   vigia_fim_semana: {a_cada_min: 120}
@@ -110,26 +110,82 @@ mercado:
   historico_valuation_meses: 120     # profundidade do histórico mensal de P/VP, P/L, DY (z-score)
 
 pontuacao:
-  winsorizar: [0.05, 0.95]
+  # Nota de cada fator (0–100) = mistura de: percentil entre os pares do setor (60%) e posição no próprio histórico
+  # (40%, z-score robusto → probabilidade normal, cortado em ±3). Sem pares suficientes, vale só o histórico.
+  # Leituras: nivel | delta_ano (variação em 12 meses) | seg_derivada (o ritmo melhora?) | cresc_ano (para R$).
+  # sentido: +1 maior é melhor, −1 menor é melhor. Nota do pilar = média ponderada dos fatores com dado.
+  winsorizar_z: 3.0
   mistura_pares_historico: [0.6, 0.4]
   minimo_pares: 4
   quadrante_limiar: 50
   histerese: {entrar: 3, sair: 3, top_n: 10}
   alerta_variacao_nota: 10
   confianca: {alta: 0.85, media: 0.65}
+  cobertura_minima_central: 0.5      # valor e qualidade precisam de ao menos metade dos pesos com dado
   pesos_por_setor:
-    bancos:      {valor: 0.20, qualidade: 0.25, momento: 0.15, dividendo: 0.20, risco: 0.15, eventos: 0.05}
-    transmissao: {valor: 0.25, qualidade: 0.15, momento: 0.10, dividendo: 0.25, risco: 0.20, eventos: 0.05}
-  ajustes_por_regime:
-    juros_caindo:         {transmissao: {valor: 0.05}}
-    credito_deteriorando: {bancos: {qualidade: 0.10, momento: -0.05}}
+    bancos:        {valor: 0.20, qualidade: 0.25, momento: 0.15, dividendo: 0.20, risco: 0.15, eventos: 0.05}
+    holding_banco: {valor: 0.30, qualidade: 0.20, momento: 0.10, dividendo: 0.20, risco: 0.15, eventos: 0.05}
+    transmissao:   {valor: 0.25, qualidade: 0.15, momento: 0.10, dividendo: 0.25, risco: 0.20, eventos: 0.05}
+  ajustes_por_regime:                # somados aos pesos e renormalizados
+    juros_caindo:         {transmissao: {valor: 0.05}, bancos: {valor: 0.03}}
+    juros_subindo:        {transmissao: {risco: 0.05}}
+    credito_deteriorando: {bancos: {qualidade: 0.10, momento: -0.05}, holding_banco: {qualidade: 0.05}}
+  fatores:                           # [indicador, leitura, sentido, peso]
+    bancos:
+      valor:     [[pvp, nivel, -1, 1.0], [pl_preco_lucro, nivel, -1, 0.7], [gap_pvp, nivel, 1, 1.0],
+                  [retorno_vs_cdi, nivel, 1, 1.0]]
+      qualidade: [[roe_12m, nivel, 1, 1.5], [roa_12m, nivel, 1, 0.5], [eficiencia, nivel, -1, 0.8],
+                  [margem_financeira, nivel, 1, 0.5], [custo_do_risco, nivel, -1, 1.0], [npl, nivel, -1, 1.2],
+                  [cobertura, nivel, 1, 0.8], [formacao_npl_12m, nivel, -1, 1.0], [servicos_receita, nivel, 1, 0.4]]
+      momento:   [[roe_12m, delta_ano, 1, 1.0], [roe_12m, seg_derivada, 1, 0.5], [npl, delta_ano, -1, 1.0],
+                  [custo_do_risco, delta_ano, -1, 0.8], [eficiencia, delta_ano, -1, 0.5],
+                  [formacao_npl_12m, delta_tri, -1, 0.7], [roe_tri_anualizado, delta_tri, 1, 0.5]]
+      dividendo: [[dy_12m, nivel, 1, 1.5], [capacidade_payout, nivel, 1, 1.0], [cortes_dividendo_5a, nivel, -1, 0.8],
+                  [anos_pagando_5a, nivel, 1, 0.4]]
+      risco:     [[cet1, nivel, 1, 1.0], [folga_basileia, nivel, 1, 0.8], [alavancagem, nivel, 1, 0.5],
+                  [credito_depositos, nivel, -1, 0.5], [maior_modalidade_part, nivel, -1, 0.5],
+                  [volatilidade_1a, nivel, -1, 0.7], [beta_1a, nivel, -1, 0.3], [drawdown_52s, nivel, 1, 0.3]]
+    holding_banco:
+      valor:     [[desconto_holding, nivel, 1, 1.5], [pvp, nivel, -1, 1.0], [pl_preco_lucro, nivel, -1, 0.7],
+                  [retorno_vs_cdi, nivel, 1, 0.8]]
+      qualidade: [[roe_12m, nivel, 1, 1.0], [equivalencia_lucro, nivel, 1, 0.3]]
+      momento:   [[roe_12m, delta_ano, 1, 1.0], [lucro_12m, cresc_ano, 1, 1.0]]
+      dividendo: [[dy_12m, nivel, 1, 1.5], [cortes_dividendo_5a, nivel, -1, 0.8], [anos_pagando_5a, nivel, 1, 0.4]]
+      risco:     [[volatilidade_1a, nivel, -1, 1.0], [beta_1a, nivel, -1, 0.5], [drawdown_52s, nivel, 1, 0.3],
+                  [liquidez_21d, nivel, 1, 0.5]]
+    transmissao:
+      valor:     [[spread_dy_ntnb, nivel, 1, 2.0], [ev_ebitda, nivel, -1, 1.0], [pl_preco_lucro, nivel, -1, 0.7],
+                  [pvp, nivel, -1, 0.5], [retorno_vs_cdi, nivel, 1, 1.0]]
+      qualidade: [[roe_12m, nivel, 1, 1.0], [margem_ebitda, nivel, 1, 0.7], [custo_divida, nivel, -1, 0.7],
+                  [pct_transmissao, nivel, 1, 0.8]]
+      momento:   [[ebitda_12m, cresc_ano, 1, 1.0], [lucro_12m, cresc_ano, 1, 0.7], [roe_12m, delta_ano, 1, 0.7],
+                  [dl_ebitda, delta_ano, -1, 0.7], [margem_ebitda, delta_ano, 1, 0.4]]
+      dividendo: [[dy_12m, nivel, 1, 1.5], [cortes_dividendo_5a, nivel, -1, 1.0], [anos_pagando_5a, nivel, 1, 0.4],
+                  [payout_caixa, nivel, -1, 0.4]]
+      risco:     [[dl_ebitda, nivel, -1, 1.2], [custo_divida, nivel, -1, 0.5], [volatilidade_1a, nivel, -1, 0.7],
+                  [beta_1a, nivel, -1, 0.3], [drawdown_52s, nivel, 1, 0.3]]
+  penalidades:                       # pontos tirados do pilar de risco
+    estatal: 5                       # controle estatal (risco político/regulatório)
+    concentracao_credito: 5          # alerta de concentração em modalidade crescendo rápido
+    faca_caindo: 5
+  confianca_fatores:                 # multiplicadores (1 = sem efeito)
+    balanco_velho_dias: 200
+    balanco_velho: 0.8
+    historico_corta_regime: 0.9      # indicadores de crédito atravessam a Res. 4.966
+    transmissao_mista: 0.85
+    poucos_pares: 0.85
+    conglomerado_compartilhado: 0.8
+    cobertura: 1.0                   # confiança × cobertura média dos pilares (elevado a este expoente)
 
 filtros:
   basileia_folga_pp: 0.015
   excluir_parecer: [ressalva, absten, adverso]
   reapresentacao_quarentena_dias: 30
+  reapresentacao_material: 0.02      # lucro ou PL mudou mais que isso entre versões → exclusão temporária
 
 eventos:
+  janela_dias: 90                    # eventos que entram no pilar de eventos
+  meia_vida_dias: 30                 # peso do evento cai pela metade a cada 30 dias
   materialidade_alerta_carteira: 3
   materialidade_alerta_fora: 4
   queda_intradiaria_alerta: 0.05

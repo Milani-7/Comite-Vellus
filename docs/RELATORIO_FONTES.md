@@ -1,6 +1,6 @@
-# Relatório de fontes — 06/12/2026 16:30
+# Relatório de fontes — 06/12/2026 18:00
 
-Executado em: **máquina local (vm)**. 18 de 20 fontes funcionando.
+Executado em: **GitHub Actions (Linux, runner GitHub Actions 1000000418)**. 18 de 20 fontes funcionando.
 
 | | Fonte | Uso | Último dado | Atraso | Latência da fonte | Histórico desde | Linhas | Observação |
 |---|---|---|---|---|---|---|---|---|
@@ -23,39 +23,39 @@ Executado em: **máquina local (vm)**. 18 de 20 fontes funcionando.
 | ✅ | Yahoo Finance | intradiário do vigia, reconciliação, Ibovespa · ITUB4 agora R$ 40.81; 158 proventos em 10 anos; Ibovespa ok (5 dias) | 2026-12-04 | 2 d | ~15 min (intradiário) | 2016-12-05 | 2492 |  |
 | ✅ | Google News RSS | notícias por empresa (contexto) | 2026-12-06 11:17:08 | 0 d | minutos | só ~30 dias (o RSS não guarda histórico; o robô passa a acumular) | 54 |  |
 | ✅ | ONS · transmissão | linhas por agente, entrada em operação, disponibilidade (≈ parcela variável) · maiores (km): AXIA NORDESTE 35,378, AXIA ENERGIA 20,945, ISA ENERGIA BRASIL 15,833, AXIA NORTE 15,355, AXIA SUL 13,889 · disponibilidade FT: 16 arquivos anuais | 2026-12-03 | 3 d | mensal | 1959-01-24 | 2351 |  |
-| ❌ | ANEEL · dados abertos | RAP por concessão, reajustes, vencimentos, leilões | — | — | anual (reajuste em julho) | — | — | ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')) |
+| ❌ | ANEEL · dados abertos | RAP por concessão, reajustes, vencimentos, leilões | — | — | anual (reajuste em julho) | — | — | ConnectTimeout: HTTPSConnectionPool(host='dadosabertos.aneel.gov.br', port=443): Max retries exceeded with url: /api/3/action/package_se |
 
 ## O que já está guardado (branch `data`)
 
 | Tabela | Linhas | Desde | Até |
 |---|---|---|---|
 | cadastro_cvm | 2,535 | 2026-12-06 | 2026-12-06 |
-| cotacoes | 298,990 | 2025-01-02 | 2026-12-04 |
-| demonstracoes | 87,201 | 2025-03-31 | 2026-09-30 |
-| documentos_cvm | 5,052 | 2025-02-28 | 2026-09-30 |
-| eventos_ipe | 8,279 | 2025-01-02 | 2026-12-04 |
-| focus | 9,560 | 2025-01-02 | 2026-11-27 |
-| ifdata | 11,679 | 2025-12-31 | 2026-06-30 |
-| macro_sgs | 1,802 | 2025-01-01 | 2026-12-06 |
+| cotacoes | 1,724,146 | 2016-01-04 | 2026-12-04 |
+| demonstracoes | 480,973 | 2016-03-31 | 2026-09-30 |
+| documentos_cvm | 33,346 | 2016-03-30 | 2026-09-30 |
+| eventos_ipe | 42,232 | 2016-01-04 | 2026-12-04 |
+| focus | 54,720 | 2016-01-04 | 2026-11-27 |
+| ifdata | 117,634 | 2016-12-31 | 2026-06-30 |
+| macro_sgs | 10,254 | 2016-01-01 | 2026-12-06 |
 | ntnb | 63,579 | 2004-12-31 | 2026-12-04 |
 | ons_linhas | 2,347 | 1959-01-24 | 2026-12-03 |
-| pareceres | 80 | 2025-12-31 | 2025-12-31 |
+| pareceres | 732 | 2016-12-31 | 2025-12-31 |
 | proventos | 6,677 | 1995-12-28 | 2026-11-30 |
 | universo | 88 | 2026-12-06 | 2026-12-06 |
 
 ## Última ingestão
 
-- ✅ **B3 · cotações (COTAHIST)** (69.3 s): +298990 linhas; total 298,990 (953 tickers) de 02/01/2025 a 04/12/2026
-- ✅ **CVM · cadastro** (0.1 s): 2535 companhias; 2535 mudanças registradas
-- ✅ **Universo automático** (34.7 s): 27 empresas no universo: bancos/médio/nicho: 9; bancos/público/estadual: 6; holding_banco/holding de banco: 3; transmissao/misto: 6; transmissao/pure play: 3
-- ✅ **CVM · ITR/DFP** (22.9 s): +87201 linhas contábeis; 40 empresas desde 2025; 5052 documentos novos no índice (368 reapresentações no total, todas as empresas)
-- ✅ **CVM · pareceres de auditoria** (0.2 s): +80; relatórios do auditor: Sem Ressalva: 40
-- ✅ **CVM · IPE (histórico)** (1.0 s): +8279 documentos IPE do universo
-- ✅ **BCB · IF.data** (32.5 s): +11679 linhas; 17 bancos, data-base 202512 a 202606
+- ✅ **B3 · cotações (COTAHIST)** (9.4 s): +0 linhas; total 1,724,146 (2557 tickers) de 04/01/2016 a 04/12/2026
+- ✅ **CVM · cadastro** (0.0 s): 2535 companhias; 0 mudanças registradas
+- ✅ **Universo automático** (33.0 s): 27 empresas no universo: bancos/grande de varejo: 4; bancos/médio/nicho: 5; bancos/público/estadual: 6; holding_banco/holding de banco: 3; transmissao/misto: 6; transmissao/pure play: 3
+- ✅ **CVM · ITR/DFP** (71.7 s): +0 linhas contábeis; 40 empresas desde 2016; 0 documentos novos no índice (4259 reapresentações no total, todas as empresas)
+- ✅ **CVM · pareceres de auditoria** (1.5 s): +0; relatórios do auditor: Sem Ressalva: 357, Com Ressalva: 9
+- ✅ **CVM · IPE (histórico)** (2.9 s): +0 documentos IPE do universo
+- ✅ **BCB · IF.data** (25.2 s): +0 linhas; 17 bancos, data-base 201612 a 202606
 - ✅ **Universo · subgrupos e gravação** (0.0 s): 88 linhas gravadas
-- ✅ **BCB SGS/Focus + Tesouro NTN-B** (4.6 s): SGS +1802; Focus +9560; NTN-B +63579
-- ✅ **B3 · proventos** (21.5 s): +6677 proventos
-- ✅ **ONS · linhas de transmissão** (0.7 s): +2347 linhas de transmissão
+- ✅ **BCB SGS/Focus + Tesouro NTN-B** (11.3 s): SGS +0; Focus +0; NTN-B +0
+- ✅ **B3 · proventos** (19.8 s): +0 proventos
+- ✅ **ONS · linhas de transmissão** (0.5 s): +0 linhas de transmissão
 
 ## Universo descoberto
 
@@ -149,3 +149,18 @@ Executado em: **máquina local (vm)**. 18 de 20 fontes funcionando.
 | transmissao | pure play | nan |  | 0.0 | NORTEBR | PRIVADO | 92% | sem negócios recentes (deslistada ou ilíquida) |
 | transmissao | pure play | nan |  | 0.0 | CEEE-T | ESTATAL | 89% | sem negócios recentes (deslistada ou ilíquida) |
 | transmissao | pure play | nan |  | 0.0 | CACHOEIRA | PRIVADO HOLDING | 84% | sem negócios recentes (deslistada ou ilíquida) |
+
+## Conclusões da Fase 1 (revisão humana)
+
+- **18 de 20 fontes funcionam**, todas gratuitas. Executado também dentro do GitHub Actions.
+- **ANEEL bloqueada** tanto daqui quanto do GitHub (timeout de conexão). Decisão D1 (custo zero): transmissão usa DFP
+  (ativo de contrato de concessão) + ONS (linhas por dono, disponibilidade). Sem RAP por concessão, sem duration da
+  receita e sem TIR implícita; notas de transmissão saem com confiança reduzida.
+- **Aluguel de ações (B3)**: sem tabela pública encontrada → short interest fora do modelo.
+- **Fatos relevantes em tempo real**: consulta RAD da CVM (minutos). O arquivo IPE de dados abertos tem ~1 dia de atraso.
+- **Quebra da Res. 4.966 confirmada nos dados**: o relatório de crédito por nível de risco (AA–H) do IF.data para de ser
+  publicado em 2025; o novo relatório (carteiras C1–C5, ativos problemáticos) começa em 2025.
+- **Pendências para a Fase 2**: (1) ligar histórico de tickers renomeados (ELET3→AXIA3, TRPL4→ISAE4) pelo ISIN;
+  (2) BTG aparece como “grande de varejo” só pelo tamanho; (3) Mercantil e Mercantil Investimentos compartilham o mesmo
+  conglomerado no IF.data; (4) Energisa (14,6%) e Equatorial (6%) têm transmissão mas ficam abaixo do corte de 15%.
+- **Tempo de execução**: carga inicial ~45 min (uma vez); execução incremental ~5,5 min.

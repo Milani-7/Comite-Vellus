@@ -1,133 +1,133 @@
 {
- "base": 24.9180242896721,
+ "base": 23.3875850487576,
  "preco": 10.53,
- "ke_impl": 0.3253763677679785,
+ "ke_impl": 0.3251019914570591,
  "testes": [
   {
    "nome": "Perda madura do consignado privado",
    "delta": "±2 p.p.",
-   "mais": 20.893120590163,
-   "menos": 28.9429279891812,
-   "impacto": 4.0249036995091,
+   "mais": 19.815478811352,
+   "menos": 26.9596912861633,
+   "impacto": 3.5721062374056487,
    "conf": "🔴",
    "onde": "Build Up · Premissas-chave"
   },
   {
    "nome": "Spread maduro do consignado privado",
    "delta": "±2 p.p.",
-   "mais": 28.6448920288791,
-   "menos": 21.1911565504651,
-   "impacto": 3.726867739207,
+   "mais": 26.6951840600907,
+   "menos": 20.0799860374246,
+   "impacto": 3.30759901133305,
    "conf": "🔴",
    "onde": "Build Up · Premissas-chave"
   },
   {
    "nome": "Participação madura no privado",
    "delta": "±1 p.p.",
-   "mais": 27.6020815729452,
-   "menos": 22.2338639678178,
-   "impacto": 2.684108802563699,
+   "mais": 25.7810027166906,
+   "menos": 20.9940868487121,
+   "impacto": 2.39345793398925,
    "conf": "🔴",
    "onde": "Build Up · Premissas-chave"
   },
   {
    "nome": "Prêmio de risco (Ke)",
    "delta": "±1 p.p.",
-   "mais": 22.8415742072403,
-   "menos": 27.4180854020514,
-   "impacto": 2.2882555974055503,
+   "mais": 21.6900076512715,
+   "menos": 25.3605798989267,
+   "impacto": 1.8352861238276006,
    "conf": "🔴",
    "onde": "Valuation · Custo de capital"
   },
   {
    "nome": "Mercado privado maduro",
    "delta": "±R$50 bi",
-   "mais": 26.8109538543414,
-   "menos": 22.991171273245,
-   "impacto": 1.9098912905481988,
+   "mais": 25.0823491464229,
+   "menos": 21.6589079164654,
+   "impacto": 1.7117206149787503,
    "conf": "🔴",
    "onde": "Build Up · Premissas-chave"
   },
   {
    "nome": "Outras despesas / MFB",
    "delta": "±2 p.p.",
-   "mais": 26.2102161256372,
-   "menos": 23.6258324537071,
-   "impacto": 1.292191835965049,
+   "mais": 24.5554472722557,
+   "menos": 22.2197228252596,
+   "impacto": 1.1678622234980516,
    "conf": "🔴",
    "onde": "Build Up · Outras / MFB"
   },
   {
    "nome": "Despesas administrativas maduras",
    "delta": "±0,25 p.p.",
-   "mais": 23.6701982901993,
-   "menos": 26.165850289145,
-   "impacto": 1.24782599947285,
+   "mais": 22.2794123407591,
+   "menos": 24.4957577567562,
+   "impacto": 1.1081727079985484,
    "conf": "🟡",
    "onde": "Build Up · Premissas-chave"
   },
   {
    "nome": "Participação em consignado público",
    "delta": "±0,2 p.p.",
-   "mais": 25.6815188245549,
-   "menos": 24.1626564915359,
-   "impacto": 0.7594311665095006,
+   "mais": 24.1129054239005,
+   "menos": 22.6696383528117,
+   "impacto": 0.7216335355444006,
    "conf": "🟡",
    "onde": "Build Up · Premissas-chave"
   },
   {
    "nome": "Ganho de produtividade",
    "delta": "±2 p.p./ano",
-   "mais": 25.5463128719247,
-   "menos": 24.1783479315201,
-   "impacto": 0.6839824702023005,
+   "mais": 23.9315290360079,
+   "menos": 22.7492338782875,
+   "impacto": 0.5911475788601983,
    "conf": "🟡",
    "onde": "Build Up · Premissas-chave"
   },
   {
-   "nome": "Crescimento real de longo prazo (g)",
-   "delta": "±0,5 p.p.",
-   "mais": 25.2740097275192,
-   "menos": 24.5948753172588,
-   "impacto": 0.33956720513019967,
-   "conf": "🟡",
-   "onde": "Valuation · PIB LP"
+   "nome": "g na perpetuidade",
+   "delta": "±1 p.p.",
+   "mais": 23.8170708621561,
+   "menos": 23.0163324186109,
+   "impacto": 0.4003692217725998,
+   "conf": "🔴",
+   "onde": "Valuation · g"
   },
   {
    "nome": "Meta de Nível I",
    "delta": "±1 p.p.",
-   "mais": 24.6961221525466,
-   "menos": 25.1399264267976,
-   "impacto": 0.22190213712550033,
+   "mais": 23.2710442069886,
+   "menos": 23.5041258905267,
+   "impacto": 0.11654084176905144,
    "conf": "🟡",
    "onde": "Build Up · Premissas-chave"
   }
  ],
  "cenarios": {
-  "Base Case": 24.9180242896721,
-  "Upside Case": 52.036026758768,
-  "Downside Case": 11.3095655463377
+  "Base Case": 23.3875850487576,
+  "Upside Case": 47.4031244315458,
+  "Downside Case": 11.1890095558403
  },
  "materialidade": {
   "mpriv": {
-   "upside": 28.3055644041806,
-   "downside": 21.4185103560719,
-   "faixa_pct": 0.2763884474967469
+   "upside": 26.4184336617421,
+   "downside": 20.2447966567998,
+   "faixa_pct": 0.2639706918038661
   },
   "share": {
-   "upside": 28.9440792397045,
-   "downside": 20.8917351084553,
-   "faixa_pct": 0.32315339441203994
+   "upside": 26.9776873415475,
+   "downside": 19.7972996873357,
+   "faixa_pct": 0.30701706222520997
   },
   "spread": {
-   "upside": 32.3717597680861,
-   "downside": 17.4642888112581,
-   "faixa_pct": 0.5982605516203295
+   "upside": 30.0027830714237,
+   "downside": 16.7723870260915,
+   "faixa_pct": 0.5657016753867465
   },
   "perda": {
-   "upside": 28.9429279891812,
-   "downside": 18.8806687404084,
-   "faixa_pct": 0.4038144891344117
+   "upside": 26.9596912861633,
+   "downside": 18.0294256926492,
+   "faixa_pct": 0.38183786718024126
   }
  },
  "cenarios_usados": [
@@ -137,7 +137,7 @@
   "spread"
  ],
  "erros": [],
- "justo": 24.448267626073,
+ "justo": 23.1374051006777,
  "ke": 0.167505525,
  "roe_perp": 0.347903011773704,
  "serie": {

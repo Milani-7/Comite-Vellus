@@ -690,8 +690,8 @@ def gerar(saida: Path | None = None, analise: dict | None = None, cenarios: set 
     E.celula(ws, f"C{r}", 0.02, PREMISSA, E.PCT)
     E.nota(ws, r, NOTA, "🟡 Focus PIB 2029–2030 = 2,0%")
     E.rotulo(ws, r + 1, "g na perpetuidade (nominal)", negrito=True)
-    E.celula(ws, f"C{r + 1}", f"=(1+C{V['ipca']})*(1+C{r})-1", SOMA, E.PCT)
-    E.nota(ws, r + 1, NOTA, "Depois de 2035 o banco cresce com a economia nominal (consignado já maduro)")
+    E.celula(ws, f"C{r + 1}", 0.03, PREMISSA, E.PCT)
+    E.nota(ws, r + 1, NOTA, "🔴 Escolha do usuário: 3% nominal, abaixo do PIB nominal (~6% = PIB 2% + IPCA 3,9%) para testar a tese de forma conservadora: o banco cresce menos que a inflação + PIB depois de 2035")
     E.rotulo(ws, r + 2, "ROE na perpetuidade = ROE de 2035 do modelo", negrito=True)
     E.celula(ws, f"C{r + 2}", f"=FSM!{CULT}{FF['roe']}", LINK, E.PCT)
     E.nota(ws, r + 2, NOTA, "Não é chute: em 2035 spreads, perdas e despesas já convergiram aos níveis maduros, então o ROE de 2035 é o "
@@ -1004,7 +1004,7 @@ def premissas_testadas(R: dict, usar: set) -> list:
         ("Ganho de produtividade", k("prod"), 0.02, "±2 p.p./ano", "🟡", "Build Up · Premissas-chave"),
         ("Participação em consignado público", k("sh_pub"), 0.002, "±0,2 p.p.", "🟡", "Build Up · Premissas-chave"),
         ("Outras despesas / MFB", [(bu, f"{c}{B['outr_pct']}") for c in anos], 0.02, "±2 p.p.", "🔴", "Build Up · Outras / MFB"),
-        ("Crescimento real de longo prazo (g)", [("Valuation", f"C{V['pib']}")], 0.005, "±0,5 p.p.", "🟡", "Valuation · PIB LP"),
+        ("g na perpetuidade", [("Valuation", f"C{V['g']}")], 0.01, "±1 p.p.", "🔴", "Valuation · g"),
     ]
 
 

@@ -1,0 +1,124 @@
+{
+ "base": 20.8238769829812,
+ "preco": 10.53,
+ "ke_impl": 0.23209355375761037,
+ "testes": [
+  {
+   "nome": "Custo de crédito / carteira",
+   "delta": "±1 p.p.",
+   "mais": 15.9094380446051,
+   "menos": 25.7383159213572,
+   "impacto": 4.914438938376049,
+   "conf": "🔴",
+   "onde": "Build Up · Custo de crédito"
+  },
+  {
+   "nome": "NIM (MFB / carteira média)",
+   "delta": "±1 p.p.",
+   "mais": 25.3680979282478,
+   "menos": 16.2796560377146,
+   "impacto": 4.5442209452666,
+   "conf": "🔴",
+   "onde": "Build Up · MFB / carteira média"
+  },
+  {
+   "nome": "Crescimento da carteira",
+   "delta": "±3 p.p./ano",
+   "mais": 23.8245447424829,
+   "menos": 18.1973512839252,
+   "impacto": 2.8135967292788493,
+   "conf": "🟡",
+   "onde": "Build Up · Carteira"
+  },
+  {
+   "nome": "Prêmio de risco (Ke)",
+   "delta": "±1 p.p.",
+   "mais": 18.768396386345,
+   "menos": 23.3207626386545,
+   "impacto": 2.2761831261547503,
+   "conf": "🔴",
+   "onde": "Valuation · Custo de capital"
+  },
+  {
+   "nome": "ROE de longo prazo",
+   "delta": "±2 p.p.",
+   "mais": 22.5132774421816,
+   "menos": 19.1344765237807,
+   "impacto": 1.6894004592004492,
+   "conf": "🔴",
+   "onde": "Valuation · ROE de longo prazo"
+  },
+  {
+   "nome": "Crescimento das despesas",
+   "delta": "±3 p.p./ano",
+   "mais": 19.845793117801,
+   "menos": 21.6683164391078,
+   "impacto": 0.9112616606534001,
+   "conf": "🟡",
+   "onde": "Build Up · Despesas"
+  },
+  {
+   "nome": "IR / resultado operacional",
+   "delta": "±3 p.p.",
+   "mais": 19.9204331821468,
+   "menos": 21.7273207838156,
+   "impacto": 0.903443800834399,
+   "conf": "🟡",
+   "onde": "Build Up · IR"
+  },
+  {
+   "nome": "Payout",
+   "delta": "±10 p.p.",
+   "mais": 21.1855170993705,
+   "menos": 20.4622368665918,
+   "impacto": 0.36164011638934923,
+   "conf": "🟡",
+   "onde": "Build Up · Payout"
+  },
+  {
+   "nome": "Crescimento real de longo prazo (g)",
+   "delta": "±0,5 p.p.",
+   "mais": 20.9633325207745,
+   "menos": 20.6972849684094,
+   "impacto": 0.1330237761825508,
+   "conf": "🟡",
+   "onde": "Valuation · PIB LP"
+  }
+ ],
+ "cenarios": {
+  "Base Case": 20.8238769829812,
+  "Upside Case": 37.6187017929884,
+  "Downside Case": 5.19838572863449
+ },
+ "materialidade": {
+  "cart": {
+   "upside": 23.1937709721834,
+   "downside": 15.8758818194224,
+   "faixa_pct": 0.3514181897415989
+  },
+  "cor": {
+   "upside": 24.7855837287279,
+   "downside": 16.4843131202625,
+   "faixa_pct": 0.3986419347007192
+  },
+  "nim": {
+   "upside": 25.3680979282478,
+   "downside": 13.2873035319321,
+   "faixa_pct": 0.5801414600263443
+  },
+  "roet": {
+   "upside": 24.202677901382,
+   "downside": 17.4450760645803,
+   "faixa_pct": 0.3245121858107647
+  }
+ },
+ "cenarios_usados": [
+  "cart",
+  "cor",
+  "nim",
+  "roet"
+ ],
+ "erros": [],
+ "justo": 18.7340459138297,
+ "ke": 0.167505525
+}

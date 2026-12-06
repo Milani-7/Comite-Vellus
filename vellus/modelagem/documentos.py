@@ -22,8 +22,9 @@ from vellus.fontes.base import get
 
 # assuntos/categorias que interessam para modelar (ordem = prioridade)
 FILTROS = [
-    ("release", r"(?i)release|resultado.*trimestr|demonstra..o de resultado"),
-    ("apresentacao", r"(?i)apresenta..es? a analistas|apresenta..o.*resultado|apresenta..o institucional"),
+    ("release", r"(?i)^(?!.*cronograma).*(release|an.lise gerencial|resultado.*trimestr|demonstra..o de resultado)"),
+    ("apresentacao", r"(?i)apresenta..es? a analistas|apresenta..o.*resultado|apresenta..o institucional"
+     r"|apresenta..o da teleconfer"),
     ("fato_relevante", r"(?i)^fato relevante$"),
     ("guidance", r"(?i)proje..es|guidance"),
 ]

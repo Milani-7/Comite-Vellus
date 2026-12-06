@@ -18,6 +18,8 @@ Todo modelo gerado pelo Comitê Vellus segue este padrão. Mudanças pedidas pel
   (BCB) × participação, spread e perda por produto, pessoas × custo por pessoa; energia = contrato a contrato.
   A nota responde: "qual a conta, e o que justifica esse número daqui a 10 anos?". Se não dá para explicar, a
   premissa está errada. Para premissas de longo prazo, definir o nível maduro (com motivo) e o prazo de convergência.
+- **Ke pelo CAPM é o principal**: o preço-alvo usa sempre Ke = Rf (NTN-B + IPCA) + β × prêmio de risco. O Ke/TIR
+  implícito no preço de mercado é só checagem de referência, nunca a base do valuation.
 - **Aba `Summary`** (primeira aba), no formato do modelo da Ascenty do usuário: à esquerda, bloco "Última
   atualização" + empresa + preço-alvo, preço, upside, Ke, valor de mercado e o resumo do valuation; à direita,
   tabelas por ano (histórico + projeção, cabeçalho na cor da empresa) com Key Financials, Balanço, Retorno e

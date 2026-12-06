@@ -1,0 +1,83 @@
+"""Dicionário dos indicadores: nome, fórmula, fonte, formato e sentido (usado só na pontuação da Fase 3).
+sentido: +1 = maior é melhor; −1 = menor é melhor; 0 = depende/contexto."""
+
+from __future__ import annotations
+
+# indicador: (nome, fórmula, fonte, formato, sentido)
+D: dict[str, tuple[str, str, str, str, int]] = {
+    # ---------- bancos
+    "roe_12m": ("ROE 12 meses", "lucro 12m / média do PL (hoje e 1 ano antes)", "IF.data rel. 1 e 4", "pct", 1),
+    "roe_tri_anualizado": ("ROE do trimestre anualizado", "lucro do tri × 4 / PL médio do tri", "IF.data", "pct", 1),
+    "roa_12m": ("ROA 12 meses", "lucro 12m / ativo médio", "IF.data", "pct", 1),
+    "margem_financeira": ("Margem financeira (NIM aprox.)", "(resultado de intermediação − provisão) 12m / ativo médio",
+                          "IF.data rel. 4", "pct", 1),
+    "custo_do_risco": ("Custo do risco", "despesa de provisão 12m / carteira média", "IF.data rel. 4", "pct", -1),
+    "eficiencia": ("Índice de eficiência", "(pessoal + administrativas) / (margem antes da provisão + serviços)",
+                   "IF.data rel. 4", "pct", -1),
+    "servicos_receita": ("Serviços / receita", "tarifas e serviços / (margem antes da provisão + serviços)",
+                         "IF.data rel. 4", "pct", 1),
+    "basileia": ("Índice de Basileia", "patrimônio de referência / RWA", "IF.data rel. 5", "pct", 1),
+    "cet1": ("Capital principal (CET1)", "capital principal / RWA", "IF.data rel. 5", "pct", 1),
+    "alavancagem": ("Razão de alavancagem", "nível I / exposição total", "IF.data rel. 5", "pct", 1),
+    "folga_basileia": ("Folga sobre Basileia mínima", "Basileia − mínimo regulatório (YAML)", "IF.data", "pct", 1),
+    "capacidade_payout": ("Capacidade de payout", "(capital acima da meta de CET1 + lucro não retido) / lucro 12m",
+                          "IF.data", "x", 1),
+    "credito_depositos": ("Crédito / depósitos", "carteira / depósitos", "IF.data rel. 1 e 3", "x", -1),
+    "depositos_captacoes": ("Depósitos / captações", "depósitos / captações totais", "IF.data rel. 1 e 3", "pct", 1),
+    "custo_captacao_pct_cdi": ("Custo de captação (% do CDI)", "despesa de captação 12m / captação média / CDI 12m",
+                               "IF.data + BCB", "pct", -1),
+    "credito_cresc_12m": ("Crescimento da carteira 12m", "carteira hoje / 1 ano antes − 1", "IF.data", "pct", 0),
+    "npl": ("Inadimplência (E–H até 2024; ativos problemáticos 2025+)", "saldo problemático / carteira doméstica",
+            "IF.data rel. 8/16", "pct", -1),
+    "inad_90d": ("Inadimplência 90 dias (2025+)", "inadimplência / carteira doméstica", "IF.data rel. 16", "pct", -1),
+    "cobertura": ("Cobertura", "estoque de provisão / saldo problemático", "IF.data rel. 2, 8/16", "x", 1),
+    "formacao_npl_12m": ("Formação de inadimplência 12m (estimada)",
+                         "Σ(Δ saldo problemático + baixas estimadas) / carteira; "
+                         "baixas = despesa − Δ estoque de provisão",
+                         "IF.data", "pct", -1),
+    "atraso_15d_pf": ("Atraso > 15 dias PF", "vencido a partir de 15 dias / carteira PF", "IF.data rel. 11", "pct", -1),
+    "atraso_15d_pj": ("Atraso > 15 dias PJ", "vencido a partir de 15 dias / carteira PJ", "IF.data rel. 13", "pct", -1),
+    "maior_modalidade_part": ("Peso da maior modalidade", "saldo da maior modalidade / carteira PF+PJ",
+                              "IF.data rel. 11/13", "pct", -1),
+    "part_pf": ("Peso de pessoa física", "carteira PF / carteira PF+PJ", "IF.data rel. 11/13", "pct", 0),
+    "pvp": ("P/VP", "valor de mercado / patrimônio líquido", "B3 + IF.data/CVM", "x", -1),
+    "pl_preco_lucro": ("P/L", "valor de mercado / lucro 12m", "B3 + IF.data/CVM", "x", -1),
+    "pvp_justo": ("P/VP justo (Gordon)", "(ROE sustentável − g) / (Ke − g)", "cálculo", "x", 0),
+    "gap_pvp": ("Desconto para o P/VP justo", "P/VP justo / P/VP − 1", "cálculo", "pct", 1),
+    "retorno_implicito": ("Retorno implícito", "ROE sustentável / P/VP × payout sustentável + g", "cálculo", "pct", 1),
+    "retorno_vs_cdi": ("Retorno implícito − CDI líquido", "retorno implícito − CDI × (1 − IR)", "cálculo", "pct", 1),
+    "desconto_holding": ("Desconto da holding",
+                         "1 − valor de mercado / Σ(participação econômica × valor das investidas listadas no universo)",
+                         "FRE + B3", "pct", 1),
+    # ---------- transmissão / CVM
+    "lucro_12m": ("Lucro 12 meses (R$)", "YTD + ano anterior − YTD do ano anterior", "CVM ITR/DFP", "brl", 1),
+    "ebitda_12m": ("EBITDA IFRS 12m (R$)", "EBIT + depreciação e amortização (IFRS, não regulatório)", "CVM", "brl", 1),
+    "dl_ebitda": ("Dívida líquida / EBITDA", "(empréstimos + debêntures − caixa) / EBITDA IFRS 12m", "CVM", "x", -1),
+    "dl_fco": ("Dívida líquida / FCO", "dívida líquida / fluxo de caixa operacional 12m", "CVM", "x", -1),
+    "custo_divida": ("Custo da dívida", "despesas financeiras 12m / dívida bruta média", "CVM", "pct", -1),
+    "payout_caixa": ("Payout (caixa)", "dividendos e JCP pagos 12m / lucro 12m", "CVM DFC", "pct", 0),
+    "margem_ebitda": ("Margem EBITDA IFRS", "EBITDA 12m / receita 12m", "CVM", "pct", 1),
+    "equivalencia_lucro": ("Equivalência / lucro", "equivalência patrimonial 12m / lucro 12m", "CVM", "pct", 0),
+    "ev_ebitda": ("EV/EBITDA", "(valor de mercado + dívida líquida + minoritários) / EBITDA IFRS", "B3 + CVM", "x", -1),
+    "ev_fco": ("EV/FCO", "EV / fluxo de caixa operacional 12m", "B3 + CVM", "x", -1),
+    "spread_dy_ntnb": ("Spread DY − NTN-B 10 anos", "DY 12m − taxa real da NTN-B ~10 anos", "B3 + Tesouro", "pct", 1),
+    # ---------- mercado
+    "preco": ("Preço", "último fechamento", "B3 COTAHIST", "brl", 0),
+    "valor_mercado": ("Valor de mercado (R$)", "Σ ações em circulação × preço da classe", "CVM + B3", "brl", 0),
+    "liquidez_21d": ("Liquidez 21 pregões (R$/dia)", "média do volume financeiro", "B3", "brl", 1),
+    "volatilidade_1a": ("Volatilidade 1 ano", "desvio-padrão dos retornos diários × √252", "B3", "pct", -1),
+    "beta_1a": ("Beta 1 ano", "cov(ação, Ibov) / var(Ibov)", "B3 + Yahoo", "x", -1),
+    "retorno_1m": ("Retorno 1 mês (total)", "com proventos reinvestidos", "B3", "pct", 0),
+    "retorno_3m": ("Retorno 3 meses (total)", "com proventos reinvestidos", "B3", "pct", 0),
+    "retorno_12m": ("Retorno 12 meses (total)", "com proventos reinvestidos", "B3", "pct", 0),
+    "momentum_12_1": ("Momentum 12−1", "retorno de 12 meses excluindo o último mês", "B3", "pct", 1),
+    "momentum_rel_setor": ("Momentum relativo ao setor", "momentum 12−1 − média do setor (pesos iguais)", "B3",
+                           "pct", 1),
+    "drawdown_52s": ("Queda desde a máxima de 52 semanas", "preço ajustado / máxima 52s − 1", "B3", "pct", 0),
+    "dy_12m": ("Dividend yield 12m (bruto)", "proventos com data-com nos últimos 12m / preço", "B3", "pct", 1),
+    "dy_12m_liquido": ("Dividend yield 12m líquido", "JCP com 15% de IR", "B3", "pct", 1),
+    "faca_caindo": ("Faca caindo", "retorno 3m abaixo do limite e 1m negativo (YAML)", "B3", "flag", -1),
+}
+
+FORMATO = {k: v[3] for k, v in D.items()}
+NOME = {k: v[0] for k, v in D.items()}

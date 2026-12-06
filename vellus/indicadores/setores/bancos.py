@@ -31,7 +31,7 @@ ESTOQUES: dict[str, dict[str, list[str]]] = {
         "basileia": ["Índice de Basileia"],
         "cet1": ["Índice de Capital Principal"],
         "alavancagem": ["Razão de Alavancagem"],
-        "rwa": ["Ativos Ponderados pelo Risco"],
+        "rwa": ["Ativos Ponderados pelo Risco (RWA)", "Ativos Ponderados pelo Risco"],
         "capital_principal": ["Capital Principal para Comparação com RWA"],
     },
 }
@@ -51,6 +51,7 @@ FLUXOS: dict[str, list[str]] = {  # relatório 4
     "administrativas": ["Despesas Administrativas"],
 }
 RISCO_EH = ["E", "F", "G", "H"]
+GRUPO = {"provisao_estoque": r"^Operações de Crédito$", "depositos": r"^Captações - Dep"}  # campos dentro de grupos
 
 
 def nome_base(coluna: str) -> str:
@@ -74,9 +75,12 @@ def campos(ifd: pd.DataFrame) -> pd.DataFrame:
     for rel, mapa in ESTOQUES.items():
         r = ifd[ifd["relatorio"] == rel].sort_values("sem_grupo", ascending=False)
         for campo, nomes in mapa.items():
-            v = r[r["nome"].isin(nomes)].drop_duplicates(chave)
+            v = r[r["nome"].isin(nomes)]
+            if campo in GRUPO:
+                v = v[v["grupo"].fillna("").str.contains(GRUPO[campo], regex=True)]
+            v = v.drop_duplicates(chave)
             partes.append(v.set_index(chave)["valor"].rename(campo))
-    r4 = ifd[(ifd["relatorio"] == "4") & ifd["sem_grupo"]]
+    r4 = ifd[ifd["relatorio"] == "4"]  # contas do resultado vêm dentro de grupos (receitas, despesas...)
     for campo, nomes in FLUXOS.items():
         v = r4[r4["nome"].isin(nomes)].drop_duplicates(chave + ["nome"]).groupby(chave)["valor"].sum(min_count=1)
         partes.append(v.rename(campo + "_sem"))
@@ -86,7 +90,8 @@ def campos(ifd: pd.DataFrame) -> pd.DataFrame:
         if not len(r):
             continue
         p = r.pivot_table(index=chave, columns="coluna", values="valor", aggfunc="first")
-        dom = p.get("Total Geral", np.nan) - p.get("Total Exterior", 0).fillna(0)
+        exterior = p["Total Exterior"].fillna(0) if "Total Exterior" in p else 0.0
+        dom = p.get("Total Geral", np.nan) - exterior  # banco sem operação no exterior não tem a coluna
         npl = p[[c for c in RISCO_EH if c in p.columns]].sum(axis=1, min_count=1) if col_npl is None else p.get(col_npl)
         partes.append(pd.Series(npl, index=p.index, name=f"npl_saldo_{rel}"))
         partes.append(pd.Series(dom, index=p.index, name=f"carteira_risco_{rel}"))
@@ -166,6 +171,7 @@ def indicadores(ifd: pd.DataFrame, cdi_12m: pd.Series | None = None, cfg: dict[s
         out["custo_captacao_pct_cdi"] = custo / cdi
     # crédito
     out["credito_cresc_12m"] = df["carteira"] / g["carteira"].shift(4) - 1
+    out["carteira_ativo"] = df["carteira"] / df["ativo_total"]
     out["npl"] = df["npl_saldo"] / df["carteira_risco"]
     out["inad_90d"] = df["inad_90d"]
     out["cobertura"] = df["provisao_estoque"].abs() / df["npl_saldo"]
@@ -205,7 +211,8 @@ def modalidades(ifd: pd.DataFrame) -> pd.DataFrame:
 
 def resumo_modalidades(m: pd.DataFrame, limiar_part: float = 0.05) -> pd.DataFrame:
     """Por (cnpj, periodo): maior modalidade, concentração (HHI), atraso 15d PF/PJ e a modalidade relevante que
-    mais cresce. Alerta de concentração: modalidade com > 10% da carteira crescendo > 2× a carteira (mín. 5%)."""
+    mais cresce. Alerta de concentração: modalidade com > 10% da carteira crescendo mais que o dobro da
+    carteira E mais de 25 p.p. acima dela (base mínima 5%)."""
     if not len(m):
         return pd.DataFrame()
     totais = m.groupby(["cnpj", "periodo"])["saldo"].sum()
@@ -228,7 +235,8 @@ def resumo_modalidades(m: pd.DataFrame, limiar_part: float = 0.05) -> pd.DataFra
             d["modalidade_mais_cresce_12m"] = rapida["cresc_12m"]
             ct = cresc_tot.get((cnpj, per), np.nan)
             base = max(ct, 0.05) if not pd.isna(ct) else 0.05
-            d["alerta_concentracao"] = bool(rapida["participacao"] > 0.10 and rapida["cresc_12m"] > 2 * base)
+            d["alerta_concentracao"] = bool(rapida["participacao"] > 0.10
+                                            and rapida["cresc_12m"] > max(2 * base, base + 0.25))
         linhas.append(d)
     return pd.DataFrame(linhas).sort_values(["cnpj", "periodo"]).reset_index(drop=True)
 
@@ -254,9 +262,14 @@ def ke_nominal(juro_real_longo: float, ipca_esperado: float, premio: float) -> f
     return (1 + juro_real_longo) * (1 + ipca_esperado) - 1 + premio
 
 
-def subgrupo_corrigido(perfil: str, part_pf: float | None, cfg: dict[str, Any]) -> str:
-    """Banco grande com carteira majoritariamente PJ não é varejo: vira 'grande de atacado' (ex.: BTG)."""
-    lim = cfg.get("bancos", {}).get("varejo_min_pf", 0.35)
-    if perfil == "grande de varejo" and part_pf is not None and not pd.isna(part_pf) and part_pf < lim:
-        return "grande de atacado"
-    return perfil
+def subgrupo_corrigido(perfil: str, part_pf: float | None, carteira_ativo: float | None,
+                       cfg: dict[str, Any]) -> str:
+    """Banco grande que não vive de crédito de varejo vira 'grande de atacado' (ex.: BTG): pouca pessoa física
+    na carteira OU carteira de crédito pequena perto do ativo (banco de investimento/tesouraria)."""
+    b = cfg.get("bancos", {})
+    if perfil != "grande de varejo":
+        return perfil
+    pouca_pf = part_pf is not None and not pd.isna(part_pf) and part_pf < b.get("varejo_min_pf", 0.35)
+    pouco_credito = carteira_ativo is not None and not pd.isna(carteira_ativo) and \
+        carteira_ativo < b.get("varejo_min_carteira_ativo", 0.32)
+    return "grande de atacado" if pouca_pf or pouco_credito else perfil

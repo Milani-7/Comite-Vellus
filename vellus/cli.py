@@ -3,6 +3,7 @@
 verificar-fontes   testa cada fonte e escreve docs/RELATORIO_FONTES.md
 ingerir            baixa tudo para o armazém (incremental)
 fase1              ingerir + verificar-fontes (é o que o workflow da Fase 1 roda)
+indicadores        calcula os indicadores do dia (ou --data AAAA-MM-DD), grava no armazém e gera o Excel
 """
 
 from __future__ import annotations
@@ -15,7 +16,8 @@ from vellus import ingestao, relatorio_fontes
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="vellus")
-    p.add_argument("comando", choices=["verificar-fontes", "ingerir", "fase1"])
+    p.add_argument("comando", choices=["verificar-fontes", "ingerir", "fase1", "indicadores"])
+    p.add_argument("--data", default=None, help="data de corte (point-in-time), padrão: hoje")
     p.add_argument("--anos", type=int, default=None, help="profundidade do histórico (padrão: YAML)")
     a = p.parse_args(argv)
     if a.comando in ("ingerir", "fase1"):
@@ -25,6 +27,16 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Relatório: {relatorio_fontes.escrever(v)}")
         for x in v:
             print(f"{'OK   ' if x.ok else 'FALHA'} {x.fonte}: {x.detalhe}")
+    if a.comando == "indicadores":
+        from vellus.indicadores import calculo, excel
+
+        res = calculo.calcular(a.data)
+        n = calculo.gravar(res)
+        arq = excel.exportar(res)
+        print(excel.resumo_texto(res))
+        print(f"{n} leituras gravadas; Excel: {arq}")
+        for alerta in res.alertas:
+            print(f"  ALERTA {alerta}")
     return 0
 
 

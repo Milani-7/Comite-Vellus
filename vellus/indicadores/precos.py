@@ -10,6 +10,7 @@
 
 from __future__ import annotations
 
+import itertools
 import math
 import re
 from dataclasses import dataclass
@@ -20,6 +21,11 @@ import pandas as pd
 from vellus.armazenamento.armazem import Armazem
 
 CLASSE = {"3": "ON", "4": "PN", "5": "PN", "6": "PN", "7": "PN", "8": "PN", "11": "UNT"}
+# rótulo dos proventos na B3 por sufixo do ticker (o primeiro que existir)
+CLASSE_PROVENTO = {"3": ["ON"], "4": ["PN", "PNA"], "5": ["PNA", "PN"], "6": ["PNB", "PN"], "7": ["PNC", "PN"],
+                   "8": ["PND", "PN"], "11": ["UNT"]}
+RAZOES = sorted({r for b in (2, 3, 4, 5, 8, 10, 20, 25, 50, 100) for r in (b, 1 / b)})
+ALERTA_SALTO_DIAS = 400  # saltos sem explicação mais antigos que isso não afetam os indicadores atuais
 
 
 def classe_do_ticker(ticker: str) -> str:
@@ -49,8 +55,8 @@ class Precos:
     def cadeia(self, ticker: str, cnpj: str) -> list[str]:
         """Códigos da mesma empresa e classe que antecederam `ticker` (renomeações)."""
         sufixo = re.sub(r"^[A-Z]{4}", "", ticker)
-        cands = set(self.tick.loc[self.tick["cnpj"] == cnpj, "ticker"]) if len(self.tick) else set()
-        cands = [t for t in cands if re.sub(r"^[A-Z]{4}", "", t) == sufixo and t != ticker]
+        todos = set(self.tick.loc[self.tick["cnpj"] == cnpj, "ticker"]) if len(self.tick) else set()
+        cands = [t for t in todos if re.sub(r"^[A-Z]{4}", "", t) == sufixo and t != ticker]
         datas = self.cot[self.cot["ticker"].isin(cands + [ticker])].groupby("ticker")["data"].agg(["min", "max"])
         if ticker not in datas.index:
             return [ticker]
@@ -69,32 +75,59 @@ class Precos:
         chave = f"{cnpj}:{ticker}"
         if chave not in self._cache:
             cad = self.cadeia(ticker, cnpj)
-            df = self.cot[self.cot["ticker"].isin(cad)].sort_values("data")
+            df = self.cot[self.cot["ticker"].isin(cad) & (self.cot["fechamento"] > 0)].sort_values("data")
             df = df.drop_duplicates("data", keep="last").set_index("data")
             self._cache[chave] = df[["ticker", "fechamento", "volume", "isin"]]
         return self._cache[chave]
 
     def fatores_split(self, df: pd.DataFrame) -> pd.Series:
-        """Fator acumulado para trazer preços antigos à base de ações de hoje (preço_ajustado = preço × fator)."""
+        """Fator acumulado para trazer preços antigos à base de ações de hoje (preço_ajustado = preço × fator).
+
+        1. Eventos oficiais da B3 (desdobramento, grupamento, bonificação). Eventos na mesma data são combinados
+           (ex.: grupamento 100:1 + desdobramento 1:199). O fator da B3 tem formatos ambíguos (% ou razão): vale a
+           leitura que bate com o salto real do preço na data ex (tolerância de 25%).
+        2. Salto de preço de um dia para o outro numa razão "redonda" (2, 3, 4, 5, 10...) sem evento oficial:
+           desdobramento inferido pelo preço — aplicado e registrado como alerta (a B3 nem sempre lista
+           eventos de códigos antigos, ex.: TRPL4 em 2019)."""
         fator = pd.Series(1.0, index=df.index)
-        if not len(self.eventos) or not len(df):
+        if not len(df):
             return fator
-        ev = self.eventos[self.eventos["isin"].isin(set(df["isin"])) &
-                          self.eventos["tipo"].str.contains("DESDOBR|GRUPAM|BONIF", regex=True)]
-        for _, e in ev.iterrows():
-            depois = df.index[df.index > e["data_com"]]
-            antes = df.index[df.index <= e["data_com"]]
+        usados: set[pd.Timestamp] = set()
+        ev = self.eventos.iloc[0:0] if not len(self.eventos) else self.eventos[
+            self.eventos["isin"].isin(set(df["isin"])) & self.eventos["tipo"].str.contains("DESDOBR|GRUPAM|BONIF")]
+        for data_com, grupo in ev.groupby("data_com"):
+            depois = df.index[df.index > data_com]
+            antes = df.index[df.index <= data_com]
             if not len(depois) or not len(antes):
                 continue
             obs = df.at[antes[-1], "fechamento"] / df.at[depois[0], "fechamento"]  # quanto o preço "caiu"
-            f = e["fator"]
-            cands = [1 + f / 100, f, 1 / f if f else math.nan, 1 / (1 + f / 100)]
-            melhor = min(cands, key=lambda c: abs(math.log(c / obs)) if c and c > 0 and obs > 0 else 9e9)
+            leituras = [[1 + f / 100, f, 1 / f if f else math.nan, 1 / (1 + f / 100)] for f in grupo["fator"]]
+            combos = [math.prod(c) for c in itertools.product(*leituras)]
+            melhor = min(combos, key=lambda c: abs(math.log(c / obs)) if c and c > 0 else 9e9)
             if abs(math.log(melhor / obs)) > math.log(1.25):
-                self.alertas.append(f"{df['ticker'].iloc[-1]}: evento {e['tipo']} {e['data_com']:%d/%m/%Y} fator "
-                                    f"{f} não bate com o preço (salto observado {obs:.2f}x) — ignorado")
+                self.alertas.append(f"{df['ticker'].iloc[-1]}: evento {'+'.join(grupo['tipo'])} em "
+                                    f"{data_com:%d/%m/%Y} (fator {list(grupo['fator'])}) não bate com o preço "
+                                    f"(salto observado {obs:.2f}x) — ignorado")
                 continue
             fator.loc[antes] /= melhor
+            usados.add(depois[0])
+        # desdobramentos/grupamentos que a B3 não listou
+        f = df["fechamento"]
+        salto = f.shift(1) / f
+        for d in salto.index[(salto > 1.4) | (salto < 1 / 1.4)]:
+            if any(abs((d - u).days) <= 5 for u in usados):
+                continue
+            i = df.index.get_loc(d)
+            antes_, depois_ = f.iloc[max(0, i - 5):i], f.iloc[i:i + 6]
+            if len(antes_) < 3 or len(depois_) < 3 or antes_.max() / antes_.min() > 1.15 \
+                    or depois_.max() / depois_.min() > 1.15:
+                continue  # nível novo precisa se sustentar dos dois lados (senão é só papel ilíquido oscilando)
+            obs = salto[d]
+            redondo = min(RAZOES, key=lambda r: abs(math.log(r / obs)))
+            if abs(math.log(redondo / obs)) <= math.log(1.04):
+                fator.loc[df.index < d] /= redondo
+                self.alertas.append(f"{df['ticker'].iloc[-1]}: desdobramento/grupamento inferido pelo preço em "
+                                    f"{d:%d/%m/%Y} (razão {redondo:g}; não consta nos eventos da B3)")
         return fator
 
     def ajustada(self, ticker: str, cnpj: str) -> pd.DataFrame:
@@ -104,8 +137,7 @@ class Precos:
             return df
         df["fech_aj"] = df["fechamento"] * self.fatores_split(df)
         # proventos da classe (por ação, na base de hoje) — data ex = 1º pregão depois da data-com
-        cls = classe_do_ticker(ticker)
-        p = self.prov_classe(cnpj_ticker=ticker, classe=cls)
+        p = self.prov_classe(ticker)
         df["provento"] = 0.0
         for _, r in p.iterrows():
             ex = df.index[df.index > r["data_com"]]
@@ -114,24 +146,32 @@ class Precos:
         ret = (df["fech_aj"] + df["provento"]) / df["fech_aj"].shift(1) - 1
         df["ret"] = ret
         df["indice_rt"] = (1 + ret.fillna(0)).cumprod()
-        sem = df["ret"].abs() > 0.4
+        sem = (df["ret"].abs() > 0.4) & (df.index >= self.ate - pd.Timedelta(days=ALERTA_SALTO_DIAS))
         for d in df.index[sem]:
             self.alertas.append(f"{ticker}: variação de {df.at[d, 'ret']:+.0%} em {d:%d/%m/%Y} sem evento que explique")
         return df
 
-    def prov_classe(self, cnpj_ticker: str, classe: str) -> pd.DataFrame:
-        """Proventos em dinheiro da classe do ticker, pelo nome de pregão da B3."""
+    def prov_classe(self, cnpj_ticker: str, classe: str = "") -> pd.DataFrame:
+        """Proventos em dinheiro da classe do ticker (pelo nome de pregão da B3 e pelo sufixo: 5 = PNA, 6 = PNB...)."""
         if not len(self.prov):
             return self.prov
         nome = self._nome_pregao.get(cnpj_ticker[:4]) if hasattr(self, "_nome_pregao") else None
         p = self.prov[self.prov["nome_pregao"] == nome] if nome else self.prov.iloc[0:0]
-        alvo = {"ON": ["ON"], "PN": ["PN", "PNA", "PNB"], "UNT": ["UNT"]}.get(classe, [classe])
-        if classe == "PN":  # PNA/PNB: usa a que existir
-            for c in ("PN", "PNA", "PNB"):
-                if (p["classe"] == c).any():
-                    alvo = [c]
-                    break
-        return p[p["classe"].isin(alvo)]
+        for c in CLASSE_PROVENTO.get(re.sub(r"^[A-Z]{4}", "", cnpj_ticker), [classe]):
+            if (p["classe"] == c).any():
+                return p[p["classe"] == c]
+        return p.iloc[0:0]
+
+    def acoes_por_unit(self, ticker_unit: str) -> float | None:
+        """Quantas ações equivalem a uma unit, pela razão provento da UNT / provento da ON no mesmo evento
+        (ex.: TAEE11 = 3). Usado quando só a unit negocia."""
+        nome = getattr(self, "_nome_pregao", {}).get(ticker_unit[:4])
+        p = self.prov[self.prov["nome_pregao"] == nome]
+        u = p[p["classe"] == "UNT"].groupby(["data_com", "tipo"])["valor_por_acao"].sum()
+        o = p[p["classe"] == "ON"].groupby(["data_com", "tipo"])["valor_por_acao"].sum()
+        r = (u / o).dropna()
+        r = r[(r > 0.5) & (r < 20)]
+        return round(float(r.median()), 2) if len(r) >= 2 else None
 
     def registrar_nomes(self, raiz_para_nome: dict[str, str]) -> None:
         self._nome_pregao = raiz_para_nome
@@ -172,7 +212,7 @@ class Precos:
         df = df if df is not None else self.ajustada(ticker, cnpj)
         data = data or df.index[-1]
         preco = float(df.loc[:data, "fechamento"].iloc[-1])
-        p = self.prov_classe(ticker, classe_do_ticker(ticker))
+        p = self.prov_classe(ticker)
         p = p[(p["data_com"] > data - pd.Timedelta(days=365)) & (p["data_com"] <= data)]
         jcp = p["tipo"].str.contains("JRS|JUROS", regex=True)
         bruto = float(p["valor_por_acao"].sum())

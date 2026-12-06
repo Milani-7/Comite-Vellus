@@ -97,20 +97,28 @@ def macro_em(arm: Armazem, data: pd.Timestamp, cfg: dict[str, Any] | None = None
     saldo = serie_sgs(sgs, "credito_saldo_total", data)
     m["credito_cresc_12m"] = float(saldo.iloc[-1] / saldo.iloc[-13] - 1) if len(saldo) >= 13 else float("nan")
 
-    # Regimes
-    lj = r["juros"]["limiar_pp"] / 100
-    if m["selic_var_6m"] > lj:
-        m["regime_juros"] = "subindo"
-    elif m["selic_var_6m"] < -lj:
-        m["regime_juros"] = "caindo"
-    elif not np.isnan(m["selic_esperada_12m"]) and m["selic_esperada_12m"] < m["selic"] - lj:
-        m["regime_juros"] = "no pico"
-    else:
-        m["regime_juros"] = "estável"
-    lc = r["credito"]["limiar_pp"] / 100
-    dv = m.get("inadimplencia_total_var_6m", float("nan"))
-    m["regime_credito"] = "deteriorando" if dv > lc else "melhorando" if dv < -lc else "estável"
+    m["regime_juros"] = regime_juros(m["selic"], m["selic_var_6m"], m["selic_esperada_12m"],
+                                     r["juros"]["limiar_pp"] / 100)
+    m["regime_credito"] = regime_credito(m.get("inadimplencia_total_var_6m", float("nan")),
+                                         r["credito"]["limiar_pp"] / 100)
     return m
+
+
+def regime_juros(selic: float, var_6m: float, esperada_12m: float, limiar: float) -> str:
+    """subindo / caindo pela variação em 6 meses; parado mas com queda esperada pelo Focus = 'no pico'."""
+    if var_6m > limiar:
+        return "subindo"
+    if var_6m < -limiar:
+        return "caindo"
+    if not np.isnan(esperada_12m) and esperada_12m < selic - limiar:
+        return "no pico"
+    return "estável"
+
+
+def regime_credito(var_inad_6m: float, limiar: float) -> str:
+    if var_inad_6m > limiar:
+        return "deteriorando"
+    return "melhorando" if var_inad_6m < -limiar else "estável"
 
 
 def historico_macro(arm: Armazem, datas: list[pd.Timestamp]) -> pd.DataFrame:

@@ -1,0 +1,131 @@
+# =============================================================
+# COMITÊ VELLUS v2 — CONFIGURAÇÃO
+# Tudo o que é regra fica aqui: pesos, limites, filtros, horários e setores.
+# Percentuais em decimal: 0.15 = 15%. Valores em R$.
+# =============================================================
+
+geral:
+  fuso: America/Sao_Paulo
+  setores_ativos: [bancos, transmissao]   # para um 3º setor: config/setores/<nome>.yaml + vellus/indicadores/setores/<nome>.py
+
+# Decisões do dono (06/12/2026)
+custo_zero: true          # nenhuma fonte, API ou serviço pago
+llm: desligado            # classificação de eventos por regras; sem API paga
+dashboard: desligado      # saídas = Telegram + Excel
+
+horarios:                 # horário de Brasília (o GitHub roda em UTC = Brasília + 3h e pode atrasar 5–20 min)
+  diario: "19:30"         # dias úteis, rodada completa
+  semanal: "sab 09:00"
+  vigia_util: {inicio: "07:00", fim: "22:00", a_cada_min: 30}
+  vigia_fim_semana: {a_cada_min: 120}
+  silencio: {inicio: "23:00", fim: "07:00"}
+
+fundo:
+  n_acoes: 6
+  peso_max_acao: 0.25
+  peso_max_setor: 0.60
+  drift_max: 0.05
+  ir_cdi: 0.15
+  ir_jcp: 0.15
+  margem_seguranca_hurdle: 0.02
+
+# -------------------------------------------------------------
+# DADOS
+# -------------------------------------------------------------
+dados:
+  historico_anos: 10                 # profundidade de CVM, cotações e macro
+  ifdata_atraso_dias: 90             # IF.data não informa a data de publicação (premissa P4)
+  quebra_4966: "2025-01-01"          # Resolução CMN 4.966: nova série de crédito
+  reconciliacao_preco_max: 0.01      # COTAHIST x Yahoo
+  reconciliacao_provento_max: 0.02   # B3 x Yahoo
+  staleness_dias:                    # acima disso a fonte é considerada atrasada (dias corridos)
+    cvm_cadastro: 4
+    cvm_dfp_itr: 120
+    cvm_ipe: 4
+    cvm_rad: 4
+    bcb_sgs: 5
+    bcb_focus: 10
+    bcb_ifdata: 200
+    tesouro: 5
+    b3_cotahist: 5
+    b3_proventos: 10
+    yahoo: 5
+    ons: 60
+  limites_absurdos:
+    roe: [-1.0, 1.0]
+    pvp: [0.0, 20.0]
+    dy: [0.0, 0.5]
+    basileia: [0.0, 1.0]
+
+  sgs:                               # códigos de série do BCB/SGS (checados em verificar-fontes)
+    cdi_diario: 12
+    cdi_anual: 4389
+    selic_meta: 432
+    ipca_mensal: 433
+    igpm_mensal: 189
+    inadimplencia_total: 21082
+    inadimplencia_pf: 21084
+    inadimplencia_pj: 21083
+    credito_saldo_total: 20539
+
+# -------------------------------------------------------------
+# UNIVERSO (descoberta automática, sem lista de tickers)
+# -------------------------------------------------------------
+universo:
+  setores_cvm_candidatos:            # pré-filtro no cadastro da CVM
+    bancos: ["^Bancos$", "Emp\\. Adm\\. Part\\. - Bancos", "Intermedia[cç][aã]o Financeira"]
+    transmissao: ["Energia El[eé]trica"]
+  classificacao_b3:                  # confirmação pela classificação setorial oficial da B3
+    bancos: "Intermediários Financeiros / Bancos"
+    holdings_banco: "Holdings Diversificadas"
+    transmissao: "Energia Elétrica"
+  liquidez_min_21d: 2000000          # R$/dia (filtro de exclusão na nota, não no cadastro)
+  dias_sem_negocio_deslistada: 30
+  pure_play_transmissao: 0.80
+  transmissao_min_ativo_contrato: 0.15   # abaixo disso não é tratada como transmissora
+  peso_confianca_misto: 0.7
+  bancos_grande_ativo_min: 500000000000
+  penalidade_estatal: 5
+  excluir_bdrs: true
+
+macro:
+  regimes:
+    juros: {janela_meses: 6, limiar_pp: 0.5}
+    credito: {janela_meses: 6, limiar_pp: 0.3}
+  ke_premio: 0.05
+  g_perpetuo_real: 0.0
+  roe_sustentavel_haircut: 0.10
+
+pontuacao:
+  winsorizar: [0.05, 0.95]
+  mistura_pares_historico: [0.6, 0.4]
+  minimo_pares: 4
+  quadrante_limiar: 50
+  histerese: {entrar: 3, sair: 3, top_n: 10}
+  alerta_variacao_nota: 10
+  confianca: {alta: 0.85, media: 0.65}
+  pesos_por_setor:
+    bancos:      {valor: 0.20, qualidade: 0.25, momento: 0.15, dividendo: 0.20, risco: 0.15, eventos: 0.05}
+    transmissao: {valor: 0.25, qualidade: 0.15, momento: 0.10, dividendo: 0.25, risco: 0.20, eventos: 0.05}
+  ajustes_por_regime:
+    juros_caindo:         {transmissao: {valor: 0.05}}
+    credito_deteriorando: {bancos: {qualidade: 0.10, momento: -0.05}}
+
+filtros:
+  basileia_folga_pp: 0.015
+  excluir_parecer: [ressalva, absten, adverso]
+  reapresentacao_quarentena_dias: 30
+
+eventos:
+  materialidade_alerta_carteira: 3
+  materialidade_alerta_fora: 4
+  queda_intradiaria_alerta: 0.05
+
+carteira:
+  fonte: telegram                    # /compra e /venda; guardada CRIPTOGRAFADA no branch data
+  troca: {margem_nota: 10, rodadas_seguidas: 5, corretagem: 0.0, isencao_ir_mensal: 20000, ir_ganho: 0.15}
+  correlacao_alerta: 0.80
+
+saidas:
+  dossie_top_n: 5
+  excel: true

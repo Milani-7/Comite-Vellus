@@ -1,11 +1,24 @@
 # Comitê Vellus v2 — Plano de arquitetura (para revisão antes da Fase 1)
 
-> Status: **proposta**. Nada do robô atual foi apagado. O robô v1 continua rodando
+> Status: **aprovado com as decisões de 06/12/2026** (seção 0). Fase 1 entregue: ver `docs/RELATORIO_FONTES.md`.
+>
+> Proposta original abaixo. Nada do robô atual foi apagado. O robô v1 continua rodando
 > até o v2 estar validado (troca na Fase 6). O bot do Telegram é o mesmo: os
 > segredos `TELEGRAM_TOKEN` e `TELEGRAM_CHAT_ID` já existentes são reaproveitados
 > (não precisa criar `TELEGRAM_BOT_TOKEN`).
 
 ---
+
+## 0. Decisões do dono (06/12/2026)
+
+| # | Decisão | Consequência no projeto |
+|---|---|---|
+| D1 | ANEEL: só soluções **gratuitas** | Testar no runner do GitHub (workflow `Vellus v2 · dados`). Se bloquear: transmissão por DFP (ativo de contrato) + **ONS** (linhas por dono, disponibilidade). Nota com confiança reduzida e sem RAP por concessão. |
+| D2 | Repositório **público** (sem limite de minutos) | Carteira e movimentações **nunca** em texto aberto: guardadas criptografadas (Fase 5). Antes de abrir, o workflow de comandos do v1 é desligado (ele grava a carteira em CSV aberto). |
+| D3 | **Sem dashboard** | Saídas: Telegram (diário, alertas, semanal) + **Excel** com indicadores e decomposição das notas. |
+| D4 | Carteira **automática** pelo Telegram | `/compra`, `/venda`, `/tese`, `/gatilho` → posição e valor em R$ calculados pelo robô, proventos creditados sozinhos pela data-com oficial da B3. |
+| D5 | Custo zero | Preço oficial B3 (COTAHIST) + Yahoo (intradiário/reconciliação). brapi exige cadastro → fora. |
+| D6 | Sem LLM pago | Eventos classificados por **regras** (categoria/espécie da CVM + palavras-chave), resumo = assunto declarado pela empresa à CVM + link. Nenhum número inferido. |
 
 ## 1. Checagem prévia das fontes (feita em 06/12/2026, antes de qualquer código)
 
@@ -282,7 +295,7 @@ Os gatilhos são uma mini-linguagem `indicador operador valor [por N trimestres]
 - b) Se não funcionar: runner próprio no Brasil (um PC/Raspberry seu ou uma VPS brasileira de ~R$ 20–30/mês) só para o download da ANEEL, 1x por semana.
 - c) Sem ANEEL: transmissão só com DFP/ITR (nota com confiança “baixa”, sem RAP por concessão, sem duration da receita nem TIR implícita).
 
-**D2. Minutos do GitHub Actions.**
+**D2. Minutos do GitHub Actions.** *(decidido: público)*
 - a) Repositório **público** → minutos ilimitados. Código e dados de empresas ficam visíveis; a carteira continua secreta, mas notas e alertas gravados no branch `data` ficariam públicos.
 - b) Privado e vigia mais espaçado: 30 em 30 min só das 8h às 20h nos dias úteis e de 4 em 4 h no fim de semana (≈ 900–1.300 min/mês).
 - c) Privado + plano GitHub Pro (US$ 4/mês, 3.000 min).

@@ -1,0 +1,78 @@
+# Comitê Vellus v2 — Fase 1 (dados): verifica as fontes, baixa o histórico e guarda no branch `data`.
+# Roda ao enviar código novo para o branch de desenvolvimento ou manualmente (Actions → Run workflow).
+# Horários definitivos (diário 19h30, vigia, semanal) entram na Fase 6.
+
+name: Vellus v2 · dados
+
+on:
+  workflow_dispatch:
+    inputs:
+      anos:
+        description: "Anos de histórico"
+        default: "10"
+  push:
+    branches: [claude/serene-bohr-spq8jy]
+    paths: ["vellus/**", "config/**", ".github/workflows/vellus-dados.yml", "pyproject.toml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vellus-dados
+  cancel-in-progress: false
+
+jobs:
+  dados:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      VELLUS_DADOS: ${{ github.workspace }}/data-branch
+      VELLUS_CACHE: ${{ github.workspace }}/cache
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Trazer o branch data (ou criar)
+        run: |
+          URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          if git ls-remote --exit-code --heads origin data >/dev/null; then
+            git clone --quiet --branch data --single-branch --depth 1 "$URL" data-branch
+          else
+            mkdir data-branch
+          fi
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Cache dos arquivos baixados (CVM, B3, Tesouro)
+        uses: actions/cache@v4
+        with:
+          path: cache
+          key: vellus-v2-cache-${{ github.run_id }}
+          restore-keys: vellus-v2-cache-
+
+      - name: Instalar
+        run: uv sync --frozen
+
+      - name: Testes
+        run: uv run pytest -q
+
+      - name: Ingestão + verificação das fontes
+        run: uv run vellus fase1 --anos ${{ inputs.anos || '10' }}
+
+      - name: Relatório no resumo da execução
+        if: always()
+        run: cat docs/RELATORIO_FONTES.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Guardar dados no branch data (uma foto por execução, sem inchar o repositório)
+        if: always()
+        run: |
+          cp docs/RELATORIO_FONTES.md data-branch/ 2>/dev/null || true
+          cd data-branch
+          rm -rf .git
+          git init --quiet -b data
+          git config user.name "Comitê Vellus"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit --quiet -m "Dados $(date -u +%Y-%m-%dT%H:%MZ) · execução ${{ github.run_id }}"
+          git push --force --quiet "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" data

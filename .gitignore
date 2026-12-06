@@ -1,0 +1,9 @@
+*.pyc
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.venv/
+__pycache__/
+cache/
+data-branch/
+saida/

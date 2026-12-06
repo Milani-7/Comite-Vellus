@@ -10,6 +10,19 @@ Todo modelo gerado pelo Comitê Vellus segue este padrão. Mudanças pedidas pel
 - **Cenários só onde importam**: mais cenários = mais distância do resultado. Toda premissa candidata a cenário é
   testada trocando só ela para Upside/Downside; se mexer menos de ~5% no preço-alvo, vira premissa única.
   Registrar o teste na nota da premissa.
+- **Toda linha tem histórico**: nenhuma linha projetada aparece só de 2026 em diante. Cada linha da Build Up e da
+  FSM mostra os anos históricos (valor e variação/proporção: YoY, % da carteira, % da receita…) ao lado da projeção,
+  para o usuário comparar. Quando o dado não é divulgado, calcular/calibrar a partir do que existe e dizer na nota.
+- **Premissa com lógica, nunca média histórica**: proibido projetar repetindo média ou variação ano a ano do passado.
+  Cada linha tem um motor econômico explicável — ex.: varejo = lojas × receita por loja (ticket); banco = mercado
+  (BCB) × participação, spread e perda por produto, pessoas × custo por pessoa; energia = contrato a contrato.
+  A nota responde: "qual a conta, e o que justifica esse número daqui a 10 anos?". Se não dá para explicar, a
+  premissa está errada. Para premissas de longo prazo, definir o nível maduro (com motivo) e o prazo de convergência.
+- **Aba `Summary`** (primeira aba), no formato do modelo da Ascenty do usuário: à esquerda, bloco "Última
+  atualização" + empresa + preço-alvo, preço, upside, Ke, valor de mercado e o resumo do valuation; à direita,
+  tabelas por ano (histórico + projeção, cabeçalho na cor da empresa) com Key Financials, Balanço, Retorno e
+  eficiência, Múltiplos e **indicadores específicos do setor** (bancos: NIM, custo de crédito, NIM ajustada,
+  Nível I, participação de mercado, inadimplência; energia: RAP, EBITDA regulatório, alavancagem etc.). Tudo link.
 
 ## 1. Legenda de células (aba `Organization`, primeira do arquivo)
 
@@ -50,6 +63,7 @@ Todo modelo gerado pelo Comitê Vellus segue este padrão. Mudanças pedidas pel
 - Cada premissa com cenário tem três linhas (Base / Upside / Downside, rótulo na coluna F) e a linha usada é `XLOOKUP($D$2, $F$x:$F$y, H x:H y)`.
 
 ## 6. Estrutura de abas
+0. `Summary` — resumo (ver seção 0).
 1. `Organization` — legenda de cores.
 2. `Information` — dados operacionais, notas e perguntas em aberto.
 3. `Build Up` — direcionadores da receita e custos (lojas × receita por loja, take rate, etc.) com cenários; histórico em verde (link), projeção a partir das premissas.

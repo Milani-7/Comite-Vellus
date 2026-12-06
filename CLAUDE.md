@@ -14,6 +14,6 @@ Lido automaticamente em toda sessão do Claude Code neste repositório. O usuár
 - Antes de commitar: `uv run ruff check`, `uv run mypy vellus`, `uv run pytest -q`.
 
 ## Pedidos frequentes
-- **"Modela XXXX4" / "revisa o modelo da XXXX4"** → usar a skill `/modelar` (`.claude/skills/modelar/SKILL.md`). O usuário escolhe as empresas; nunca modelar por conta própria.
+- **"Modela XXXX4" / "revisa o modelo da XXXX4"** → usar a skill `/modelar` (`.claude/skills/modelar/SKILL.md`). O usuário escolhe as empresas; nunca modelar por conta própria. Seguir sempre a seção 0 de `docs/modelagem/PADRAO_MODELO.md` (cores da empresa, cenários só onde importam, toda linha com histórico, premissa com lógica e não média, aba Summary).
 - **Mudar indicador, peso, setor** → `config/*.yaml` (explicar o efeito no ranking).
 - **"Não recebi a mensagem"** → ver a última execução em Actions (`gh api repos/milani-7/comite-vellus/actions/runs`) e a linha "Telegram: mensagem enviada…" do log.

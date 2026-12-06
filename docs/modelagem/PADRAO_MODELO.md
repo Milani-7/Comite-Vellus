@@ -1,0 +1,61 @@
+# Padrão dos modelos (estilo e estrutura)
+
+Extraído do modelo de referência do usuário (o arquivo original não fica no repositório).
+Todo modelo gerado pelo Comitê Vellus segue este padrão. Mudanças pedidas pelo usuário estão marcadas com **(mudança)**.
+
+## 1. Legenda de células (aba `Organization`, primeira do arquivo)
+
+| Tipo | Fonte | Preenchimento | Borda | Uso |
+|---|---|---|---|---|
+| Fórmula / padrão | preta, normal | — | — | qualquer conta |
+| Soma / total | preta, **negrito** | — | — (totais de bloco: borda em cima e embaixo) | `=SUM(...)`, subtotais `(=)` |
+| Input manual | **azul** `0000FF` | — | — | dado histórico digitado (não vem de outra aba) |
+| Premissa de projeção | **azul** `0000FF` | amarelo claro `FFFFCC` | fina em cima e embaixo | toda premissa nas colunas projetadas |
+| Check do modelo | **vermelha** `FF0000` | — | — | `Ok`/`Error`, `In Balance`/`Error` |
+| Vem de outra aba | **verde** `008000` | — | — | `='Histórico'!G7`, links entre abas |
+
+## 2. Tipografia e números
+- Fonte **Aptos Narrow 11** nas tabelas; **Aptos Display** em títulos de linha principais; linhas de % em itálico.
+- Sem linhas de grade em nenhuma aba; zoom ~85%.
+- Números: `#,##0_);\(#,##0\);\–_);\–_)` (negativo entre parênteses, zero vira traço). Percentuais `0%` ou `0.0%`.
+- Unidade no cabeçalho: "in BRL thousands" (R$ mil).
+
+## 3. Cabeçalhos e seções
+- Linha 3 = anos. Histórico: fundo verde-escuro `4B612D`, texto branco negrito. Projeção: verde-claro `86AD51` (formato `General"e"` → 2026e).
+- Coluna A estreita com `*` marcando início de seção; título da seção na coluna B com a barra verde-escura.
+- Coluna B larga (~39) com os nomes das linhas; colunas de ano ~10.
+- Painéis congelados abaixo do cabeçalho e à direita dos nomes.
+- Linhas de total começam com `(=)`, `(+)`, `(-)`, `(+/-)`; abaixo de cada total uma linha em itálico de `YoY Growth`, `% of Sales` ou `% Margin`.
+- Cores das guias: azul-marinho `002060` (organização/informações), verdes (`86AD51` build up, `439133` valuation, `527717` demonstrações).
+
+## 4. Fórmulas
+- Puxar dados por ano com `IFERROR(XLOOKUP(C$3, Aba!$3:$3, Aba!7:7), "-")` — nunca referência fixa de coluna entre abas.
+- Contas sensíveis com `IFERROR(..., "ERRO")`.
+- Premissa de projeção normalmente parte do último histórico (`=$G74`, `=G244`), escrita em azul/amarelo para ficar evidente que é escolha.
+- Roll-forwards (Imobilizado, Intangível, Arrendamento, Dívida): `(=) Begining of Period` → adições/baixas/depreciação → `(=) End of Period` → `Check` contra o balanço.
+- Checks com formatação condicional (verde se "Ok"/"In Balance", vermelho se "Error").
+- Nomes definidos para os números centrais: `Ke`, `wacc`, `T.Price` (preço-alvo), `C.Price` (preço atual).
+
+## 5. Cenários
+- Seletor `SWITCH` na aba `Build Up`, célula D2, com validação de lista: `Base Case, Upside Case, Downside Case`.
+- Cada premissa com cenário tem três linhas (Base / Upside / Downside, rótulo na coluna F) e a linha usada é `XLOOKUP($D$2, $F$x:$F$y, H x:H y)`.
+
+## 6. Estrutura de abas
+1. `Organization` — legenda de cores.
+2. `Information` — dados operacionais, notas e perguntas em aberto.
+3. `Build Up` — direcionadores da receita e custos (lojas × receita por loja, take rate, etc.) com cenários; histórico em verde (link), projeção a partir das premissas.
+4. `FCFF` — NOPAT → FCFF → valor presente, perpetuidade, valor da firma → equity → preço-alvo e upside; tabela de sensibilidade (Ke × crescimento) e múltiplos (EV/EBITDA, P/L, P/VP, FCFF yield, ROE, ROIC); custo de capital.
+5. `FSM` — **histórico + projeção juntos** em uma aba: DRE, payout, balanço, roll-forwards (capex/D&A, intangível, arrendamento), resultado financeiro, capital de giro, fluxo de caixa; checks de balanço e caixa.
+6. **(mudança)** `Histórico` — **uma única aba** com DRE, balanço e fluxo de caixa reportados (no lugar de três abas separadas), blocos um abaixo do outro, cada um com seu check.
+7. Abas de apoio quando necessárias (ex.: receita por segmento, base de lojas).
+
+## 7. O que o Comitê Vellus acrescenta (sem mudar o estilo)
+- **Coluna "Fonte / nota"** logo à direita da última projeção em `Build Up`, `FSM` e `Histórico`: documento, trimestre e página de onde veio o número ou a justificativa da premissa, com grau de confiança 🟢 guidance/contrato · 🟡 tendência histórica · 🔴 julgamento.
+- **Aba `Como ler`** (antes de `Organization`): explicação em português simples do modelo e do setor.
+- **Aba `O que revisar`**: premissas ordenadas pelo impacto no preço-alvo (só as 5–10 que importam).
+- Comentários nas células-chave explicando o conceito (ex.: o que é RAP, custo de crédito).
+- Nenhum dado de terminal pago (Capital IQ etc.): ações, preço e valor de mercado vêm de B3/CVM e são valores, não fórmulas de plugin.
+
+## 8. Adaptação por setor
+- **Bancos**: a `FSM` vira DRE gerencial de banco (margem financeira, PDD, serviços, despesas) + balanço por carteira de crédito, captação e patrimônio + capital (Basileia/CET1); `Build Up` projeta carteira por segmento, spread e custo de crédito; `FCFF` é substituída por **`Valuation`** com lucro residual (P/VP justificado e DDM como checagem), pois fluxo de caixa livre não faz sentido para banco.
+- **Transmissão**: `Build Up` vira **`Contratos`** — uma linha por concessão com RAP, índice (IPCA/IGP-M), data de reajuste, redução no 16º ano (contratos antigos), vencimento e participação; a receita do `FSM` soma os contratos. Valuation por **FCFE até o fim das concessões** (sem perpetuidade, ou com perpetuidade só para renovações explicitadas) e TIR real implícita × NTN-B.

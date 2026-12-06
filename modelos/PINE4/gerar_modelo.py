@@ -1,4 +1,4 @@
-# ruff: noqa: E501
+# ruff: noqa: E501, B007
 """Gera o modelo do Banco Pine (PINE4) no padrão docs/modelagem/PADRAO_MODELO.md.
 
 Uso: uv run python modelos/PINE4/gerar_modelo.py

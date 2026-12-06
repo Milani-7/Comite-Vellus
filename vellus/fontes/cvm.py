@@ -155,6 +155,62 @@ def demonstracoes(tipo: str, ano: int, cnpjs: set[str]) -> pd.DataFrame:
     )
 
 
+def acoes_emitidas(tipo: str, ano: int, cnpjs: set[str] | None = None) -> pd.DataFrame:
+    """Quantidade de ações (ON, PN, total e em tesouraria) por documento ITR/DFP — base do valor de mercado
+    point-in-time. A CVM publica em unidades (algumas empresas em milhares: ver `escala_provavel`)."""
+    caminho, _ = baixar(url_doc(tipo, ano), max_idade_h=20)
+    df = ler_csv_zip(caminho, f"{tipo.lower()}_cia_aberta_composicao_capital_{ano}.csv")
+    if df is None:
+        return pd.DataFrame()
+    df["cnpj"] = df["CNPJ_CIA"].map(so_digitos)
+    if cnpjs:
+        df = df[df["cnpj"].isin(cnpjs)]
+
+    def n(c: str) -> pd.Series:
+        return pd.to_numeric(df[c], errors="coerce").fillna(0)
+
+    out = pd.DataFrame({
+        "cnpj": df["cnpj"], "tipo": tipo.upper(), "dt_refer": pd.to_datetime(df["DT_REFER"]),
+        "versao": pd.to_numeric(df["VERSAO"]), "on": n("QT_ACAO_ORDIN_CAP_INTEGR"), "pn": n("QT_ACAO_PREF_CAP_INTEGR"),
+        "on_tesouraria": n("QT_ACAO_ORDIN_TESOURO"), "pn_tesouraria": n("QT_ACAO_PREF_TESOURO"),
+    })
+    idx = indice_documentos(tipo, ano)
+    return out.merge(idx[["cnpj", "dt_refer", "versao", "data_divulgacao"]], on=["cnpj", "dt_refer", "versao"],
+                     how="left")
+
+
+def posicao_acionaria(ano: int, cnpjs: set[str] | None = None) -> pd.DataFrame:
+    """Acionistas (FRE) com % das ações, inclusive a cadeia (sócios dos sócios: `id_relacionado` aponta para o
+    acionista de quem a linha é sócia). Base do desconto de holding e da participação econômica indireta."""
+    caminho, _ = baixar(url_doc("FRE", ano), max_idade_h=20)
+    df = ler_csv_zip(caminho, f"fre_cia_aberta_posicao_acionaria_{ano}.csv")
+    if df is None:
+        return pd.DataFrame()
+    df["cnpj"] = df["CNPJ_Companhia"].map(so_digitos)
+    if cnpjs:
+        df = df[df["cnpj"].isin(cnpjs)]
+
+    def pct(c: str) -> pd.Series:
+        return pd.to_numeric(df[c], errors="coerce") / 100
+
+    idx = ler_csv_zip(caminho, f"fre_cia_aberta_{ano}.csv")
+    receb = {}
+    if idx is not None:
+        col = next(c for c in idx.columns if "receb" in c.lower())
+        receb = dict(zip(idx["ID_DOC"].astype(str), pd.to_datetime(idx[col], errors="coerce"), strict=False))
+    return pd.DataFrame({
+        "cnpj": df["cnpj"], "dt_refer": pd.to_datetime(df["Data_Referencia"]), "versao": pd.to_numeric(df["Versao"]),
+        "id_acionista": df["ID_Acionista"].astype(str),
+        "id_relacionado": df["ID_Acionista_Relacionado"].fillna("").astype(str).str.replace(r"\.0$", "", regex=True),
+        "acionista": df["Acionista"], "cnpj_acionista": df["CPF_CNPJ_Acionista"].map(
+            lambda x: so_digitos(x) if isinstance(x, str) and len(re.sub(r"\D", "", x)) == 14 else ""),
+        "pct_on": pct("Percentual_Acao_Ordinaria_Circulacao"), "pct_pn": pct("Percentual_Acao_Preferencial_Circulacao"),
+        "pct_total": pct("Percentual_Total_Acoes_Circulacao"), "controlador": df["Acionista_Controlador"].eq("S"),
+        "data_divulgacao": df["ID_Documento"].astype(str).map(receb).fillna(pd.to_datetime(df["Data_Ultima_Alteracao"],
+                                                                                            errors="coerce")),
+    })
+
+
 def pareceres(ano: int, cnpjs: set[str] | None = None) -> pd.DataFrame:
     """Parecer do auditor (DFP), com o texto. Usado no filtro de ressalva/abstenção/ênfase."""
     caminho, _ = baixar(url_doc("DFP", ano), max_idade_h=20)

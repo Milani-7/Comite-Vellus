@@ -14,7 +14,7 @@ import pandas as pd
 
 from vellus.armazenamento.armazem import Armazem
 from vellus.config import PASTA_DADOS, carregar
-from vellus.fontes import b3, bcb, cvm, energia, tesouro
+from vellus.fontes import b3, bcb, cvm, energia, tesouro, yahoo
 from vellus.fontes.base import resumir_erro
 from vellus.universo import descoberta
 
@@ -143,6 +143,31 @@ def ingerir(anos: int | None = None) -> Saude:
 
     saude.rodar("CVM · ITR/DFP", demonstracoes)
 
+    def acoes() -> str:
+        n = 0
+        for ano in range(hoje.year - anos, hoje.year + 1):
+            for tipo in ("ITR", "DFP"):
+                try:
+                    n += arm.gravar("acoes_emitidas", cvm.acoes_emitidas(tipo, ano, cnpjs),
+                                    ["cnpj", "tipo", "dt_refer", "versao"])
+                except Exception as e:  # noqa: BLE001
+                    if "404" not in resumir_erro(e):
+                        raise
+        return f"+{n} registros de quantidade de ações"
+
+    saude.rodar("CVM · ações emitidas (composição do capital)", acoes)
+
+    def tickers_hist() -> str:
+        n = 0
+        for ano in range(hoje.year - anos, hoje.year + 1):
+            vm = cvm.valores_mobiliarios(ano)
+            vm = vm[vm["cnpj"].isin(cnpjs)].assign(ano_fca=ano)
+            vm["data_divulgacao"] = vm["inicio_negociacao"].fillna(pd.Timestamp(ano, 1, 1))
+            n += arm.gravar("tickers_cvm", vm, ["ticker", "cnpj", "ano_fca"])
+        return f"+{n} (histórico de códigos de negociação por empresa)"
+
+    saude.rodar("CVM · histórico de tickers (FCA)", tickers_hist)
+
     def pareceres() -> str:
         n = 0
         for ano in range(hoje.year - anos, hoje.year):
@@ -175,6 +200,12 @@ def ingerir(anos: int | None = None) -> Saude:
         recentes = set(bcb.trimestres(2))  # os 2 últimos sempre de novo (podem sair/ser revisados)
         periodos = [p for p in bcb.trimestres(anos * 4) if p not in ja or p in recentes]
         df = bcb.coletar_bancos(bancos, periodos)
+        # relatórios 2 (ativo: estoque de provisão) e 3 (passivo: depósitos) entraram na Fase 2
+        ja23 = set(arm.sql("select distinct periodo from ifdata where relatorio='2'")["periodo"]) \
+            if arm.existe("ifdata") else set()
+        faltam = [p for p in bcb.trimestres(anos * 4) if p not in ja23 or p in recentes]
+        if faltam:
+            df = pd.concat([df, bcb.coletar_bancos(bancos, faltam, ("2", "3"))], ignore_index=True)
         n = arm.gravar("ifdata", df, ["cnpj", "periodo", "relatorio", "grupo", "coluna", "valor"])
         r = arm.sql("select count(distinct cnpj) b, min(periodo) i, max(periodo) f from ifdata")
         return f"+{n} linhas; {r['b'][0]} bancos, data-base {r['i'][0]} a {r['f'][0]}"
@@ -208,9 +239,9 @@ def ingerir(anos: int | None = None) -> Saude:
         n = arm.gravar("macro_sgs", sg, ["serie", "data", "valor"])
         fo = bcb.focus(("Selic", "IPCA", "IGP-M", "PIB Total"), dt.date(hoje.year - anos, 1, 1))
         m = arm.gravar("focus", fo, ["indicador", "ano_referencia", "data_divulgacao"])
-        tt = tesouro.taxas()
-        k = arm.gravar("ntnb", tt, ["titulo", "vencimento", "data"])
-        return f"SGS +{n}; Focus +{m}; NTN-B +{k}"
+        tt = tesouro.taxas(somente_ntnb=False)  # NTN-B + prefixados (inclinação da curva)
+        k = arm.gravar("tesouro", tt, ["titulo", "vencimento", "data"])
+        return f"SGS +{n}; Focus +{m}; Tesouro +{k}"
 
     saude.rodar("BCB SGS/Focus + Tesouro NTN-B", macro)
 
@@ -227,6 +258,45 @@ def ingerir(anos: int | None = None) -> Saude:
         return f"+{n} proventos" + (f"; falhas: {falhas[:3]}" if falhas else "")
 
     saude.rodar("B3 · proventos", proventos)
+
+    def eventos_acoes() -> str:
+        n = 0
+        for emissor in sorted(set(alvo["emissor"])) if len(alvo) else []:
+            n += arm.gravar("eventos_acoes", b3.eventos_acoes(emissor), ["isin", "tipo", "data_com", "fator"])
+        return f"+{n} desdobramentos/grupamentos/bonificações"
+
+    saude.rodar("B3 · desdobramentos e grupamentos", eventos_acoes)
+
+    def acoes_b3() -> str:
+        linhas = [b3.acoes_b3(e) for e in sorted(set(alvo["emissor"]))] if len(alvo) else []
+        df = pd.DataFrame([x for x in linhas if x]).assign(data=pd.Timestamp(hoje), data_divulgacao=pd.Timestamp(hoje))
+        n = arm.gravar("acoes_b3", df, ["emissor", "total", "on", "pn"])
+        return f"+{n} (quantidade atual de ações pela B3)"
+
+    saude.rodar("B3 · quantidade de ações", acoes_b3)
+
+    def fre() -> str:
+        n = 0
+        for ano in range(hoje.year - anos, hoje.year + 1):
+            try:
+                n += arm.gravar("acionistas", cvm.posicao_acionaria(ano, cnpjs),
+                                ["cnpj", "dt_refer", "versao", "id_acionista"])
+            except Exception as e:  # noqa: BLE001
+                if "404" not in resumir_erro(e):
+                    raise
+        return f"+{n} posições acionárias (FRE)"
+
+    saude.rodar("CVM · acionistas (FRE)", fre)
+
+    def indices() -> str:
+        df, _ = yahoo.historico("^BVSP", f"{anos}y")
+        df = df.reset_index().rename(columns={"index": "data"})
+        df["data"] = pd.to_datetime(df.iloc[:, 0]).dt.tz_localize(None).dt.normalize()
+        df = df.assign(indice="IBOV", data_divulgacao=df["data"])[["indice", "data", "fechamento", "data_divulgacao"]]
+        n = arm.gravar("indices", df, ["indice", "data"])
+        return f"+{n} dias do Ibovespa (Yahoo; índices setoriais são montados com as ações do universo)"
+
+    saude.rodar("Índices (Ibovespa)", indices)
 
     def ons() -> str:
         df = energia.ons_linhas()

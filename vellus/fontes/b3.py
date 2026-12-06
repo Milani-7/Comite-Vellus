@@ -168,6 +168,36 @@ def proventos(nome_pregao: str) -> pd.DataFrame:
     ).drop_duplicates()
 
 
+def eventos_acoes(emissor: str) -> pd.DataFrame:
+    """Desdobramentos, grupamentos e bonificações (site oficial da B3), por ISIN.
+    `fator` como publicado: % de ações novas (desdobramento/bonificação) ou razão (grupamento)."""
+    d = _listados("GetListedSupplementCompany", {"issuingCompany": emissor, "language": "pt-br"})
+    linhas = (d[0].get("stockDividends") or []) if d else []
+    if not linhas:
+        return pd.DataFrame()
+    df = pd.DataFrame(linhas)
+    return pd.DataFrame({
+        "emissor": emissor, "isin": df["isinCode"], "tipo": df["label"].str.upper(),
+        "fator": pd.to_numeric(df["factor"].str.replace(".", "", regex=False).str.replace(",", ".", regex=False),
+                               errors="coerce"),
+        "data_com": pd.to_datetime(df["lastDatePrior"], format="%d/%m/%Y", errors="coerce"),
+        "data_divulgacao": pd.to_datetime(df["approvedOn"], format="%d/%m/%Y", errors="coerce"),
+    })
+
+
+def acoes_b3(emissor: str) -> dict:
+    """Quantidade atual de ações (ON, PN, total) segundo a B3 — calibra a escala do dado da CVM."""
+    d = _listados("GetListedSupplementCompany", {"issuingCompany": emissor, "language": "pt-br"})
+    if not d:
+        return {}
+
+    def n(x: str | None) -> float:
+        return float(str(x or "0").replace(".", "")) if x else 0.0
+
+    return {"emissor": emissor, "on": n(d[0].get("numberCommonShares")), "pn": n(d[0].get("numberPreferredShares")),
+            "total": n(d[0].get("totalNumberShares"))}
+
+
 def tabela_b3(nome: str, data: dt.date, pagina: int = 1) -> pd.DataFrame:
     """Tabelas públicas do arquivos.b3.com.br (ex.: InstrumentsConsolidated)."""
     r = get(TABELAS.format(nome=nome, data=data, pagina=pagina), headers={"Accept": "application/json"})

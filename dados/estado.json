@@ -1,6 +1,11 @@
 {
- "ultima_execucao": "2026-12-03",
+ "ultima_execucao": "2026-12-05",
  "sem_cotacao": [
-  "QUSW3"
+  "BPAN4",
+  "BRIV4",
+  "BRQB3",
+  "LVTC3",
+  "QUSW3",
+  "TRAD3"
  ]
 }

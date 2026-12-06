@@ -150,6 +150,7 @@ def premissa_linha(ws, r, valores, fmt=E.PCT, de=2027):
 
 # ----------------------------------------------------------------------------------------------- modelo
 def gerar(saida: Path | None = None, analise: dict | None = None) -> tuple[Path, dict]:
+    E.usar_cores("0B2A5B", "5B7FB5", "1C4587")  # azul-marinho do BTG Pactual e tons derivados
     m = mercado()
     hoje = pd.Timestamp.today().normalize()
     wb = Workbook()
@@ -306,7 +307,7 @@ def gerar(saida: Path | None = None, analise: dict | None = None) -> tuple[Path,
     dv = DataValidation(type="list", formula1='"Base Case,Upside Case,Downside Case"', allow_blank=False)
     ws.add_data_validation(dv)
     dv.add("D2")
-    E.nota(ws, 2, 6, "← escolha o cenário (muda carteiras, Wealth, IB e ROE de longo prazo)")
+    E.nota(ws, 2, 6, "← escolha o cenário (muda só o que pesa: carteira Corporate e ROE de longo prazo)")
     E.cabecalho(ws, 3, "em R$ milhões", ANOS, n_hist=5, col_nota=NOTA)
     B: dict[str, int] = {}
 
@@ -411,14 +412,13 @@ def gerar(saida: Path | None = None, analise: dict | None = None) -> tuple[Path,
     B["cf_g"] = r
     E.rotulo(ws, r, "YoY Growth", italico=True)
     r += 1
-    cen_cf = cenarios(r, "Crescimento da carteira (cenário em uso)",
-                      [.20, .17, .15, .13, .11, .10, .09, .08, .08],
-                      [.24, .20, .17, .15, .13, .11, .10, .09, .09],
-                      [.12, .10, .09, .08, .08, .07, .07, .07, .07],
-                      "🟡 Carteira foi de R$64,5 bi (dez/25) a R$84,0 bi (set/26) com HSBC Uruguai e originação; "
-                      "crédito ao consumidor é mais sensível ao ciclo (por isso o Downside é mais duro).")
+    cen_cf = r
+    E.rotulo(ws, r, "Crescimento da carteira", italico=True)
+    premissa_linha(ws, r, [.20, .17, .15, .13, .11, .10, .09, .08, .08])
+    E.nota(ws, r, NOTA, "🟡 Carteira foi de R$64,5 bi (dez/25) a R$84,0 bi (set/26) com HSBC Uruguai e originação; "
+                      "crédito ao consumidor é mais sensível ao ciclo." + " Sem cenário: mexe <5% no preço-alvo.")
     B["cen_cf"] = cen_cf
-    r += 4
+    r += 1
     E.celula(ws, f"H{B['cf']}", f"='Histórico'!{H9}{RH['ccons']}*1.04", FORMULA, E.NUM1)
     for a in range(2027, 2036):
         c, ant = L(COL[a]), L(COL[a] - 1)
@@ -470,9 +470,7 @@ def gerar(saida: Path | None = None, analise: dict | None = None) -> tuple[Path,
         return r + 2
 
     r = por_crescimento(r, "wm_rec", "Wealth Management & Personal Banking — crescimento", 4,
-                        cen=([.18, .15, .13, .12, .11, .10, .09, .08, .08],
-                             [.21, .18, .16, .14, .12, .11, .10, .09, .09],
-                             [.12, .10, .09, .08, .08, .07, .07, .07, .07]),
+                        base=[.18, .15, .13, .12, .11, .10, .09, .08, .08],
                         fonte="🟡 Receita +33% (2025) e +24% (9M26) com captação líquida forte (R$30 bi no 3T26); "
                               "desacelera para ~PIB nominal + ganho de participação. " + cita("3T26", r"Wealth Management & Personal Banking reportou"))
     r = por_crescimento(r, "am_rec", "Asset Management — crescimento", 3,
@@ -480,9 +478,7 @@ def gerar(saida: Path | None = None, analise: dict | None = None) -> tuple[Path,
                         fonte="🟡 +24% (2025), +13% (9M26); taxa de administração acompanha AuM (R$1,4 tri). "
                               + cita("3T26", r"As receitas de Asset Management"))
     r = por_crescimento(r, "ib_rec", "Investment Banking — crescimento", 0,
-                        cen=([.25, .10, .09, .08, .08, .08, .07, .07, .07],
-                             [.40, .12, .10, .09, .08, .08, .07, .07, .07],
-                             [.05, .06, .06, .06, .06, .06, .06, .06, .06]),
+                        base=[.25, .10, .09, .08, .08, .08, .07, .07, .07],
                         fonte="🔴 2026 fraco (pré-eleição, -19% no 9M26); 2027 assume reabertura do mercado de capitais. "
                               "É a linha mais cíclica do banco.")
 
@@ -1049,8 +1045,8 @@ def gerar(saida: Path | None = None, analise: dict | None = None) -> tuple[Path,
             "índice de Basileia cai. A FSM mostra carteira/PL e uma Basileia estimada, com checks: se ficarem 'Error', "
             "o crescimento projetado exigiria reter mais lucro (payout menor) ou captar capital."]),
         ("6. Cenários", [
-            "Na aba Build Up, célula D2: Base / Upside / Downside. Mudam o crescimento das carteiras, de Wealth, de IB "
-            "e o ROE de longo prazo. Todo o resto recalcula."]),
+            "Na aba Build Up, célula D2: Base / Upside / Downside. Só têm cenário as premissas que mudam o "
+            "preço-alvo em mais de ~5% (testado trocando uma de cada vez): carteira Corporate e ROE de longo prazo. Todo o resto recalcula."]),
         ("7. Como corrigir", [
             "Só mexa em células azuis com fundo amarelo (premissas). Ao lado de cada uma, a coluna 'Fonte / nota' diz "
             "de onde veio e a confiança (🟢 🟡 🔴). Comece pela aba 'O que revisar': ela lista as premissas que mais "
@@ -1091,11 +1087,11 @@ def premissas_testadas(R: dict) -> list[tuple[str, list[tuple[str, str]], float,
          "Build Up · Corporate Lending (Base)"),
         ("Margem do Corporate Lending", [(bu, f"{c}{B['cc_m']}") for c in anos], 0.002, "±0,2 p.p.", "🟡",
          "Build Up · Receita / carteira média"),
-        ("Crescimento da carteira Consumer", [(bu, f"{c}{B['cen_cf'] + 1}") for c in anos], 0.02, "±2 p.p./ano", "🟡",
+        ("Crescimento da carteira Consumer", [(bu, f"{c}{B['cen_cf']}") for c in anos], 0.02, "±2 p.p./ano", "🟡",
          "Build Up · Consumer Finance (Base)"),
-        ("Crescimento de Wealth Management", [(bu, f"{c}{B['wm_rec_g'] + 1}") for c in anos], 0.02, "±2 p.p./ano",
+        ("Crescimento de Wealth Management", [(bu, f"{c}{B['wm_rec_g']}") for c in anos], 0.02, "±2 p.p./ano",
          "🟡", "Build Up · Wealth (Base)"),
-        ("Crescimento de Investment Banking", [(bu, f"{c}{B['ib_rec_g'] + 1}") for c in anos], 0.05, "±5 p.p./ano",
+        ("Crescimento de Investment Banking", [(bu, f"{c}{B['ib_rec_g']}") for c in anos], 0.05, "±5 p.p./ano",
          "🔴", "Build Up · Investment Banking (Base)"),
         ("Sales & Trading / PL", [(bu, f"{c}{B['st_pct']}") for c in anos], 0.01, "±1 p.p.", "🟡",
          "Build Up · Sales & Trading"),
@@ -1172,7 +1168,7 @@ def o_que_revisar(ws, a: dict, V: dict, hoje) -> None:
     for j, t in enumerate(["Cenário", "Preço-alvo", "Upside"]):
         c = ws.cell(r, 2 + j, t)
         c.font = E.fonte(E.BRANCO, b=True)
-        c.fill = E.PatternFill("solid", fgColor=E.VERDE_ESCURO)
+        c.fill = E.PatternFill("solid", fgColor=E.COR["escuro"])
     r += 1
     for nome, p in a["cenarios"].items():
         E.rotulo(ws, r, nome)
@@ -1185,7 +1181,7 @@ def o_que_revisar(ws, a: dict, V: dict, hoje) -> None:
     for j, t in enumerate(cab):
         c = ws.cell(r, 2 + j, t)
         c.font = E.fonte(E.BRANCO, b=True)
-        c.fill = E.PatternFill("solid", fgColor=E.VERDE_ESCURO)
+        c.fill = E.PatternFill("solid", fgColor=E.COR["escuro"])
     r += 1
     for t in a["testes"]:
         lo, hi = sorted([t["mais"], t["menos"]])

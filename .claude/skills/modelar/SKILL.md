@@ -17,9 +17,10 @@ Argumento: ticker (ex.: `ITUB4`) e, opcionalmente, o que fazer (novo modelo, rev
 
 ## Modelo
 5. Histórico (uma aba `Histórico`) + FSM (histórico + projeção 10 anos, ajustar à maturidade) + Build Up (ou `Contratos` em transmissão) + valuation do setor, com cenários Base/Upside/Downside.
-6. Toda premissa em azul/amarelo com fonte e confiança 🟢/🟡/🔴 na coluna "Fonte / nota". Fórmulas vivas, checks fechando.
-7. Abas `Como ler` e `O que revisar` (premissas por impacto no preço-alvo).
-8. Checagens: balanço fecha, caixa fecha, ROE/TIR coerentes com o histórico e com a NTN-B, comparação com consenso quando houver.
+6. Cores = identidade visual da empresa (`estilo.usar_cores`). Cenários Base/Upside/Downside só nas premissas que, testadas uma a uma, mudam o preço-alvo em mais de ~5%; as demais são premissa única.
+7. Toda premissa em azul/amarelo com fonte e confiança 🟢/🟡/🔴 na coluna "Fonte / nota". Fórmulas vivas, checks fechando.
+8. Abas `Como ler` e `O que revisar` (premissas por impacto no preço-alvo).
+9. Checagens: balanço fecha, caixa fecha, ROE/TIR coerentes com o histórico e com a NTN-B, comparação com consenso quando houver.
 
 ## Entrega
 9. Salvar `modelos/<TICKER>/<TICKER>_modelo_<AAAA-MM-DD>.xlsx` e atualizar `NOTAS.md` (premissas principais, correções do usuário, pendências).

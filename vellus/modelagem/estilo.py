@@ -16,7 +16,10 @@ from openpyxl.worksheet.worksheet import Worksheet
 FONTE = "Aptos Narrow"
 TITULO = "Aptos Display"
 AZUL, VERDE, VERMELHO, PRETO, BRANCO = "0000FF", "008000", "FF0000", "000000", "FFFFFF"
-VERDE_ESCURO, VERDE_CLARO, AMARELO = "4B612D", "86AD51", "FFFFCC"
+AMARELO = "FFFFCC"
+# Cores da EMPRESA modelada (cabeçalhos, seções, abas). Cada modelo chama usar_cores() com a identidade visual
+# da companhia; o padrão abaixo é neutro.
+COR = {"escuro": "1F2937", "claro": "6B7280"}
 NUM = "#,##0_);\\(#,##0\\);\\–_);\\–_)"
 NUM1 = "#,##0.0_);\\(#,##0.0\\);\\–_);\\–_)"
 NUM2 = "#,##0.00_);\\(#,##0.00\\);\\–_);\\–_)"
@@ -27,8 +30,15 @@ FINA = Side(style="thin")
 TB = Border(top=FINA, bottom=FINA)
 CIMA = Border(top=FINA)
 BAIXO = Border(bottom=FINA)
-CORES_ABA = {"organizacao": "002060", "build": "86AD51", "valuation": "439133", "demonstracoes": "527717",
-             "texto": "002060"}
+CORES_ABA = {"organizacao": "1F2937", "build": "6B7280", "valuation": "1F2937", "demonstracoes": "6B7280",
+             "texto": "1F2937"}
+
+
+def usar_cores(escuro: str, claro: str, destaque: str | None = None) -> None:
+    """Aplica a identidade visual da empresa: escuro = histórico/seções, claro = anos projetados."""
+    COR.update(escuro=escuro, claro=claro)
+    CORES_ABA.update(organizacao=escuro, texto=escuro, demonstracoes=escuro, valuation=destaque or claro,
+                     build=claro)
 
 # tipos de célula
 FORMULA, SOMA, INPUT, PREMISSA, CHECK, LINK, PCT_LINHA = "f", "s", "i", "p", "c", "l", "pct"
@@ -66,7 +76,7 @@ def rotulo(ws: Worksheet, linha: int, texto: str, negrito: bool = False, italico
 def secao(ws: Worksheet, linha: int, titulo: str, ate_col: int = 17) -> None:
     ws.cell(linha, 1, "*").font = fonte()
     for col in range(2, ate_col + 1):
-        ws.cell(linha, col).fill = PatternFill("solid", fgColor=VERDE_ESCURO)
+        ws.cell(linha, col).fill = PatternFill("solid", fgColor=COR["escuro"])
     c = ws.cell(linha, 2, titulo)
     c.font = fonte(BRANCO, b=True, nome=TITULO)
 
@@ -75,19 +85,19 @@ def cabecalho(ws: Worksheet, linha: int, titulo: str, anos: list[int | str], n_h
               col_nota: int | None = None) -> None:
     c = ws.cell(linha, 2, titulo)
     c.font = fonte(BRANCO, b=True)
-    c.fill = PatternFill("solid", fgColor=VERDE_ESCURO)
+    c.fill = PatternFill("solid", fgColor=COR["escuro"])
     for k, ano in enumerate(anos):
         c = ws.cell(linha, col0 + k, ano)
         c.font = fonte(BRANCO, b=True)
         proj = k >= n_hist
-        c.fill = PatternFill("solid", fgColor=VERDE_CLARO if proj else VERDE_ESCURO)
+        c.fill = PatternFill("solid", fgColor=COR["claro"] if proj else COR["escuro"])
         c.alignment = Alignment(horizontal="right")
         if proj and isinstance(ano, int):
             c.number_format = ANO_E
     if col_nota:
         c = ws.cell(linha, col_nota, "Fonte / nota")
         c.font = fonte(BRANCO, b=True)
-        c.fill = PatternFill("solid", fgColor=VERDE_ESCURO)
+        c.fill = PatternFill("solid", fgColor=COR["escuro"])
 
 
 def nota(ws: Worksheet, linha: int, col: int, texto: str) -> None:

@@ -3,6 +3,14 @@
 Extraído do modelo de referência do usuário (o arquivo original não fica no repositório).
 Todo modelo gerado pelo Comitê Vellus segue este padrão. Mudanças pedidas pelo usuário estão marcadas com **(mudança)**.
 
+## 0. Regras do usuário (valem para todo modelo)
+- **Cores da empresa**: cabeçalhos, barras de seção e abas usam a identidade visual da companhia modelada
+  (ex.: azul-marinho no BTG), nunca o verde do modelo de referência. Só a legenda de células (azul/amarelo,
+  verde de link, vermelho de check) é fixa. Em código: `estilo.usar_cores(escuro, claro, destaque)`.
+- **Cenários só onde importam**: mais cenários = mais distância do resultado. Toda premissa candidata a cenário é
+  testada trocando só ela para Upside/Downside; se mexer menos de ~5% no preço-alvo, vira premissa única.
+  Registrar o teste na nota da premissa.
+
 ## 1. Legenda de células (aba `Organization`, primeira do arquivo)
 
 | Tipo | Fonte | Preenchimento | Borda | Uso |
@@ -21,12 +29,12 @@ Todo modelo gerado pelo Comitê Vellus segue este padrão. Mudanças pedidas pel
 - Unidade no cabeçalho: "in BRL thousands" (R$ mil).
 
 ## 3. Cabeçalhos e seções
-- Linha 3 = anos. Histórico: fundo verde-escuro `4B612D`, texto branco negrito. Projeção: verde-claro `86AD51` (formato `General"e"` → 2026e).
+- Linha 3 = anos. Histórico: cor escura da empresa, texto branco negrito. Projeção: tom claro da empresa (formato `General"e"` → 2026e).
 - Coluna A estreita com `*` marcando início de seção; título da seção na coluna B com a barra verde-escura.
 - Coluna B larga (~39) com os nomes das linhas; colunas de ano ~10.
 - Painéis congelados abaixo do cabeçalho e à direita dos nomes.
 - Linhas de total começam com `(=)`, `(+)`, `(-)`, `(+/-)`; abaixo de cada total uma linha em itálico de `YoY Growth`, `% of Sales` ou `% Margin`.
-- Cores das guias: azul-marinho `002060` (organização/informações), verdes (`86AD51` build up, `439133` valuation, `527717` demonstrações).
+- Cores das guias: tons da empresa.
 
 ## 4. Fórmulas
 - Puxar dados por ano com `IFERROR(XLOOKUP(C$3, Aba!$3:$3, Aba!7:7), "-")` — nunca referência fixa de coluna entre abas.
@@ -38,6 +46,7 @@ Todo modelo gerado pelo Comitê Vellus segue este padrão. Mudanças pedidas pel
 
 ## 5. Cenários
 - Seletor `SWITCH` na aba `Build Up`, célula D2, com validação de lista: `Base Case, Upside Case, Downside Case`.
+- Só premissas que mudam o preço-alvo em mais de ~5% ganham cenário (testar uma a uma).
 - Cada premissa com cenário tem três linhas (Base / Upside / Downside, rótulo na coluna F) e a linha usada é `XLOOKUP($D$2, $F$x:$F$y, H x:H y)`.
 
 ## 6. Estrutura de abas

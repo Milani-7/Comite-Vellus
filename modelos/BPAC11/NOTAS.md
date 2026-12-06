@@ -6,7 +6,7 @@
 ## Versão atual (06/12/2026, dados até o 3T26)
 - Método: lucro residual (PL + VP do lucro acima de Ke × PL), 2027–2035 explícito + perpetuidade.
 - Resultado (Base): preço justo R$43,66 · preço-alvo dez/27 R$48,97 · preço R$56,95 (04/12/2026) → −14%.
-  Upside R$58,32 (+2%) · Downside R$38,40 (−33%). Ke implícito no preço: 14,3% (usamos 16,4%).
+  Upside R$56,36 (−1%) · Downside R$41,21 (−28%). Ke implícito no preço: 14,3% (usamos 16,4%).
 - 2025 é pro forma com Banco PAN consolidado (release 4T25); 2026E = 9M26 + 4T26 estimado.
 
 ## Premissas principais (Base)
@@ -24,7 +24,9 @@
 | Payout | 25% (2026) subindo a 60% (2034+) para o capital não acumular | 🟡 |
 
 ## Correções do usuário (respeitar sempre)
-- (nenhuma ainda)
+- Usar as cores do BTG (azul-marinho), não o verde do modelo de referência.
+- Cenários só onde pesam: testado trocando um de cada vez (variação do preço-alvo Upside↔Downside):
+  ROE LP 24%, carteira Corporate 7%, Consumer 4,6%, Wealth 3,8%, IB 1,6%. Mantidos só ROE LP e Corporate.
 
 ## Pendências
 - Ágio: cronograma de amortização não público.

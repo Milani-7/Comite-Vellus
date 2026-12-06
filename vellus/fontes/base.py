@@ -64,15 +64,26 @@ def baixar(url: str, nome: str | None = None, *, max_idade_h: float | None = Non
     if destino.exists() and url in meta:
         cab["If-Modified-Since"] = meta[url]
     try:
-        r = get(url, headers=cab, timeout=600, stream=True)
-        if r.status_code == 304:
-            destino.touch()
-            return destino, False
-        r.raise_for_status()
-        tmp = destino.with_suffix(destino.suffix + ".tmp")
-        with open(tmp, "wb") as f:
-            for bloco in r.iter_content(1 << 20):
-                f.write(bloco)
+        for tentativa in range(4):  # downloads grandes às vezes caem no meio: tenta de novo
+            r = get(url, headers=cab, timeout=600, stream=True)
+            if r.status_code == 304:
+                destino.touch()
+                return destino, False
+            r.raise_for_status()
+            tmp = destino.with_suffix(destino.suffix + ".tmp")
+            try:
+                with open(tmp, "wb") as f:
+                    for bloco in r.iter_content(1 << 20):
+                        f.write(bloco)
+                esperado = int(r.headers.get("Content-Length") or 0)
+                if esperado and tmp.stat().st_size != esperado:
+                    raise OSError(f"download incompleto ({tmp.stat().st_size} de {esperado} bytes)")
+                break
+            except (requests.RequestException, OSError):
+                tmp.unlink(missing_ok=True)
+                if tentativa == 3:
+                    raise
+                time.sleep(5 * (tentativa + 1))
         tmp.replace(destino)
         meta[url] = r.headers.get("Last-Modified", "")
         meta_arq.write_text(json.dumps(meta, indent=1))

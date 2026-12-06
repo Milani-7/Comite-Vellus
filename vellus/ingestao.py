@@ -47,9 +47,13 @@ def ingerir(anos: int | None = None) -> Saude:
     def cotacoes() -> str:
         ja = arm.sql("select year(max(data)) a, count(*) n from cotacoes") if arm.existe("cotacoes") else None
         primeiro = hoje.year - anos if ja is None or not ja["n"].iloc[0] else int(ja["a"].iloc[0])
-        novas = 0
+        novas, falhas = 0, []
         for ano in range(primeiro, hoje.year + 1):
-            df = b3.cotahist_ano(ano)
+            try:
+                df = b3.cotahist_ano(ano)
+            except Exception as e:  # noqa: BLE001 — um ano ruim não derruba os outros
+                falhas.append(f"{ano}: {resumir_erro(e)}")
+                continue
             df = df[df["codbdi"].isin(["02", "12", "96"])]  # lote padrão, fundos/units, fracionário não
             novas += arm.gravar("cotacoes", df, ["ticker", "data"])
         # complementa com os arquivos diários (o anual pode estar 1 dia atrás)
@@ -60,6 +64,8 @@ def ingerir(anos: int | None = None) -> Saude:
                 novas += arm.gravar(
                     "cotacoes", df[df["codbdi"].isin(["02", "12", "96"])] if len(df) else df, ["ticker", "data"]
                 )
+        if falhas:
+            raise RuntimeError(f"anos sem cotação: {'; '.join(falhas)} (os demais foram gravados: +{novas})")
         tot = arm.sql("select count(*) n, min(data) i, max(data) f, count(distinct ticker) t from cotacoes")
         return (
             f"+{novas} linhas; total {tot['n'][0]:,} ({tot['t'][0]} tickers) de {tot['i'][0]:%d/%m/%Y} "
@@ -89,7 +95,12 @@ def ingerir(anos: int | None = None) -> Saude:
             a = arm.sql("""select cnpj, valor from ifdata where relatorio='1' and coluna='Ativo Total'
                            qualify row_number() over (partition by cnpj order by data_base desc) = 1""")
             ativos = dict(zip(a["cnpj"], a["valor"], strict=False))
+        if cot["data"].nunique() < 40:
+            raise RuntimeError(f"só {cot['data'].nunique()} pregões nas cotações: universo não é confiável hoje")
         uni = descoberta.descobrir(cot, ativos)
+        dentro = (uni["motivo_fora"] == "") & uni["setor"].isin(["bancos", "transmissao"])
+        if dentro.sum() < 10:
+            raise RuntimeError(f"universo com só {dentro.sum()} empresas: algo está errado nas fontes")
         estado["universo"] = uni
         dentro = uni[uni["motivo_fora"] == ""]
         cont = dentro.groupby(["setor", "perfil"]).size().to_dict()
@@ -143,7 +154,8 @@ def ingerir(anos: int | None = None) -> Saude:
                     raise
         t = arm.sql("""select tipo_relatorio, count(*) n from pareceres
                        where tipo_relatorio is not null group by 1 order by 2 desc""")
-        return f"+{n}; relatórios do auditor: " + ", ".join(f"{a}: {b}" for a, b in zip(t.iloc[:, 0], t["n"], strict=False))
+        tipos = ", ".join(f"{a}: {b}" for a, b in zip(t.iloc[:, 0], t["n"], strict=False))
+        return f"+{n}; relatórios do auditor: {tipos}"
 
     saude.rodar("CVM · pareceres de auditoria", pareceres)
 
@@ -180,9 +192,14 @@ def ingerir(anos: int | None = None) -> Saude:
             banc = u["setor"].isin(["bancos", "holding_banco"])
             u.loc[banc, "perfil"] = u[banc].apply(
                 lambda r: descoberta.subgrupo_banco(r, ativos.get(r["cnpj"]), cfg), axis=1)
-        n = arm.gravar("universo", u.assign(outras_classes=u["outras_classes"].map(",".join)),
-                       ["data_universo", "cnpj"])
-        return f"{n} linhas gravadas"
+        # o universo do dia é refeito por inteiro (uma rodada ruim mais cedo não pode prevalecer)
+        u = u.assign(outras_classes=u["outras_classes"].map(",".join),
+                     coletado_em=pd.Timestamp(dt.datetime.now(dt.UTC).replace(tzinfo=None)))
+        antigo = arm.ler("universo")
+        if len(antigo):
+            antigo = antigo[antigo["data_universo"] != u["data_universo"].iloc[0]]
+        arm.substituir("universo", pd.concat([antigo, u], ignore_index=True))
+        return f"{len(u)} linhas gravadas"
 
     saude.rodar("Universo · subgrupos e gravação", gravar_universo)
 

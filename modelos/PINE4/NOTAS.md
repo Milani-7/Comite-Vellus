@@ -2,22 +2,25 @@
 
 Gerado por `modelos/PINE4/gerar_modelo.py` (dados até o 3T26; preço R$10,53 em 04/12/2026).
 
-## Resultado (06/12/2026)
-- Preço-alvo 12m: Base R$20,82 (+98%) · Upside R$37,62 · Downside R$5,20. Preço justo R$18,73.
-- Ke 16,75% (NTN-B + IPCA + beta 1,0 × 3% + prêmio de tamanho 2%). Ke implícito no preço: 23,2%.
-- Mercado precifica que a NIM/ROE atuais (~40%) não duram; o modelo assume convergência para ROE ~22% em 2035 e 20% na perpetuidade.
+## Resultado (v2, 06/12/2026)
+- Preço-alvo 12m: Base R$24,92 (+137%) · Upside R$52,04 · Downside R$11,31. Preço justo R$24,45.
+- Ke 16,75%; Ke implícito no preço: 32,5% (o mercado não acredita que a rentabilidade dure).
+- ROE na perpetuidade = ROE 2035 do modelo (34,8%) — ponto mais frágil: supõe que o spread maduro do privado (20%) se mantém.
 
-## Premissas principais
-- Carteira +28% (2027) caindo a 9%; NIM 12,5% → 10%; custo de crédito 6,0% → 5,0% da carteira média.
-- Payout 35% → 55%; Nível I mínimo 9,5% (check Ok em todos os anos); securitizações não modeladas (upside).
+## Lógica (v2 — refeito após correção do usuário)
+- Carteira = mercado de consignado do BCB (SGS 20576/20577/20578) × participação do Pine; atacado = IPCA + PIB.
+- MFB e perdas por produto (atacado calibrado em 2022, público/INSS em 2024, privado = resíduo 2026E); privado converge
+  ao nível maduro em 5 anos.
+- Pessoal = colaboradores (carteira ÷ produtividade) × custo por pessoa (IPCA + 1% real); adm = % carteira convergindo a 0,75%.
+- IR = 45% − JCP (TJLP × PL) − outros benefícios calibrados; dividendos = capital acima da meta de Nível I 10,5%.
 
-## Teste de cenários (troca uma premissa por vez, faixa Upside−Downside / alvo)
-NIM 58% · custo de crédito 40% · carteira 35% · ROE LP 33% → todos > 5%, todos com cenário.
-Sem cenário: despesas, IR, payout, g (impacto < R$1/ação).
+## Teste de cenários (faixa Upside−Downside / alvo)
+Spread privado 60% · perda privado 40% · participação privado 32% · mercado privado 28% → todos com cenário.
 
-## Correções do usuário
-- (herdadas) cores da empresa (bordô); cenários só onde o teste mostra impacto > ~5%.
+## Correções do usuário (valem sempre)
+- Cores da empresa (bordô); cenários só onde importam.
+- Toda linha com histórico; nenhuma premissa por média histórica — cada uma com motor econômico; aba Summary (formato Ascenty).
 
 ## Pendências
-- Transcrição da teleconferência do 3T26 (não está na base).
-- Validar prêmio de tamanho de 2% e beta 1,0 (beta medido é baixo por iliquidez).
+- Spread/perda reais do privado (teleconferência do 3T26); natureza das "outras despesas" de 2026.
+- Prêmio de tamanho 2% e beta 1,0.

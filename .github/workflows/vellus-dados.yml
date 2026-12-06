@@ -1,4 +1,5 @@
-# Comitê Vellus v2 — Fase 1 (dados): verifica as fontes, baixa o histórico e guarda no branch `data`.
+# Comitê Vellus v2 — dados e indicadores: verifica as fontes, baixa o histórico, calcula os indicadores
+# (point-in-time), gera o Excel e guarda tudo no branch `data`.
 # Roda ao enviar código novo para o branch de desenvolvimento ou manualmente (Actions → Run workflow).
 # Horários definitivos (diário 19h30, vigia, semanal) entram na Fase 6.
 
@@ -60,6 +61,18 @@ jobs:
       - name: Ingestão + verificação das fontes
         run: uv run vellus fase1 --anos ${{ inputs.anos || '10' }}
 
+      - name: Indicadores + Excel
+        run: uv run vellus indicadores
+
+      - name: Excel para download (Actions → esta execução → Artifacts)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: indicadores
+          path: saida/*.xlsx
+          if-no-files-found: warn
+          retention-days: 30
+
       - name: Relatório no resumo da execução
         if: always()
         run: cat docs/RELATORIO_FONTES.md >> "$GITHUB_STEP_SUMMARY" || true
@@ -68,6 +81,7 @@ jobs:
         if: always()
         run: |
           cp docs/RELATORIO_FONTES.md data-branch/ 2>/dev/null || true
+          mkdir -p data-branch/saida && cp saida/*.xlsx data-branch/saida/ 2>/dev/null || true
           cd data-branch
           rm -rf .git
           git init --quiet -b data

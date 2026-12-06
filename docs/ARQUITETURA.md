@@ -322,3 +322,49 @@ Os gatilhos são uma mini-linguagem `indicador operador valor [por N trimestres]
 4. **Eventos e notícias.**
 5. **Carteira e alertas.**
 6. **Telegram, dashboard, workflows, backtest** e desligamento do v1.
+
+---
+
+## 9. Como ficou (Fases 1–6 entregues em 06/12/2026)
+
+```
+vellus/
+  fontes/            CVM (cadastro, DFP/ITR, IPE, RAD, FRE), B3, BCB (SGS, Focus, IF.data), Tesouro, Yahoo, Google News
+  armazenamento/     Armazém point-in-time (Parquet + DuckDB). Tabelas do vigia vão para o branch `vigia`.
+  universo/          descoberta automática dos bancos, holdings e transmissoras
+  indicadores/       macro, bancos, contábil (CVM), preços/proventos, cálculo do dia, Excel, dicionário
+  pontuacao/motor.py pilares, quadrantes, filtros, histerese, explicações, "o que mudou"
+  eventos/           classificador por regras, coleta (RAD/IPE/notícias), alertas, calendário, análise de resultados,
+                     vigia (30 min)
+  carteira/          cofre (cifra), posições, gatilhos em português, comandos do Telegram, monitor diário
+  saidas/            Telegram, mensagens (diária e semanal), dossiê (JSON + Markdown)
+  rodada.py          comitê diário e relatório de sábado
+  backtest.py        backtest point-in-time incremental
+config/vellus.yaml   todas as regras · config/eventos.yaml  regras de classificação de eventos
+```
+
+Fluxo:
+
+- **Diário** (`Vellus v2 · comitê`, 20h47):
+  1. ingestão;
+  2. verificação das fontes;
+  3. IPE classificado (`eventos_hist`);
+  4. indicadores e notas;
+  5. resultados ITR/DFP entregues (`analises_resultado`);
+  6. calendário;
+  7. monitor da carteira;
+  8. Excel público e dossiês;
+  9. Telegram (mensagem e Excel com carteira);
+  10. branch `data`.
+- **Vigia** (`Vellus v2 · vigia`, 30 min):
+  1. comandos do Telegram;
+  2. CVM RAD (PDF dos fatos relevantes);
+  3. Google News;
+  4. queda intradiária da carteira;
+  5. saúde;
+  6. alertas (uma mensagem, silêncio 23h–7h, nunca repete);
+  7. branch `vigia`.
+- **Sábado**: rodada do dia útil anterior, relatório da semana, backtest (+24 meses por semana), `docs/BACKTEST.md`.
+
+Desvios do plano original, por decisão do dono: sem LLM (regras), sem dashboard (Telegram e Excel), carteira pelo
+Telegram e cifrada (o repositório ficou público).

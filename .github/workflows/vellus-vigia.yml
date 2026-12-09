@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
   push:
     branches: [claude/serene-bohr-spq8jy]
-    paths: ["vellus/eventos/**", "vellus/carteira/**", "config/eventos.yaml", ".github/workflows/vellus-vigia.yml"]
+    paths: ["vellus/eventos/**", "vellus/carteira/**", "vellus/modelagem/atualizacao.py", "config/eventos.yaml", ".github/workflows/vellus-vigia.yml"]
 
 permissions:
   contents: write
@@ -42,7 +42,7 @@ jobs:
         run: |
           URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
           git clone --quiet --branch data --single-branch --depth 1 --filter=blob:none --no-checkout "$URL" data-branch
-          (cd data-branch && git sparse-checkout set --no-cone tratado/universo.parquet tratado/notas.parquet \
+          (cd data-branch && git sparse-checkout set --no-cone tratado/universo.parquet tratado/notas.parquet tratado/documentos_cvm.parquet \
              tratado/eventos_hist.parquet && git checkout --quiet data)
           if git ls-remote --exit-code --heads origin vigia >/dev/null; then
             git clone --quiet --branch vigia --single-branch --depth 1 "$URL" vigia-branch

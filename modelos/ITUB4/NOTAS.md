@@ -69,3 +69,13 @@ uv run python modelos/ITUB4/gerar_modelo.py <Planilha_de_Séries_Históricas_-_D
   nota da NIM ajustada ao risco (ela cai, não cresce); "Serviços ÷ clientes" em Dados operacionais divide só por PF;
   custo do crédito ÷ carteira com sinal negativo; YoY UDM da carteira (estoque) deveria ser "-";
   check do fim usa "Erro" em vez de "Error" (a formatação condicional procura "Error").
+
+## Pistas para a projeção (releases, Projeções e apresentações na CVM, dez/26)
+- Guidance 2026 (mantido no 3T26): carteira +5,5–9,5% (Brasil +6,5–10,5%); margem clientes +5–9%; margem mercado R$ 2,5–5,5 bi;
+  custo do crédito R$ 38,5–43,5 bi; serviços+seguros +2–5% (revisado de +5–9% no 2T26); despesas +1,5–5,5%; IR 28–29% (revisado no 3T26).
+- Custo de capital do próprio Itaú: 15% (fev/26) → 15,25% (nov/26). Usar como checagem do Ke CAPM.
+- Macro do banco (4T25): Selic fim de 2026 12,75%; PIB 1,9%; IPCA 4,0%.
+- ROE por negócio 9M26: crédito 15,3%; trading 24,2%; serviços e seguros 47,9%; excesso de capital 10,8%. Capital regulatório médio R$ 206 bi.
+- CET1 de referência 11,5% (ROE recalculado nessa base: 24,7% no 3T26). CET1 em set/26: 12,7% → excesso ~1,2 p.p.
+- 3T26: NIM comprime por mix com garantia e spread de ativos; NPL creation +12% a/a; cobertura 218% → 201%.
+- Transcrições das calls: o site de RI bloqueia acesso automático; pedir ao usuário.

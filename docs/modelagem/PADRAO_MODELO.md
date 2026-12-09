@@ -18,6 +18,20 @@ Todo modelo gerado pelo Comitê Vellus segue este padrão. Mudanças pedidas pel
   (BCB) × participação, spread e perda por produto, pessoas × custo por pessoa; energia = contrato a contrato.
   A nota responde: "qual a conta, e o que justifica esse número daqui a 10 anos?". Se não dá para explicar, a
   premissa está errada. Para premissas de longo prazo, definir o nível maduro (com motivo) e o prazo de convergência.
+- **Layout do Histórico (revisão do usuário no ITUB4, dez/26)**:
+  - Ordem das abas: `Organization` (legenda) primeiro, depois `Como ler`, `Information` e as abas de dados.
+  - Janela histórica de **5 anos + UDM** (ex.: 2021–2025 + UDM 3T26), não 8 anos.
+  - Cada linha de valor vem seguida da sua linha de análise (`YoY Growth` ou `% do produto bancário`/`% da receita`)
+    e de **uma linha em branco** antes do próximo bloco. Toda despesa e todo custo têm a linha "% da receita".
+  - Totais `(=)` em negrito, com fonte Display; subtotais logo depois dos seus componentes.
+  - **A DRE é montada pelos drivers, já no histórico**: a linha da DRE é fórmula do motor que vai projetá-la
+    (margem com clientes = saldo médio × NIM; margem com o mercado = PL médio × taxa; serviços = soma das linhas;
+    seguros = base × (1 + crescimento)). Os drivers ficam numa seção "Drivers de receita" abaixo da DRE.
+  - Custo do crédito aberto em PDD, impairment, descontos concedidos e recuperações; despesas abertas em
+    não-juros, tributárias e comercialização; seção "Indicadores" (PPOP, eficiência, alíquota efetiva etc.).
+  - Os números reportados (RI) ficam num bloco **"Dados reportados (inputs manuais)" no fim da aba**, agrupado, e
+    um bloco de diferença "DRE calculada − reportado" com check < R$ 1 mi. Inputs em azul, links em verde.
+  - Blocos de apoio (ex.: Balanço gerencial e retorno) ficam agrupados/recolhidos (outline) para a DRE caber na tela.
 - **Ke pelo CAPM é o principal**: o preço-alvo usa sempre Ke = Rf (NTN-B + IPCA) + β × prêmio de risco. O Ke/TIR
   implícito no preço de mercado é só checagem de referência, nunca a base do valuation.
 - **Aba `Summary`** (primeira aba), no formato do modelo da Ascenty do usuário: à esquerda, bloco "Última

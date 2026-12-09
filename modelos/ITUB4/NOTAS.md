@@ -60,3 +60,12 @@ uv run python modelos/ITUB4/gerar_modelo.py <Planilha_de_Séries_Históricas_-_D
   - premissa com lógica;
   - Summary;
   - Ke pelo CAPM.
+
+## Revisão do usuário (09/12/2026)
+- O usuário reorganizou o Histórico (layout agora é regra na seção 0 do PADRAO_MODELO.md): 2021–2025 + UDM,
+  DRE montada pelos drivers, custo do crédito e despesas abertos, inputs do RI no fim com check.
+- A versão dele é a referência para a fase 2. O `gerar_modelo.py` ainda gera o layout antigo: adaptar na fase 2.
+- Pontos apontados na revisão: B2 do Histórico com #VALUE!; painéis congelados em C117/C128 (deveria ser C5);
+  nota da NIM ajustada ao risco (ela cai, não cresce); "Serviços ÷ clientes" em Dados operacionais divide só por PF;
+  custo do crédito ÷ carteira com sinal negativo; YoY UDM da carteira (estoque) deveria ser "-";
+  check do fim usa "Erro" em vez de "Error" (a formatação condicional procura "Error").

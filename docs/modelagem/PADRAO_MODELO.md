@@ -52,14 +52,18 @@ Todo modelo gerado pelo Comitê Vellus segue este padrão. Mudanças pedidas pel
 | Vem de outra aba | **verde** `008000` | — | — | `='Histórico'!G7`, links entre abas |
 
 ## 2. Tipografia e números
-- Fonte **Aptos Narrow 11** nas tabelas; **Aptos Display** em títulos de linha principais; linhas de % em itálico.
+- Fonte **Aptos Display 11** em tudo (como no modelo-exemplo do usuário, TFCO4); linhas de % em itálico e recuadas.
 - Sem linhas de grade em nenhuma aba; zoom ~85%.
 - Números: `#,##0_);\(#,##0\);\–_);\–_)` (negativo entre parênteses, zero vira traço). Percentuais `0%` ou `0.0%`.
 - Unidade no cabeçalho: "in BRL thousands" (R$ mil).
 
 ## 3. Cabeçalhos e seções
 - Linha 3 = anos. Histórico: cor escura da empresa, texto branco negrito. Projeção: tom claro da empresa (formato `General"e"` → 2026e).
-- Coluna A estreita com `*` marcando início de seção; título da seção na coluna B com a barra verde-escura.
+- Coluna A estreita com `x` marcando início de bloco; seção = faixa **cinza** (tema lt2 −25%, `AEAEAE`) com título em negrito preto, e as linhas da seção **agrupadas** (+/−) para recolher.
+- Cada bloco termina com uma **linha grossa** embaixo da última linha (separa os blocos da DRE).
+- Premissa: fonte azul, fundo `FFFFCC`, **caixinha de fio fino** (hair) nos quatro lados.
+- Valuation e Summary em **caixas**: título centralizado na faixa escura da empresa, contorno fino, linhas de total em negrito entre fios; sensibilidades em caixa com o caso-base em amarelo. Nada de tabela solta na grade.
+- Checks: texto `Ok` verde / `Error` branco em vermelho (formatação condicional), sem preencher a célula de verde.
 - Coluna B larga (~39) com os nomes das linhas; colunas de ano ~10.
 - Painéis congelados abaixo do cabeçalho e à direita dos nomes.
 - Linhas de total começam com `(=)`, `(+)`, `(-)`, `(+/-)`; abaixo de cada total uma linha em itálico de `YoY Growth`, `% of Sales` ou `% Margin`.

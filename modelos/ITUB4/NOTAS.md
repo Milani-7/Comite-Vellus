@@ -92,3 +92,26 @@ uv run python modelos/ITUB4/gerar_modelo.py <Planilha_de_Séries_Históricas_-_D
 - IR 28–29% (TJLP); reforma tributária (CBS/IBS) sem impacto estimado ainda ("regime específico").
 - Capital: CET1 12,7% + AT1 1,5%; apetite 11,5%, referência 12% para distribuir; dividendo adicional no início do ano = excedente acima de 12%; "não reter excesso". Phase-in regulatório (3º ano) consome capital.
 - Custo de capital 15,25% (piso histórico 12–12,5%, teto 17%). ROE: sem guidance; "boa rentabilidade", possivelmente um pouco menor em 2027.
+
+## Fase 2 — projeção e valuation (09/12/2026)
+
+Gerado por `projetar.py` sobre o modelo histórico revisado pelo usuário (o xlsx dele não vai para o repositório):
+`uv run python modelos/ITUB4/projetar.py <modelo_usuario.xlsx> <ri_antiga.xlsx> <ri_nova.xlsx> [pasta_macro] [pasta_saida]`.
+Dados: `dados_proj.py` (BCB/SGS, Tesouro Direto, aba NIM das planilhas do RI).
+
+**Correlações usadas (aba Correlações, fórmulas vivas):**
+- Crédito do SFN = 0,9% + 1,25 × PIB nominal (anual 2008–2025, R² 0,48) → mercado de cada produto.
+- Taxa do capital de giro próprio = 2,8% + 0,56 × CDI (trimestral 2T16–3T26, R² 0,91) → é por aqui que a Selic entra.
+- Taxa das operações sensíveis a spread × CDI: R² 0,02 → spread projetado pelo mix de produtos, não pela Selic.
+- Custo do crédito × desemprego / CDI: R² < 0,1 → custo = perda estrutural do mix × calibração + choque de desemprego (0,25, premissa 🔴).
+- Serviços: elasticidade de 0,30 ao PIB nominal (CAGR 2021–25).
+
+**Âncora 2026:** margem, taxas e custo do crédito de 2026 = realizado 9M26 anualizado; 2027+ calibra em 2026.
+2026E dentro do guidance: margem com clientes +5,2%, custo do crédito R$ 40,7 bi, despesas +2,5%, IR 28,5%.
+
+**Resultado (Base):** lucro 2026E R$ 50,7 bi; 2027E R$ 49,7 bi (desemprego sobe e Selic cai); ROE converge a ~21%;
+payout ~60% (excedente sobre CET1 12%). Ke CAPM 15,0% (NTN-B 7,62%, β Blume 1,13, prêmio 3%). Preço-alvo dez/27
+R$ 37,0 (Upside R$ 39,7 / Downside R$ 33,4) vs R$ 40,81; Ke implícito no preço 13,7%.
+
+**Premissas que mais pesam:** prêmio de risco, sensibilidade do custo ao desemprego, ROE de longo prazo, ajuste de spread,
+produtividade das despesas. Pendências: RWA/CET1 calibrados por fator (densidade 0,95, capital/PL 0,85) — trocar pelo Pilar 3.

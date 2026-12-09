@@ -1,0 +1,1020 @@
+# ruff: noqa: E501, E731
+"""ITUB4 — fase 2: projeção 2026–2035 e valuation (lucro residual), sobre o modelo histórico revisado pelo usuário.
+
+Uso:
+    uv run python modelos/ITUB4/projetar.py <modelo_base.xlsx> <ri_antiga.xlsx> <ri_nova.xlsx> [pasta_macro] [pasta_saida]
+
+O modelo base é o arquivo do usuário (abas Histórico, Dados operacionais, Trimestral no layout dele). O script
+acrescenta Summary, Macro, Correlações, Build Up, FSM, Valuation e O que revisar, sem tocar no histórico.
+Nada é versionado além deste script: as planilhas do RI e o modelo do usuário ficam fora do repositório.
+
+Lógica (docs/modelagem/BANCOS.md + seção 0 do PADRAO_MODELO.md):
+- Macro (Focus) com cenários Base/Upside/Downside: é o único lugar com cenário; tudo o mais reage a ele.
+- Carteira por produto = mercado (crédito do SFN, que se move com o PIB nominal — regressão 2008–2025)
+  + diferencial do Itaú por produto (estratégia dita na call do 3T26).
+- Margem com clientes em duas partes, como o RI divulga:
+  (1) operações sensíveis a spread = saldo médio × taxa; a taxa segue o MIX da carteira (índice de spread por
+      produto), porque a regressão contra o CDI deu R² ≈ 0 (o banco repassa a Selic);
+  (2) capital de giro próprio = PL × taxa, e a taxa segue o CDI (regressão trimestral, R² ≈ 0,9).
+- Custo do crédito = carteira média × (perda estrutural do mix + choque de ciclo pelo desemprego).
+- Serviços crescem com o PIB nominal × elasticidade histórica; despesas com IPCA, volume e produtividade.
+- Dividendos: tudo o que passa do CET1 de 12% é distribuído (política dita na call), com mínimo legal de 25%.
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import openpyxl
+from openpyxl.utils import get_column_letter as L
+from openpyxl.workbook.defined_name import DefinedName
+from openpyxl.worksheet.datavalidation import DataValidation
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import dados_proj as D  # noqa: E402
+
+from vellus.modelagem import estilo as E  # noqa: E402
+
+FORMULA, SOMA, INPUT, PREMISSA, CHECK, LINK, PCT_LINHA = E.FORMULA, E.SOMA, E.INPUT, E.PREMISSA, E.CHECK, E.LINK, E.PCT_LINHA
+ANOS_H = list(range(2021, 2026))
+ANOS_P = list(range(2026, 2036))
+ANOS = ANOS_H + ANOS_P
+C = {a: L(3 + a - 2021) for a in ANOS}          # 2021 = C … 2035 = Q
+NOTA = 19                                       # coluna S
+PASTA = Path(__file__).resolve().parent
+H, OP = "Histórico", "Dados operacionais"
+HR = {"mcli": 7, "mmerc": 10, "serv": 15, "seg": 18, "pb": 24, "cc": 38, "sin": 42, "dnj": 45, "trib": 49,
+      "com": 52, "ebt": 58, "ir": 62, "part": 65, "min": 68, "ll": 70, "pl": 93, "ativo": 83}
+OR = {"cartao": 7, "pessoal": 9, "consig": 11, "veic": 13, "imob": 15, "mpme": 20, "grandes": 22, "latam": 27,
+      "total": 29, "colab": 100, "div": 137, "acoes": 140, "basileia": 135, "npl": 44}
+PRODUTOS = [  # chave, nome, índice de spread, perda esperada estrutural, diferencial 2027…2035 vs SFN, nota
+    ("cartao", "Cartão de crédito", 2.2, 0.050, [-0.01, -0.01, 0, 0, 0, 0, 0, 0, 0],
+     "Call 3T26: cresce só em média/alta renda (+16%); total +7,9% a/a. Após 2028 acompanha o mercado."),
+    ("pessoal", "Crédito pessoal", 2.6, 0.065, [-0.04, -0.03, -0.02, -0.01, 0, 0, 0, 0, 0],
+     "Call: perde espaço para o consignado privado (canibalização dentro do celetista)."),
+    ("consig", "Consignado (público + privado)", 1.0, 0.018, [0.08, 0.06, 0.04, 0.02, 0.01, 0, 0, 0, 0],
+     "Call: consignado privado +94% a/a, Itaú líder; a vantagem diminui conforme o produto amadurece."),
+    ("veic", "Veículos", 1.1, 0.025, [-0.05, -0.03, -0.02, -0.01, 0, 0, 0, 0, 0],
+     "Call: 'não esperem crescimento forte'; só correntistas (−3,6% a/a)."),
+    ("imob", "Crédito imobiliário", 0.45, 0.0025, [0.05, 0.05, 0.04, 0.03, 0.02, 0.02, 0.01, 0.01, 0.01],
+     "Call: mantém o ritmo (+15,8% a/a), funding de poupança; share de 56% entre privados."),
+    ("mpme", "Micro, pequenas e médias empresas", 1.3, 0.025, [0.03, 0.02, 0.01, 0, 0, 0, 0, 0, 0],
+     "Call: +15% a/a puxado por programas do governo (FGI/Pronampe), 58% garantido."),
+    ("grandes", "Grandes empresas", 0.55, 0.004, [0, 0.01, 0, 0, 0, 0, 0, 0, 0],
+     "Call: demanda menor em 2027, mas pode ocupar espaço do mercado de capitais."),
+]
+LATAM_G = [0.055] * 9
+
+
+def col(a: int) -> str:
+    return C[a]
+
+
+def prev(a: int) -> str:
+    return C[a - 1]
+
+
+class Folha:
+    """Escreve linhas anuais (C..Q) com registro de linhas por chave."""
+
+    def __init__(self, ws, cor: str, titulo: str, sub: str, n_hist: int = 5) -> None:
+        self.ws, self.R, self.r = ws, {}, 6
+        E.preparar(ws, cor, {"A": 3.7, "B": 50, **{L(c): 11 for c in range(3, 18)}, "R": 2, "S": 95}, "C5")
+        ws["B1"] = titulo
+        ws["B1"].font = E.fonte(b=True, nome=E.TITULO, sz=14)
+        ws["B2"] = sub
+        ws["B2"].font = E.fonte("595959", i=True)
+        E.cabecalho(ws, 4, "R$ milhões", ANOS, n_hist=n_hist, col_nota=NOTA)
+
+    def secao(self, t: str) -> None:
+        E.secao(self.ws, self.r, t, NOTA)
+        self.r += 1
+
+    def pula(self, n: int = 1) -> None:
+        self.r += n
+
+    def linha(self, k: str, nome: str, hist=None, proj=None, fmt=E.NUM, th=LINK, tp=FORMULA, nota="", negrito=False,
+              recuo=0, anos_p=ANOS_P) -> int:
+        """hist/proj: função(ano) -> valor/fórmula (ou None)."""
+        r = self.r
+        self.R[k] = r
+        E.rotulo(self.ws, r, nome, negrito=negrito, recuo=recuo, borda=E.CIMA if negrito else None)
+        if hist:
+            for a in ANOS_H:
+                v = hist(a)
+                if v is not None:
+                    E.celula(self.ws, f"{col(a)}{r}", v, th, fmt, negrito)
+        if proj:
+            for a in anos_p:
+                v = proj(a)
+                if v is not None:
+                    E.celula(self.ws, f"{col(a)}{r}", v, tp, fmt, negrito)
+        if nota:
+            E.nota(self.ws, r, NOTA, ("Projeção " + nota) if nota.startswith("=") else nota)
+        self.r += 1
+        return r
+
+    def yoy(self, k: str, rot: str = "YoY Growth", base: int = 2021) -> int:
+        rr = self.R[k]
+        f = lambda a: (f'=IFERROR({col(a)}{rr}/{prev(a)}{rr}-1,"-")' if a > base else None)
+        return self.linha(k + "_yoy", rot, f, f, E.PCT, FORMULA, PCT_LINHA, recuo=1)
+
+    def pct(self, k: str, den: str, rot: str, sinal: str = "-") -> int:
+        rn, rd = self.R[k], self.R[den]
+        f = lambda a: f'=IFERROR({sinal}{col(a)}{rn}/{col(a)}{rd},"-")'
+        return self.linha(k + "_pct", rot, f, f, E.PCT, FORMULA, PCT_LINHA, recuo=1)
+
+    def premissas(self, k: str, nome: str, hist, vals: list, fmt=E.PCT, nota="", de: int = 2026) -> int:
+        anos = list(range(de, 2036))
+        return self.linha(k, nome, hist, lambda a: vals[anos.index(a)] if a in anos else None, fmt, FORMULA,
+                          PREMISSA, nota, recuo=1)
+
+
+# ============================================================================================ Macro
+def aba_macro(wb, d: dict) -> dict:
+    ws = wb.create_sheet("Macro")
+    F = Folha(ws, E.CORES_ABA["build"], "Itaú Unibanco (ITUB4) — Cenário macro",
+              "Único lugar com cenários. Troque o cenário na célula D2; o modelo inteiro recalcula.")
+    ws["B2"] = "Cenário em uso  →"
+    ws["B2"].font = E.fonte(b=True)
+    E.celula(ws, "D2", "Base Case", PREMISSA, None, True)
+    dv = DataValidation(type="list", formula1='"Base Case,Upside Case,Downside Case"', allow_blank=False)
+    ws.add_data_validation(dv)
+    dv.add("D2")
+    A = d["anual"]
+    cdi26 = (1 + A["cdi"][2026]) * 1.0108 - 1  # dezembro/26 estimado com a Selic de 13,75%
+    cen = {
+        "cdi": ("CDI médio do ano", A["cdi"], [cdi26, .133, .121, .110, .105, .1025, .1025, .1025, .1025, .1025],
+                [cdi26, .123, .105, .095, .090, .090, .090, .090, .090, .090],
+                [cdi26, .148, .136, .123, .115, .110, .110, .110, .110, .110],
+                "🟢 Base = média entre Selic de fim de ano do Focus (13,75 → 13,0 → 11,25 → 10,75 → 10,25). Upside: "
+                "inflação cede e o BC corta antes. Downside: Selic presa (cenário que o CEO citou na call: 13–14% por mais tempo)."),
+        "ipca": ("IPCA", A["ipca"], [.0517, .0519, .040, .040, .039, .0375, .0375, .0375, .0375, .0375],
+                 [.0517, .045, .0375, .035, .035, .035, .035, .035, .035, .035],
+                 [.0517, .065, .050, .045, .042, .040, .040, .040, .040, .040],
+                 "🟢 Focus 27/11/2026 (5,2% em 2026 e 2027). Longo prazo 3,75%: entre a meta (3%) e a inflação implícita."),
+        "pib": ("PIB real", A["pib_real"], [.017, .009, .017, .020, .020, .020, .020, .020, .020, .020],
+                [.017, .020, .025, .025, .022, .020, .020, .020, .020, .020],
+                [.017, -.008, .005, .015, .020, .020, .020, .020, .020, .020],
+                "🟢 Focus 2026–2030. Downside = recessão leve em 2027 (CEO: 'tem gente falando em zero')."),
+        "des": ("Taxa de desemprego (média do ano)", A["desemprego"],
+                [.056, .063, .068, .067, .065, .065, .065, .065, .065, .065],
+                [.056, .058, .060, .060, .060, .060, .060, .060, .060, .060],
+                [.056, .075, .085, .080, .072, .070, .070, .070, .070, .070],
+                "🟡 PNAD (IBGE/SGS 24369). Sem Focus: o modelo assume alta com o PIB fraco (CEO: 'aumento do desemprego "
+                "na ponta'); longo prazo 6,5%, acima da mínima de 2025–26 porque ela é cíclica."),
+    }
+    for k, (nome, hist, base, up, down, nota) in cen.items():
+        r = F.r
+        F.R[k] = r
+        E.rotulo(ws, r, nome, negrito=True)
+        for a in ANOS_H:
+            if a in hist:
+                E.celula(ws, f"{col(a)}{r}", round(hist[a], 5), INPUT, E.PCT)
+        for j, (cn, vals) in enumerate([("Base Case", base), ("Upside Case", up), ("Downside Case", down)]):
+            rr = r + 1 + j
+            E.rotulo(ws, rr, cn, recuo=2)
+            for a, v in zip(ANOS_P, vals, strict=True):
+                E.celula(ws, f"{col(a)}{rr}", v, PREMISSA, E.PCT)
+        for a in ANOS_P:
+            c = col(a)
+            E.celula(ws, f"{c}{r}", f"=INDEX({c}{r + 1}:{c}{r + 3},MATCH($D$2,$B{r + 1}:$B{r + 3},0))", FORMULA, E.PCT, True)
+        E.nota(ws, r, NOTA, nota)
+        F.r += 5
+    F.secao("Derivados")
+    F.pula()
+    pn = {a: A["pib_nom"][a] / A["pib_nom"][a - 1] - 1 for a in ANOS_H}
+    F.linha("pibn", "PIB nominal (crescimento)", lambda a: round(pn[a], 5),
+            lambda a: f"=(1+{col(a)}{F.R['pib']})*(1+{col(a)}{F.R['ipca']})-1", E.PCT, INPUT,
+            nota="Histórico: PIB acumulado 12 meses em dezembro (SGS 4382). Projeção: (1 + PIB real) × (1 + IPCA) − 1")
+    cg = {a: A["credito"][a] / A["credito"][a - 1] - 1 for a in ANOS_H}
+    F.linha("sfn", "Crédito do sistema financeiro (crescimento)", lambda a: round(cg[a], 5),
+            lambda a: f"=Correlações!$D$8+Correlações!$D$9*{col(a)}{F.R['pibn']}", E.PCT, INPUT,
+            nota="Histórico: saldo total do SFN em dezembro (SGS 20539). Projeção: regressão 2008–2025 com o PIB nominal (aba Correlações)")
+    F.linha("cdi_real", "Juro real (CDI ÷ IPCA)", lambda a: f"=(1+{col(a)}{F.R['cdi']})/(1+{col(a)}{F.R['ipca']})-1",
+            lambda a: f"=(1+{col(a)}{F.R['cdi']})/(1+{col(a)}{F.R['ipca']})-1", E.PCT, FORMULA, PCT_LINHA,
+            nota="Checagem de coerência: juro real neutro no Brasil é estimado em 5–6%")
+    return F.R
+
+
+# ============================================================================================ Correlações
+def aba_correlacoes(wb, d: dict) -> None:
+    ws = wb.create_sheet("Correlações")
+    E.preparar(ws, E.CORES_ABA["build"], {"A": 3.7, "B": 44, "C": 13, "D": 13, "E": 13, "F": 13, "G": 13, "H": 13,
+                                          "I": 3, "J": 110})
+    ws["B1"] = "Itaú Unibanco (ITUB4) — Correlações que viram premissas"
+    ws["B1"].font = E.fonte(b=True, nome=E.TITULO, sz=14)
+    ws["B2"] = "Tudo em fórmula viva (INCLINAÇÃO/INTERCEPÇÃO/RQUAD sobre os dados abaixo). Se trocar um dado, a premissa muda."
+    ws["B2"].font = E.fonte("595959", i=True)
+    A = d["anual"]
+    # ---- bloco 1: crédito do SFN × PIB nominal (anual)
+    E.secao(ws, 5, "1. Crédito do sistema (SFN) × PIB nominal — anual 2008–2025", 10)
+    for j, t in enumerate(["Estatística", "Valor"]):
+        ws.cell(7, 2 + 2 * j if j else 2, t).font = E.fonte(b=True)
+    anos = list(range(2008, 2026))
+    r0 = 15
+    for j, t in enumerate(["Ano", "Crédito SFN (a/a)", "PIB nominal (a/a)"]):
+        c = ws.cell(r0 - 1, 2 + j, t)
+        c.font = E.fonte(E.BRANCO, b=True)
+        c.fill = E.PatternFill("solid", fgColor=E.COR["escuro"])
+    for i, a in enumerate(anos):
+        r = r0 + i
+        ws.cell(r, 2, a).font = E.fonte()
+        E.celula(ws, f"C{r}", round(A["credito"][a] / A["credito"][a - 1] - 1, 5), INPUT, E.PCT)
+        E.celula(ws, f"D{r}", round(A["pib_nom"][a] / A["pib_nom"][a - 1] - 1, 5), INPUT, E.PCT)
+    rf = r0 + len(anos) - 1
+    for r, nome, f, fmt in [(8, "Intercepto", f"=INTERCEPT(C{r0}:C{rf},D{r0}:D{rf})", E.PCT),
+                            (9, "Elasticidade ao PIB nominal (inclinação)", f"=SLOPE(C{r0}:C{rf},D{r0}:D{rf})", E.NUM2),
+                            (10, "R²", f"=RSQ(C{r0}:C{rf},D{r0}:D{rf})", E.NUM2)]:
+        E.rotulo(ws, r, nome)
+        E.celula(ws, f"D{r}", f, FORMULA, fmt, True)
+    E.nota(ws, 9, 10, "Leitura: cada 1 p.p. a mais de PIB nominal → ~1,2 p.p. a mais de crédito. Usado em Macro › Crédito do sistema.")
+    E.nota(ws, 10, 10, "R² ≈ 0,5: o PIB explica metade; o resto é ciclo de crédito (2008–14 boom, 2016–17 crise). Fontes: SGS 20539 e 4382.")
+    # ---- bloco 2: trimestral (RI aba NIM) × CDI × desemprego
+    q0 = rf + 4
+    E.secao(ws, q0, "2. Itaú trimestral (RI, aba NIM) × CDI e desemprego — 2T16 a 3T26", 10)
+    n, cdi, des = d["nim"], d["tri"]["cdi"], d["tri"]["desemprego"]
+    tris = list(n)
+    stats = q0 + 2
+    t0 = stats + 12
+    cab = ["Trimestre", "CDI (a.a.)", "Desemprego", "Taxa cap. de giro", "Taxa sensível a spread", "Custo do crédito ÷ saldo"]
+    for j, t in enumerate(cab):
+        c = ws.cell(t0 - 1, 2 + j, t)
+        c.font = E.fonte(E.BRANCO, b=True)
+        c.fill = E.PatternFill("solid", fgColor=E.COR["escuro"])
+    for i, t in enumerate(tris):
+        r = t0 + i
+        x = n[t]
+        ws.cell(r, 2, t).font = E.fonte()
+        E.celula(ws, f"C{r}", round(cdi[t], 5), INPUT, E.PCT)
+        E.celula(ws, f"D{r}", round(des[t], 5), INPUT, E.PCT)
+        E.celula(ws, f"E{r}", round(x["tx_cgp"], 5), INPUT, E.PCT)
+        E.celula(ws, f"F{r}", round(x["tx_sens"], 5), INPUT, E.PCT)
+        E.celula(ws, f"G{r}", round(-x["cc"] * 4 / x["saldo_sens"], 5), INPUT, E.PCT)
+    tf = t0 + len(tris) - 1
+    rng = lambda c: f"{c}{t0}:{c}{tf}"
+    linhas = [
+        ("Capital de giro: intercepto", f"=INTERCEPT({rng('E')},{rng('C')})", E.PCT, "cgp_a"),
+        ("Capital de giro: sensibilidade ao CDI", f"=SLOPE({rng('E')},{rng('C')})", E.NUM2, "cgp_b"),
+        ("Capital de giro: R²", f"=RSQ({rng('E')},{rng('C')})", E.NUM2, None),
+        ("Spread: sensibilidade ao CDI", f"=SLOPE({rng('F')},{rng('C')})", E.NUM2, None),
+        ("Spread: R² contra o CDI", f"=RSQ({rng('F')},{rng('C')})", E.NUM2, None),
+        ("Custo do crédito: sensibilidade ao desemprego", f"=SLOPE({rng('G')},{rng('D')})", E.NUM2, None),
+        ("Custo do crédito: R² contra o desemprego", f"=RSQ({rng('G')},{rng('D')})", E.NUM2, None),
+        ("Custo do crédito: R² contra o CDI", f"=RSQ({rng('G')},{rng('C')})", E.NUM2, None),
+    ]
+    notas = [
+        "O capital próprio do banco fica aplicado a CDI: a taxa acompanha a Selic quase 1 a 1 (após hedge e impostos).",
+        "→ usado em Build Up › Taxa do capital de giro próprio = intercepto + sensibilidade × CDI.",
+        "R² ≈ 0,9: relação forte e estável. É por aqui que a Selic entra no lucro do Itaú.",
+        "Quase zero: a taxa das operações de crédito NÃO segue a Selic (o banco repassa o custo de captação ao cliente).",
+        "→ por isso a margem de spread é projetada pelo MIX de produtos, e não pelo CDI (CEO: 'NIM estável no ciclo').",
+        "Sinal e tamanho instáveis: com a regra nova de perda esperada (Res. CMN 4.966, desde 2025) e a mudança de mix, o desemprego sozinho não explica a perda.",
+        "→ por isso o custo do crédito = perda estrutural do mix + choque de ciclo (premissa de sensibilidade, ver Build Up).",
+        "Também fraco: juro alto pesa com defasagem e o banco ajusta a concessão antes.",
+    ]
+    for i, (nome, f, fmt, _k) in enumerate(linhas):
+        r = stats + i
+        E.rotulo(ws, r, nome)
+        E.celula(ws, f"D{r}", f, FORMULA, fmt, True)
+        E.nota(ws, r, 10, notas[i])
+    ws["J" + str(stats - 1)] = "Fonte: RI Itaú (aba NIM, planilhas 2016–2024 e 2024–2026), BCB/SGS 4391 e 24369"
+    ws["J" + str(stats - 1)].font = E.fonte("595959", i=True, sz=10)
+    # ---- bloco 3: elasticidade de serviços
+    s0 = tf + 3
+    E.secao(ws, s0, "3. Receita de serviços × PIB nominal — 2021–2025 (Histórico)", 10)
+    E.rotulo(ws, s0 + 2, "Crescimento anual composto dos serviços 2021–2025")
+    E.celula(ws, f"D{s0 + 2}", f"=({H}!G{HR['serv']}/{H}!C{HR['serv']})^(1/4)-1", LINK, E.PCT)
+    E.rotulo(ws, s0 + 3, "Crescimento anual composto do PIB nominal 2021–2025")
+    E.celula(ws, f"D{s0 + 3}", "=((1+Macro!D{pibn})*(1+Macro!E{pibn})*(1+Macro!F{pibn})*(1+Macro!G{pibn}))^(1/4)-1", LINK, E.PCT)
+    E.rotulo(ws, s0 + 4, "Elasticidade dos serviços ao PIB nominal", negrito=True)
+    E.celula(ws, f"D{s0 + 4}", f"=D{s0 + 2}/D{s0 + 3}", SOMA, E.NUM2)
+    E.nota(ws, s0 + 4, 10, "Serviços crescem bem menos que a economia: Pix e contas digitais derrubam tarifas. "
+           "→ usado em Build Up › Serviços = ano anterior × (1 + elasticidade × PIB nominal).")
+    ws.sheet_properties.tabColor = E.CORES_ABA["build"]
+    return {"cgp_a": f"Correlações!$D${stats}", "cgp_b": f"Correlações!$D${stats + 1}", "elas_serv": f"Correlações!$D${s0 + 4}",
+            "_fix": s0 + 3}
+
+
+# ============================================================================================ Build Up
+def aba_build(wb, d: dict, M: dict, CR: dict) -> dict:
+    ws = wb.create_sheet("Build Up")
+    F = Folha(ws, E.CORES_ABA["build"], "Itaú Unibanco (ITUB4) — Build Up (motores da projeção)",
+              "Azul com fundo amarelo = premissa (mude aqui). Cada premissa tem a lógica na coluna S.")
+    mac = lambda k, a: f"Macro!{col(a)}${M[k]}"
+    nim = d["nim"]
+
+    def anual(campo: str, a: int, soma: bool) -> float:
+        v = [nim[f"{q}T{a % 100:02d}"][campo] for q in range(1, 5)]
+        return sum(v) if soma else sum(v) / 4
+
+    # ------------------------------------------------------------------ carteira
+    F.secao("Carteira de crédito por produto (saldo em dezembro) = mercado + diferencial do Itaú")
+    F.pula()
+    for k, nome, _s, _p, dif, nt in PRODUTOS:
+        rv = F.r
+        g = rv + 1
+        F.linha(k, nome, lambda a, k=k: f"='{OP}'!{col(a)}{OR[k]}",
+                lambda a, g=g, rv=rv: f"={prev(a)}{rv}*(1+{col(a)}{g})", negrito=False)
+        F.linha(k + "_g", "Crescimento", lambda a, rv=rv: (f"={col(a)}{rv}/{prev(a)}{rv}-1" if a > 2021 else None),
+                lambda a, k=k, g=g: (f"=('{OP}'!$H{OR[k]}/'{OP}'!$G{OR[k]})^(12/9)-1" if a == 2026
+                                     else f"={mac('sfn', a)}+{col(a)}{g + 1}"),
+                E.PCT, FORMULA, PCT_LINHA, recuo=1,
+                nota="2026 = ritmo dos 9 meses (set/26 ÷ dez/25, anualizado). Depois: crédito do sistema (Macro) + diferencial abaixo")
+        F.linha(k + "_dif", "Diferencial vs sistema (p.p.)",
+                lambda a, g=g: (f"={col(a)}{g}-Macro!{col(a)}${M['sfn']}" if a > 2021 else None),
+                lambda a, dif=dif: dif[a - 2027] if a >= 2027 else None, E.PCT, FORMULA, PREMISSA, nt, recuo=1)
+        F.pula()
+    rv = F.r
+    F.linha("latam", "América Latina", lambda a: f"='{OP}'!{col(a)}{OR['latam']}",
+            lambda a: f"={prev(a)}{rv}*(1+{col(a)}{rv + 1})")
+    F.linha("latam_g", "Crescimento", lambda a: (f"={col(a)}{rv}/{prev(a)}{rv}-1" if a > 2021 else None),
+            lambda a: (f"=('{OP}'!$H{OR['latam']}/'{OP}'!$G{OR['latam']})^(12/9)-1" if a == 2026 else LATAM_G[a - 2027]),
+            E.PCT, FORMULA, PREMISSA, "🟡 PIB nominal de Chile/Uruguai/Paraguai ~5–6%; 2026 inclui a venda do varejo da Colômbia",
+            recuo=1)
+    F.pula()
+    ks = [p[0] for p in PRODUTOS] + ["latam"]
+    soma = lambda a: "=" + "+".join(f"{col(a)}{F.R[k]}" for k in ks)
+    F.linha("cart", "(=) Carteira total", soma, soma, E.NUM, FORMULA, SOMA, negrito=True)
+    F.yoy("cart")
+    F.linha("cart_chk", "Check: soma = carteira total do RI",
+            lambda a: f'=IF(ABS({col(a)}{F.R["cart"]}-\'{OP}\'!{col(a)}{OR["total"]})<5,"Ok","Error")', None, None, CHECK)
+    E.checks_condicionais(ws, f"C{F.R['cart_chk']}:G{F.R['cart_chk']}")
+    F.linha("cart_med", "Carteira média", lambda a: (f"=AVERAGE({prev(a)}{F.R['cart']},{col(a)}{F.R['cart']})" if a > 2021 else None),
+            lambda a: f"=AVERAGE({prev(a)}{F.R['cart']},{col(a)}{F.R['cart']})", E.NUM, FORMULA, FORMULA)
+    F.pula()
+
+    # ------------------------------------------------------------------ índices por produto (tabela)
+    F.secao("Índices por produto (calibrados para fechar com 2026)")
+    F.pula()
+    E.rotulo(ws, F.r, "Produto", negrito=True)
+    ws.cell(F.r, 3, "Spread relativo").font = E.fonte(b=True)
+    ws.cell(F.r, 4, "Perda estrutural").font = E.fonte(b=True)
+    F.r += 1
+    idx = {}
+    for k, nome, s, p, _d, _n in PRODUTOS + [("latam", "América Latina", 0.8, 0.010, None, "")]:
+        idx[k] = F.r
+        E.rotulo(ws, F.r, nome, recuo=1)
+        E.celula(ws, f"C{F.r}", s, PREMISSA, E.NUM2)
+        E.celula(ws, f"D{F.r}", p, PREMISSA, E.PCT)
+        F.r += 1
+    E.nota(ws, idx["cartao"], NOTA, "🔴 Spread relativo (1,0 = consignado): proporcional às taxas médias por modalidade do BCB "
+           "menos o custo de captação. Só a PROPORÇÃO entre produtos importa: o nível é calibrado em 2026.")
+    E.nota(ws, idx["pessoal"], NOTA, "🔴 Perda estrutural = perda anual esperada de cada produto num ano normal "
+           "(NPL 90 por segmento do RI × severidade). Também só a proporção importa: o nível é calibrado em 2026.")
+    E.nota(ws, idx["consig"], NOTA, "Efeito: quando o Itaú troca cartão/pessoal por consignado/imobiliário, o spread cai E a "
+           "perda cai — a NIM ajustada ao risco fica mais estável que a NIM (exatamente o que o CEO descreveu).")
+    F.pula()
+    mix = lambda coluna, a: ("=(" + "+".join(f"{col(a)}{F.R[k]}*$" + coluna + f"${idx[k]}" for k in ks)
+                             + f")/{col(a)}{F.R['cart']}")
+    F.linha("mix_s", "Índice de spread do mix (média ponderada)", lambda a: mix("C", a), lambda a: mix("C", a),
+            E.NUM2, FORMULA, FORMULA, "Sobe quando a carteira vai para produtos de spread alto; cai com mix garantido")
+    F.linha("mix_p", "Perda estrutural do mix (média ponderada)", lambda a: mix("D", a), lambda a: mix("D", a),
+            E.PCT, FORMULA, FORMULA)
+    F.pula()
+
+    # ------------------------------------------------------------------ margem com clientes
+    F.secao("Margem financeira com clientes = operações sensíveis a spread + capital de giro próprio")
+    F.pula()
+    q26 = [nim[f"{q}T26"] for q in (1, 2, 3)]
+    r9 = {c: sum(x[c] for x in q26) / 3 for c in ("saldo_sens", "saldo_cgp")}
+    r9.update({c: sum(x[c] for x in q26) for c in ("marg_sens", "marg_cgp", "cc")})
+    E.texto(ws, F.r, "2026 parte do realizado 1T26–3T26 (RI, aba NIM), anualizado; 2027 em diante calibra a partir de 2026.",
+            cor="595959")
+    F.pula()
+    sal = F.linha("sal_s", "Saldo médio das operações sensíveis a spread",
+                  lambda a: round(anual("saldo_sens", a, False), 1), lambda a: f"={col(a)}{F.R['cart_med']}*{col(a)}{F.r + 1}",
+                  E.NUM, INPUT, FORMULA, "Histórico: média dos 4 trimestres (RI, aba NIM). Projeção: carteira média × fator")
+    F.linha("sal_f", "Saldo sensível ÷ carteira média", lambda a: (f"={col(a)}{sal}/{col(a)}{F.R['cart_med']}" if a > 2021 else None),
+            lambda a: (f"={r9['saldo_sens']:.0f}/AVERAGE(G{F.R['cart']},'{OP}'!H{OR['total']})" if a == 2026 else f"=$H{F.r}"),
+            E.PCT, FORMULA, PREMISSA,
+            f"🟢 2026: saldo médio 9M26 (R$ {r9['saldo_sens'] / 1e3:,.0f} bi) ÷ carteira média dez/25–set/26. Depois mantém a "
+            "estrutura de 2026 (crédito + títulos privados)", recuo=1)
+    tx = F.linha("tx_s", "Taxa média das operações sensíveis a spread",
+                 lambda a: round(anual("marg_sens", a, True) / anual("saldo_sens", a, False), 5),
+                 lambda a: (round(r9["marg_sens"] / r9["saldo_sens"] * 4 / 3, 5) if a == 2026 else
+                            f"=$H{F.r}*{col(a)}{F.R['mix_s']}/$H{F.R['mix_s']}+{col(a)}{F.r + 1}"),
+                 E.PCT, INPUT, FORMULA, "Taxa de 2026 (9M26 anualizado) × (índice de spread do ano ÷ índice de 2026) + ajuste. "
+                 "Não depende do CDI (R² ≈ 0, aba Correlações)")
+    F.linha("tx_aj", "Ajuste de spread (repricing / concorrência)", lambda a: None,
+            lambda a: {2027: 0.001, 2028: 0.0005}.get(a, 0) if a > 2026 else None, E.PCT, FORMULA, PREMISSA,
+            "🔴 CEO: 'o portfólio é altamente reprecificável' e o custo de capital subiu → +10 bps em 2027 e +5 bps em 2028 "
+            "(reprecificação). Zero depois.", recuo=1)
+    F.linha("m_s", "Margem das operações sensíveis a spread", lambda a: round(anual("marg_sens", a, True), 1),
+            lambda a: f"={col(a)}{sal}*{col(a)}{tx}", E.NUM, INPUT, FORMULA)
+    F.yoy("m_s")
+    F.pula()
+    salc = F.linha("sal_c", "Saldo médio do capital de giro próprio", lambda a: round(anual("saldo_cgp", a, False), 1),
+                   lambda a: f"=FSM!{prev(a)}{{pl}}*{col(a)}{F.r + 1}", E.NUM, INPUT, FORMULA,
+                   "Projeção: PL do fim do ano anterior × fator (evita referência circular com o lucro do ano)")
+    F.linha("sal_cf", "Capital de giro ÷ PL do início do ano",
+            lambda a: (f"={col(a)}{salc}/{H}!{prev(a)}{HR['pl']}" if a > 2021 else None),
+            lambda a: (f"={r9['saldo_cgp']:.0f}/{H}!G{HR['pl']}" if a == 2026 else f"=$H{F.r}"),
+            E.PCT, FORMULA, PREMISSA, "🟢 2026: saldo médio 9M26 ÷ PL de dez/25. Depois mantém (parte do PL fica em ágio, "
+            "créditos tributários e participações)", recuo=1)
+    txc = F.linha("tx_c", "Taxa do capital de giro próprio", lambda a: round(anual("marg_cgp", a, True) / anual("saldo_cgp", a, False), 5),
+                  lambda a: (round(r9["marg_cgp"] / r9["saldo_cgp"] * 4 / 3, 5) if a == 2026 else
+                             f"={CR['cgp_a']}+{CR['cgp_b']}*{mac('cdi', a)}"), E.PCT, INPUT, FORMULA,
+                  "2026: 9M26 anualizado. Depois: intercepto + sensibilidade × CDI (regressão trimestral 2016–2026, aba "
+                  "Correlações). É aqui que a Selic entra no lucro")
+    F.linha("m_c", "Margem do capital de giro próprio", lambda a: round(anual("marg_cgp", a, True), 1),
+            lambda a: f"={col(a)}{salc}*{col(a)}{txc}", E.NUM, INPUT, FORMULA)
+    F.yoy("m_c")
+    F.pula()
+    F.linha("mcli", "(=) Margem financeira com clientes", lambda a: f"={col(a)}{F.R['m_s']}+{col(a)}{F.R['m_c']}",
+            lambda a: f"={col(a)}{F.R['m_s']}+{col(a)}{F.R['m_c']}", E.NUM, FORMULA, SOMA, negrito=True,
+            nota="Guidance 2026: +5% a +9%")
+    F.yoy("mcli")
+    F.linha("mcli_chk", "Check: igual à DRE do Histórico",
+            lambda a: (f'=IF(ABS({col(a)}{F.R["mcli"]}-{H}!{col(a)}{HR["mcli"]})<50,"Ok","Error")' if a >= 2024 else None),
+            None, None, CHECK,
+            nota="Só 2024–25: a planilha antiga do RI (até 2023) usa outro critério de margem (diferença de R$ 2–4 bi)")
+    E.checks_condicionais(ws, f"F{F.R['mcli_chk']}:G{F.R['mcli_chk']}")
+    F.linha("nim", "NIM com clientes (margem ÷ saldo médio total)",
+            lambda a: f"={col(a)}{F.R['mcli']}/({col(a)}{sal}+{col(a)}{salc})",
+            lambda a: f"={col(a)}{F.R['mcli']}/({col(a)}{sal}+{col(a)}{salc})", E.PCT, FORMULA, PCT_LINHA, recuo=1)
+    F.pula()
+
+    # ------------------------------------------------------------------ custo do crédito
+    F.secao("Custo do crédito = carteira média × (perda estrutural do mix × calibração + choque de ciclo)")
+    F.pula()
+    cr = F.linha("cr", "Custo do risco (custo do crédito ÷ carteira média)",
+                 lambda a: (f"=-{H}!{col(a)}{HR['cc']}/{col(a)}{F.R['cart_med']}" if a > 2021 else None),
+                 lambda a: (f"={-r9['cc']:.0f}*4/3/H{F.R['cart_med']}" if a == 2026 else
+                            f"={col(a)}{F.R['mix_p']}*$H{F.r + 1}+{col(a)}{F.r + 3}"), E.PCT, FORMULA, FORMULA,
+                 f"2026: custo 9M26 (R$ {-r9['cc'] / 1e3:,.1f} bi) anualizado. Depois: perda do mix × calibração + choque de ciclo")
+    F.linha("cal", "Calibração (custo real 2026 ÷ perda estrutural do mix 2026)", None,
+            lambda a: (f"=H{cr}/H{F.R['mix_p']}" if a == 2026 else None), E.NUM2, FORMULA, FORMULA, recuo=1,
+            nota="Ajusta o nível dos índices por produto ao custo efetivo do Itaú no ano mais recente")
+    F.linha("sens", "Sensibilidade ao desemprego (p.p. de custo por p.p. de desemprego)", None,
+            lambda a: 0.25 if a > 2026 else None, E.NUM2, FORMULA, PREMISSA,
+            "🔴 A regressão não estima isso bem (aba Correlações, R² baixo). 0,25: em 2015–16 o desemprego subiu ~4 p.p. e o "
+            "custo do risco do sistema subiu ~1 p.p. O Itaú hoje tem carteira mais garantida, então tende a ser menos.", recuo=1)
+    F.linha("choque", "Choque de ciclo = sensibilidade × (desemprego do ano − desemprego de 2026)", None,
+            lambda a: f"={col(a)}{F.r - 1}*({mac('des', a)}-Macro!$H${M['des']})" if a > 2026 else None,
+            E.PCT, FORMULA, FORMULA, recuo=1)
+    F.linha("cc", "(=) Custo do crédito", lambda a: f"={H}!{col(a)}{HR['cc']}",
+            lambda a: f"=-{col(a)}{cr}*{col(a)}{F.R['cart_med']}", E.NUM, LINK, SOMA,
+            "Guidance 2026: R$ 38,5–43,5 bi (mantido no 3T26)", negrito=True)
+    F.yoy("cc")
+    F.linha("nim_aj", "NIM ajustada ao risco ((margem − custo do crédito) ÷ saldo médio)",
+            lambda a: f"=({col(a)}{F.R['mcli']}+{col(a)}{F.R['cc']})/({col(a)}{sal}+{col(a)}{salc})",
+            lambda a: f"=({col(a)}{F.R['mcli']}+{col(a)}{F.R['cc']})/({col(a)}{sal}+{col(a)}{salc})", E.PCT, FORMULA,
+            PCT_LINHA, "O indicador que o CEO diz acompanhar", recuo=1)
+    F.pula()
+
+    # ------------------------------------------------------------------ demais receitas
+    F.secao("Margem com o mercado, serviços e seguros")
+    F.pula()
+    mm = F.linha("mmerc", "Margem financeira com o mercado (tesouraria)", lambda a: f"={H}!{col(a)}{HR['mmerc']}",
+                 lambda a: f"=FSM!{prev(a)}{{pl}}*{col(a)}{F.r + 1}", E.NUM, LINK, FORMULA)
+    F.linha("mm_pct", "Margem com o mercado ÷ PL do início do ano",
+            lambda a: (f"={col(a)}{mm}/{H}!{prev(a)}{HR['pl']}" if a > 2021 else None),
+            lambda a: 0.020 if a == 2026 else 0.017, E.PCT, FORMULA, PREMISSA,
+            "🟢 2026: guidance R$ 2,5–5,5 bi; 9M26 rodou ~R$ 3 bi → ~2,0% do PL. Depois 1,7% = nível de 2025: tesouraria é "
+            "retorno sobre o capital alocado às mesas, não cresce sozinha", recuo=1)
+    F.pula()
+    sv = F.linha("serv", "Receitas de prestação de serviços", lambda a: f"={H}!{col(a)}{HR['serv']}",
+                 lambda a: f"={prev(a)}{F.r}*(1+{col(a)}{F.r + 1})", E.NUM, LINK, FORMULA)
+    F.linha("serv_g", "Crescimento", lambda a: (f"={col(a)}{sv}/{prev(a)}{sv}-1" if a > 2021 else None),
+            lambda a: f"={CR['elas_serv']}*{mac('pibn', a)}", E.PCT, FORMULA, FORMULA,
+            "= elasticidade histórica (aba Correlações) × PIB nominal. Guidance 2026 (serviços + seguros): piso de +2%", recuo=1)
+    F.pula()
+    sg = F.linha("seg", "Resultado de seguros, previdência e capitalização", lambda a: f"={H}!{col(a)}{HR['seg']}",
+                 lambda a: f"={prev(a)}{F.r}*(1+{col(a)}{F.r + 1})", E.NUM, LINK, FORMULA)
+    F.linha("seg_g", "Crescimento", lambda a: (f"={col(a)}{sg}/{prev(a)}{sg}-1" if a > 2021 else None),
+            lambda a: {2026: 0.08, 2027: 0.08, 2028: 0.07}.get(a, f"={mac('pibn', a)}+0.01"), E.PCT, FORMULA, PREMISSA,
+            "🟡 Bancassurance ainda ganha penetração (+17% em 2025, +8% nos 9M26). Converge para PIB nominal + 1 p.p.", recuo=1)
+    sn = F.linha("sin", "Despesas com sinistros", lambda a: f"={H}!{col(a)}{HR['sin']}",
+                 lambda a: f"=-{col(a)}{sg}*{col(a)}{F.r + 1}", E.NUM, LINK, FORMULA)
+    F.linha("sin_pct", "Sinistralidade (sinistros ÷ resultado de seguros)", lambda a: f"=-{col(a)}{sn}/{col(a)}{sg}",
+            lambda a: f"=$G{F.r}", E.PCT, FORMULA, PREMISSA, "🟡 Nível de 2025 (carteira de riscos estável)", recuo=1)
+    F.pula()
+
+    # ------------------------------------------------------------------ despesas e impostos
+    F.secao("Despesas, impostos e capital")
+    F.pula()
+    F.linha("dnj", "Despesas não decorrentes de juros", lambda a: f"={H}!{col(a)}{HR['dnj']}",
+                 lambda a: f"={prev(a)}{F.r}*(1+{mac('ipca', a)})*(1+{col(a)}{F.r + 2}*({col(a)}{F.R['cart_yoy']}-{mac('ipca', a)}))*(1-{col(a)}{F.r + 3})",
+                 E.NUM, LINK, FORMULA, "= ano anterior × (1 + IPCA) × (1 + elasticidade × crescimento real da carteira) × (1 − produtividade)")
+    F.yoy("dnj")
+    F.linha("dnj_el", "Elasticidade da despesa ao volume", None, lambda a: 0.3, E.NUM2, FORMULA, PREMISSA,
+            "🟡 Parte da despesa é fixa (prédios, tecnologia); 0,3 = cada 10% de volume real a mais custa 3% de despesa", recuo=1)
+    F.linha("dnj_prod", "Ganho de produtividade", None,
+            lambda a: {2026: 0.025, 2027: 0.005, 2028: 0.01, 2029: 0.01}.get(a, 0.005), E.PCT, FORMULA, PREMISSA,
+            "🟡 2026: despesas +1,5–3% (call). 2027: pressão de salários (IPCA 6%), prédios e TI → pouco ganho. "
+            "Depois: fim dos mainframes em 2028 e IA; longo prazo 0,5%/ano", recuo=1)
+    F.pula()
+    tb = F.linha("trib", "Despesas tributárias (ISS, PIS, Cofins)", lambda a: f"={H}!{col(a)}{HR['trib']}",
+                 lambda a: f"=-FSM!{col(a)}{{pb}}*{col(a)}{F.r + 1}", E.NUM, LINK, FORMULA)
+    F.linha("trib_pct", "% do produto bancário", lambda a: f"=-{col(a)}{tb}/{H}!{col(a)}{HR['pb']}",
+            lambda a: f"=$G{F.r}", E.PCT, FORMULA, PREMISSA,
+            "🟡 Alíquotas sobre receita: nível de 2025. Reforma tributária: banco não deve pagar mais (regime específico, call)", recuo=1)
+    F.pula()
+    F.linha("aliq", "Alíquota efetiva de IR/CS", lambda a: f"=-{H}!{col(a)}{HR['ir']}/{H}!{col(a)}{HR['ebt']}",
+            lambda a: 0.285 if a == 2026 else 0.30, E.PCT, FORMULA, PREMISSA,
+            "🟢 2026: guidance 28–29%. Depois 30%: 45% nominal menos o benefício do JCP (TJLP alta ajuda) — meio do range histórico")
+    F.linha("min_pct", "Minoritários ÷ lucro antes dos minoritários",
+            lambda a: f"=-{H}!{col(a)}{HR['min']}/({H}!{col(a)}{HR['ll']}-{H}!{col(a)}{HR['min']})", lambda a: f"=$G{F.r}",
+            E.PCT, FORMULA, PREMISSA, "🟡 Nível de 2025")
+    F.pula()
+    F.linha("dens", "Ativos ponderados pelo risco ÷ carteira", None, lambda a: 0.95, E.NUM2, FORMULA, PREMISSA,
+            "🟡 Calibrado para o CET1 de 12,7% de set/26 (RWA não vem na planilha do RI; o Pilar 3 traz o detalhe)")
+    F.linha("fcap", "Capital principal ÷ PL", None, lambda a: 0.85, E.NUM2, FORMULA, PREMISSA,
+            "🟡 PL menos ágio/intangíveis (8% do PL) e créditos tributários deduzidos (call 3T26: capital tangível = 60% do PL)")
+    F.linha("cet1_alvo", "CET1 de referência para distribuir dividendos", None, lambda a: 0.12, E.PCT, FORMULA, PREMISSA,
+            "🟢 Call 3T26: apetite 11,5%, referência de 12% para a distribuição adicional")
+    F.linha("pay_min", "Payout mínimo", None, lambda a: 0.25, E.PCT, FORMULA, PREMISSA,
+            "🟢 Dividendo mínimo obrigatório (estatuto/Lei das S.A.)")
+    F.linha("acoes", "Ações em circulação (milhões)", lambda a: f"='{OP}'!{col(a)}{OR['acoes']}",
+            lambda a: f"={prev(a)}{F.r}", E.NUM1, LINK, FORMULA, "Sem recompras projetadas (o banco prefere dividendo adicional)")
+    return F.R
+
+
+# ============================================================================================ FSM
+def aba_fsm(wb, B: dict) -> dict:
+    ws = wb.create_sheet("FSM")
+    F = Folha(ws, E.CORES_ABA["demonstracoes"], "Itaú Unibanco (ITUB4) — DRE, capital e retorno (histórico + projeção)",
+              "Histórico = aba Histórico (DRE gerencial). Projeção = Build Up. Nada para mexer aqui.")
+    bu = lambda k: (lambda a: f"='Build Up'!{col(a)}{B[k]}")
+    hi = lambda k: (lambda a: f"={H}!{col(a)}{HR[k]}")
+    F.secao("DRE gerencial recorrente")
+    F.pula()
+    F.linha("mcli", "Margem financeira com clientes", hi("mcli"), bu("mcli"))
+    F.yoy("mcli")
+    F.linha("mmerc", "Margem financeira com o mercado", hi("mmerc"), bu("mmerc"))
+    F.linha("serv", "Receitas de prestação de serviços", hi("serv"), bu("serv"))
+    F.yoy("serv")
+    F.linha("seg", "Resultado de seguros, previdência e capitalização", hi("seg"), bu("seg"))
+    F.linha("outros", "Outras receitas (participações, não operacional)",
+            lambda a: f"={H}!{col(a)}24-{H}!{col(a)}12-{H}!{col(a)}15-{H}!{col(a)}18", lambda a: 0, tp=PREMISSA,
+            nota="Zero na projeção: não recorrente")
+    pb = lambda a: f"=SUM({col(a)}{F.R['mcli']},{col(a)}{F.R['mmerc']},{col(a)}{F.R['serv']},{col(a)}{F.R['seg']},{col(a)}{F.R['outros']})"
+    F.linha("pb", "(=) Produto bancário", pb, pb, E.NUM, SOMA, SOMA, negrito=True)
+    F.yoy("pb")
+    F.linha("pb_chk", "Check: igual ao Histórico", lambda a: f'=IF(ABS({col(a)}{F.R["pb"]}-{H}!{col(a)}{HR["pb"]})<5,"Ok","Error")',
+            None, None, CHECK)
+    E.checks_condicionais(ws, f"C{F.R['pb_chk']}:G{F.R['pb_chk']}")
+    F.pula()
+    F.linha("cc", "Custo do crédito", hi("cc"), bu("cc"))
+    F.pct("cc", "pb", "% do produto bancário")
+    F.linha("sin", "Despesas com sinistros", hi("sin"), bu("sin"))
+    F.linha("dnj", "Despesas não decorrentes de juros", hi("dnj"), bu("dnj"))
+    F.yoy("dnj")
+    F.linha("efic", "Índice de eficiência (despesas ÷ produto bancário)",
+            lambda a: f"=-{col(a)}{F.R['dnj']}/{col(a)}{F.R['pb']}", lambda a: f"=-{col(a)}{F.R['dnj']}/{col(a)}{F.R['pb']}",
+            E.PCT, FORMULA, PCT_LINHA, recuo=1)
+    F.linha("trib", "Despesas tributárias e outras", lambda a: f"=SUM({H}!{col(a)}{HR['trib']},{H}!{col(a)}{HR['com']})", bu("trib"))
+    ebt = lambda a: f"={col(a)}{F.R['pb']}+{col(a)}{F.R['cc']}+{col(a)}{F.R['sin']}+{col(a)}{F.R['dnj']}+{col(a)}{F.R['trib']}"
+    F.linha("ebt", "(=) Resultado antes de tributos", ebt, ebt, E.NUM, SOMA, SOMA, negrito=True)
+    F.yoy("ebt")
+    F.linha("ir", "Imposto de renda e contribuição social", hi("ir"),
+            lambda a: f"=-{col(a)}{F.R['ebt']}*'Build Up'!{col(a)}{B['aliq']}")
+    F.linha("min", "Participações (minoritários e no lucro)", lambda a: f"=SUM({H}!{col(a)}{HR['min']},{H}!{col(a)}{HR['part']})",
+            lambda a: f"=-({col(a)}{F.R['ebt']}+{col(a)}{F.R['ir']})*'Build Up'!{col(a)}{B['min_pct']}")
+    ll = lambda a: f"={col(a)}{F.R['ebt']}+{col(a)}{F.R['ir']}+{col(a)}{F.R['min']}"
+    F.linha("ll", "(=) Lucro líquido recorrente", ll, ll, E.NUM, SOMA, SOMA, negrito=True)
+    F.yoy("ll")
+    F.linha("ll_chk", "Check: igual ao Histórico", lambda a: f'=IF(ABS({col(a)}{F.R["ll"]}-{H}!{col(a)}{HR["ll"]})<5,"Ok","Error")',
+            None, None, CHECK)
+    E.checks_condicionais(ws, f"C{F.R['ll_chk']}:G{F.R['ll_chk']}")
+    F.pula()
+    F.secao("Patrimônio, capital e distribuição")
+    F.pula()
+    F.linha("cart", "Carteira de crédito (dezembro)", bu("cart"), bu("cart"))
+    F.linha("rwa", "Ativos ponderados pelo risco (estimado)", None,
+            lambda a: f"={col(a)}{F.R['cart']}*'Build Up'!{col(a)}{B['dens']}", nota="Carteira × densidade (Build Up)")
+    F.linha("pl_ini", "PL no início do ano", lambda a: (f"={H}!{prev(a)}{HR['pl']}" if a > 2021 else None),
+            lambda a: f"={prev(a)}{F.r + 4}")
+    F.linha("ll2", "(+) Lucro líquido", lambda a: f"={col(a)}{F.R['ll']}", lambda a: f"={col(a)}{F.R['ll']}", recuo=1)
+    F.linha("div", "(−) Dividendos e JCP (líquidos)", lambda a: f"=-'{OP}'!{col(a)}{OR['div']}",
+            lambda a: (f"=-MAX('Build Up'!{col(a)}{B['pay_min']}*{col(a)}{F.R['ll']},"
+                        f"{col(a)}{F.R['pl_ini']}+{col(a)}{F.R['ll']}-'Build Up'!{col(a)}{B['cet1_alvo']}*{col(a)}{F.R['rwa']}/'Build Up'!{col(a)}{B['fcap']})"),
+            recuo=1, nota="Projeção: distribui tudo acima do CET1 de 12% (política da call), com mínimo de 25% do lucro")
+    F.linha("aj", "(±) Outros (ajustes de avaliação, câmbio, recompras)",
+            lambda a: (f"={H}!{col(a)}{HR['pl']}-{col(a)}{F.R['pl_ini']}-{col(a)}{F.R['ll']}-{col(a)}{F.R['div']}" if a > 2021 else None),
+            lambda a: 0, tp=PREMISSA, recuo=1, nota="Zero na projeção")
+    pl = lambda a: f"=SUM({col(a)}{F.R['pl_ini']}:{col(a)}{F.R['aj']})"
+    F.linha("pl", "(=) PL no fim do ano", lambda a: f"={H}!{col(a)}{HR['pl']}", pl, E.NUM, LINK, SOMA, negrito=True)
+    F.yoy("pl")
+    F.linha("cet1", "CET1 estimado (capital principal ÷ RWA)", None,
+            lambda a: f"={col(a)}{F.R['pl']}*'Build Up'!{col(a)}{B['fcap']}/{col(a)}{F.R['rwa']}", E.PCT, tp=FORMULA,
+            nota="Real: 12,3% dez/25, 12,7% set/26 (antes do dividendo adicional anual)")
+    F.linha("cet1_chk", "Check: CET1 acima do apetite de 11,5%", None,
+            lambda a: f'=IF({col(a)}{F.R["cet1"]}>=0.115-0.0001,"Ok","Error")', None, tp=CHECK)
+    E.checks_condicionais(ws, f"H{F.R['cet1_chk']}:Q{F.R['cet1_chk']}")
+    F.pula()
+    F.secao("Retorno e dados por ação")
+    F.pula()
+    roe = lambda a: f"={col(a)}{F.R['ll']}/AVERAGE({col(a)}{F.R['pl_ini']},{col(a)}{F.R['pl']})"
+    F.linha("roe", "ROE (lucro ÷ PL médio)", lambda a: roe(a) if a > 2021 else None, roe, E.PCT, FORMULA, FORMULA, negrito=True,
+            nota="Itaú divulgou 23,4% em 2025 (PL médio trimestral; aqui é média do início e fim do ano)")
+    F.linha("payout", "Payout (dividendos ÷ lucro)", lambda a: f"=-{col(a)}{F.R['div']}/{col(a)}{F.R['ll']}",
+            lambda a: f"=-{col(a)}{F.R['div']}/{col(a)}{F.R['ll']}", E.PCT, FORMULA, FORMULA)
+    F.linha("cresc_sust", "Crescimento sustentável (ROE × retenção)",
+            lambda a: f"={col(a)}{F.R['roe']}*(1-{col(a)}{F.R['payout']})" if a > 2021 else None,
+            lambda a: f"={col(a)}{F.R['roe']}*(1-{col(a)}{F.R['payout']})", E.PCT, FORMULA, FORMULA, recuo=1,
+            nota="Quanto o PL (e a carteira) pode crescer sem diluir o capital")
+    F.linha("acoes", "Ações (milhões)", bu("acoes"), bu("acoes"), E.NUM1)
+    F.linha("lpa", "Lucro por ação (R$)", lambda a: f"={col(a)}{F.R['ll']}/{col(a)}{F.R['acoes']}",
+            lambda a: f"={col(a)}{F.R['ll']}/{col(a)}{F.R['acoes']}", E.NUM2)
+    F.yoy("lpa")
+    F.linha("dpa", "Dividendo por ação (R$, líquido)", lambda a: f"=-{col(a)}{F.R['div']}/{col(a)}{F.R['acoes']}",
+            lambda a: f"=-{col(a)}{F.R['div']}/{col(a)}{F.R['acoes']}", E.NUM2)
+    F.linha("vpa", "Valor patrimonial por ação (R$)", lambda a: f"={col(a)}{F.R['pl']}/{col(a)}{F.R['acoes']}",
+            lambda a: f"={col(a)}{F.R['pl']}/{col(a)}{F.R['acoes']}", E.NUM2)
+    F.linha("nim", "NIM com clientes", bu("nim"), bu("nim"), E.PCT)
+    F.linha("nim_aj", "NIM ajustada ao risco", bu("nim_aj"), bu("nim_aj"), E.PCT)
+    F.linha("cr", "Custo do risco", bu("cr"), bu("cr"), E.PCT)
+    return F.R
+
+
+# ============================================================================================ Valuation
+def aba_valuation(wb, FR: dict, preco: float, data_preco: str, ntnb: tuple, beta: float) -> dict:
+    ws = wb.create_sheet("Valuation")
+    F = Folha(ws, E.CORES_ABA["valuation"], "Itaú Unibanco (ITUB4) — Valuation por lucro residual (Ke pelo CAPM)",
+              "Valor = PL de 2026 + valor presente do lucro acima do custo de capital (2027–2035) + perpetuidade.")
+    ws.column_dimensions["C"].width = 12
+    V = F.R
+    F.secao("Custo de capital (Ke)")
+    F.pula()
+    for k, nome, v, tipo, fmt, nota in [
+        ("ntnb", "NTN-B 2035 (juro real)", ntnb[0], INPUT, E.PCT, f"🟢 Tesouro Direto, taxa de compra de {ntnb[1]}"),
+        ("ipca", "Inflação de longo prazo", "=Macro!Q{ipca}", LINK, E.PCT, "Macro (cenário em uso), 2035"),
+        ("rf", "Taxa livre de risco nominal", None, FORMULA, E.PCT, "(1 + NTN-B) × (1 + IPCA) − 1"),
+        ("beta_m", "Beta medido (2 anos, semanal, vs Ibovespa)", round(beta, 2), INPUT, E.NUM2, "🟢 Cotações da B3 no armazém"),
+        ("beta", "Beta usado (ajuste de Blume: 2/3 medido + 1/3 × 1)", None, PREMISSA, E.NUM2,
+         "🟡 Betas tendem a voltar para 1"),
+        ("erp", "Prêmio de risco de ações (sobre a NTN-B)", 0.03, PREMISSA, E.PCT,
+         "🔴 A NTN-B já embute o risco-Brasil: prêmio de 3% (faixa usual 3–5%). Mesmo critério do modelo do BTG"),
+        ("ke", "Ke = Rf + Beta × Prêmio", None, SOMA, E.PCT,
+         "Checagem: o próprio Itaú usa custo de capital de 15,25% (fato relevante de nov/26)"),
+    ]:
+        V[k] = F.r
+        E.rotulo(ws, F.r, nome, negrito=k == "ke")
+        if v is not None:
+            E.celula(ws, f"C{F.r}", v, tipo, fmt)
+        E.nota(ws, F.r, NOTA, nota)
+        F.r += 1
+    E.celula(ws, f"C{V['rf']}", f"=(1+C{V['ntnb']})*(1+C{V['ipca']})-1", FORMULA, E.PCT)
+    E.celula(ws, f"C{V['beta']}", f"=2/3*C{V['beta_m']}+1/3", PREMISSA, E.NUM2)
+    E.celula(ws, f"C{V['ke']}", f"=C{V['rf']}+C{V['beta']}*C{V['erp']}", SOMA, E.PCT, True)
+    F.pula()
+    V["g"] = F.r
+    E.rotulo(ws, F.r, "g na perpetuidade (nominal) = (1 + IPCA LP) × (1 + PIB LP) − 1", negrito=True)
+    E.celula(ws, f"C{F.r}", "=(1+Macro!Q{ipca})*(1+Macro!Q{pib})-1", LINK, E.PCT, True)
+    E.nota(ws, F.r, NOTA, "O lucro residual cresce com a economia nominal depois de 2035")
+    F.r += 1
+    V["roelp"] = F.r
+    E.rotulo(ws, F.r, "ROE de longo prazo (perpetuidade)", negrito=True)
+    E.celula(ws, f"C{F.r}", f"=FSM!Q{FR['roe']}", PREMISSA, E.PCT, True)
+    E.nota(ws, F.r, NOTA, "🔴 Padrão = ROE projetado de 2035 (sai dos motores). Pode digitar um número. Referência: crédito "
+           "rende ~15% e serviços/seguros ~48% (call 3T26); ROE total cai devagar com mix garantido e Selic menor")
+    F.r += 2
+    F.secao("Lucro residual (o que o banco ganha acima do custo do capital)")
+    F.pula()
+    PJ = range(2027, 2036)
+    V["pli"] = F.linha("pli", "PL no início do ano", None, lambda a: f"=FSM!{col(a)}{FR['pl_ini']}", tp=LINK, anos_p=PJ)
+    V["ll"] = F.linha("ll", "(+) Lucro líquido", None, lambda a: f"=FSM!{col(a)}{FR['ll']}", tp=LINK, anos_p=PJ)
+    V["enc"] = F.linha("enc", "(−) Custo do capital (Ke × PL inicial)", None, lambda a: f"=-Ke*{col(a)}{V['pli']}", anos_p=PJ)
+    V["lr"] = F.linha("lr", "(=) Lucro residual", None, lambda a: f"={col(a)}{V['ll']}+{col(a)}{V['enc']}", tp=SOMA,
+                      negrito=True, anos_p=PJ, nota="Criação de valor do ano (o Itaú divulga a sua: R$ 15,8 bi nos 9M26)")
+    V["per"] = F.linha("per", "Período (anos desde 31/12/2026)", None, lambda a: a - 2026, fmt="0", anos_p=PJ)
+    V["vp"] = F.linha("vp", "VP do lucro residual", None, lambda a: f"={col(a)}{V['lr']}/(1+Ke)^{col(a)}{V['per']}", tp=SOMA,
+                      anos_p=PJ)
+    F.pula()
+    F.secao("Valor por ação")
+    F.pula()
+    for k, nome, v, tipo, fmt in [
+        ("pl26", "PL em 31/12/2026E", f"=FSM!H{FR['pl']}", LINK, E.NUM),
+        ("svp", "(+) VP dos lucros residuais 2027–2035", f"=SUM(I{V['vp']}:Q{V['vp']})", FORMULA, E.NUM),
+        ("tv", "(+) VP da perpetuidade", None, FORMULA, E.NUM),
+        ("eq", "(=) Valor do equity (R$ milhões)", None, SOMA, E.NUM),
+        ("un", "Ações (milhões)", f"=FSM!H{FR['acoes']}", LINK, E.NUM1),
+        ("justo", "Preço justo por ação (31/12/2026)", None, SOMA, E.NUM2),
+        ("alvo", "Preço-alvo 12 meses (dez/2027)", None, SOMA, E.NUM2),
+        ("preco", f"Preço atual ITUB4 ({data_preco})", preco, INPUT, E.NUM2),
+        ("up", "Upside até o preço-alvo", "=T.Price/C.Price-1", FORMULA, E.PCT),
+    ]:
+        V[k] = F.r
+        E.rotulo(ws, F.r, nome, negrito=tipo == SOMA, borda=E.TB if tipo == SOMA else None)
+        if v is not None:
+            E.celula(ws, f"C{F.r}", v, tipo, fmt, k == "up")
+        F.r += 1
+    E.celula(ws, f"C{V['tv']}", f"=FSM!Q{FR['pl']}*(C{V['roelp']}-Ke)/(Ke-C{V['g']})/(1+Ke)^Q{V['per']}", FORMULA, E.NUM)
+    E.celula(ws, f"C{V['eq']}", f"=SUM(C{V['pl26']}:C{V['tv']})", SOMA)
+    E.celula(ws, f"C{V['justo']}", f"=C{V['eq']}/C{V['un']}", SOMA, E.NUM2)
+    E.celula(ws, f"C{V['alvo']}", f"=C{V['justo']}*(1+Ke)-FSM!I{FR['dpa']}", SOMA, E.NUM2)
+    E.nota(ws, V["tv"], NOTA, "Lucro residual de 2036 = PL 2035 × (ROE LP − Ke), crescendo a g para sempre")
+    E.nota(ws, V["alvo"], NOTA, "Preço justo corrigido por Ke por um ano, menos os dividendos pagos em 2027")
+    E.nota(ws, V["preco"], NOTA, "🟢 B3, último fechamento no armazém do Comitê")
+    F.pula()
+    F.secao("Checagens de coerência")
+    F.pula()
+    r = F.r
+    for k_, (nome, f, fmt) in enumerate([
+        ("P/VP justificado na perpetuidade ((ROE − g) ÷ (Ke − g))", f"=(C{V['roelp']}-C{V['g']})/(Ke-C{V['g']})", E.MULT),
+        ("P/VP implícito no preço justo", f"=C{V['eq']}/C{V['pl26']}", E.MULT),
+        ("P/VP atual (preço ÷ VPA de 2026E)", f"=C.Price/FSM!H{FR['vpa']}", E.MULT),
+        ("P/L 2026E (preço atual)", f"=C.Price/FSM!H{FR['lpa']}", E.MULT),
+        ("P/L 2027E (preço atual)", f"=C.Price/FSM!I{FR['lpa']}", E.MULT),
+        ("Dividend yield 2027E", f"=FSM!I{FR['dpa']}/C.Price", E.PCT),
+        ("Ke implícito no preço atual", None, E.PCT),
+        ("Check: Ke maior que g + 2 p.p.", f'=IF(Ke>C{V["g"]}+0.02,"Ok","Error")', None),
+    ]):
+        E.rotulo(ws, r + k_, nome)
+        if f:
+            E.celula(ws, f"C{r + k_}", f, CHECK if "Check" in nome else FORMULA, fmt, "Check" in nome)
+    V["ke_impl"] = r + 6
+    E.nota(ws, r + 6, NOTA, "Ke que faz o preço justo = preço atual (calculado na geração; ver O que revisar)")
+    E.checks_condicionais(ws, f"C{r + 7}:C{r + 7}")
+    F.r = r + 10
+    dke = [-0.02, -0.01, 0, 0.01, 0.02]
+    for titulo, eixo, base_ref, deltas in [("Sensibilidade — preço justo (R$): Ke × g", "g", V["g"], [-0.01, -0.005, 0, 0.005, 0.01]),
+                                           ("Sensibilidade — preço justo (R$): Ke × ROE de longo prazo", "roe", V["roelp"],
+                                            [-0.04, -0.02, 0, 0.02, 0.04])]:
+        F.secao(titulo)
+        r = F.r
+        E.rotulo(ws, r, f"Ke ↓  /  {'g' if eixo == 'g' else 'ROE LP'} →", italico=True)
+        for j, dd in enumerate(deltas):
+            E.celula(ws, f"{L(4 + j)}{r}", f"=$C${base_ref}+({dd})", FORMULA, E.PCT, True)
+        for i, dk in enumerate(dke):
+            rr = r + 1 + i
+            E.celula(ws, f"C{rr}", f"=Ke+({dk})", FORMULA, E.PCT, True)
+            for j in range(5):
+                cc = L(4 + j)
+                k_ = f"$C{rr}"
+                g_ = f"{cc}${r}" if eixo == "g" else f"$C${V['g']}"
+                roe_ = f"{cc}${r}" if eixo == "roe" else f"$C${V['roelp']}"
+                f = (f"=($C${V['pl26']}+SUMPRODUCT(($I${V['ll']}:$Q${V['ll']}-{k_}*$I${V['pli']}:$Q${V['pli']})"
+                     f"/(1+{k_})^$I${V['per']}:$Q${V['per']})+FSM!$Q${FR['pl']}*({roe_}-{k_})/({k_}-{g_})"
+                     f"/(1+{k_})^$Q${V['per']})/$C${V['un']}")
+                E.celula(ws, f"{cc}{rr}", f, FORMULA, E.NUM2)
+        F.r = r + 8
+    for nome, ref in [("Ke", f"'Valuation'!$C${V['ke']}"), ("T.Price", f"'Valuation'!$C${V['alvo']}"),
+                      ("C.Price", f"'Valuation'!$C${V['preco']}"), ("Fair.Price", f"'Valuation'!$C${V['justo']}")]:
+        if nome in wb.defined_names:
+            del wb.defined_names[nome]
+        wb.defined_names[nome] = DefinedName(nome, attr_text=ref)
+    return V
+
+
+# ============================================================================================ Summary
+def aba_summary(wb, FR: dict, V: dict, B: dict, hoje: str) -> None:
+    ws = wb.create_sheet("Summary", 0)
+    E.preparar(ws, E.CORES_ABA["organizacao"], {"A": 2, "B": 30, "C": 14, "D": 3, "E": 44, **{L(c): 10 for c in range(6, 16)}})
+    ws["B2"] = "Itaú Unibanco (ITUB4)"
+    ws["B2"].font = E.fonte(b=True, nome=E.TITULO, sz=16)
+    linhas = [("Última atualização", hoje, None, INPUT), ("Cenário macro", "=Macro!D2", None, LINK),
+              ("Preço-alvo dez/27 (R$)", "=T.Price", E.NUM2, LINK), ("Preço justo hoje (R$)", "=Fair.Price", E.NUM2, LINK),
+              ("Preço atual (R$)", "=C.Price", E.NUM2, LINK), ("Upside", "=T.Price/C.Price-1", E.PCT, LINK),
+              ("Ke (CAPM)", "=Ke", E.PCT, LINK), ("ROE de longo prazo", f"=Valuation!C{V['roelp']}", E.PCT, LINK),
+              ("Valor de mercado (R$ mi)", f"=C.Price*FSM!H{FR['acoes']}", E.NUM, FORMULA),
+              ("P/VP 2026E", f"=C.Price/FSM!H{FR['vpa']}", E.MULT, FORMULA),
+              ("P/L 2027E", f"=C.Price/FSM!I{FR['lpa']}", E.MULT, FORMULA),
+              ("Dividend yield 2027E", f"=FSM!I{FR['dpa']}/C.Price", E.PCT, FORMULA)]
+    for i, (n, v, fmt, t) in enumerate(linhas):
+        r = 4 + i
+        E.rotulo(ws, r, n, negrito=i in (2, 5))
+        E.celula(ws, f"C{r}", v, t, fmt, i in (2, 5))
+    r = 18
+    E.texto(ws, r, "Resumo do valuation (R$ mi)", True)
+    for i, (n, k) in enumerate([("PL 2026E", "pl26"), ("VP lucro residual 2027–35", "svp"), ("VP perpetuidade", "tv"),
+                                ("Valor do equity", "eq")]):
+        E.rotulo(ws, r + 1 + i, n, negrito=k == "eq")
+        E.celula(ws, f"C{r + 1 + i}", f"=Valuation!C{V[k]}", LINK, E.NUM, k == "eq")
+    anos = list(range(2023, 2031))
+    cols = {a: L(6 + i) for i, a in enumerate(anos)}
+    blocos = [
+        ("Key Financials (R$ mi)", [("Margem com clientes", "mcli", E.NUM), ("Produto bancário", "pb", E.NUM),
+                                    ("Custo do crédito", "cc", E.NUM), ("Despesas não juros", "dnj", E.NUM),
+                                    ("Lucro líquido recorrente", "ll", E.NUM), ("Crescimento do lucro", "ll_yoy", E.PCT)]),
+        ("Balanço", [("Carteira de crédito", "cart", E.NUM), ("Patrimônio líquido", "pl", E.NUM), ("CET1 estimado", "cet1", E.PCT)]),
+        ("Retorno e eficiência", [("ROE", "roe", E.PCT), ("Índice de eficiência", "efic", E.PCT), ("Payout", "payout", E.PCT)]),
+        ("Indicadores de banco", [("NIM com clientes", "nim", E.PCT), ("NIM ajustada ao risco", "nim_aj", E.PCT),
+                                  ("Custo do risco", "cr", E.PCT)]),
+        ("Por ação e múltiplos (preço atual)", [("LPA (R$)", "lpa", E.NUM2), ("DPA (R$)", "dpa", E.NUM2), ("VPA (R$)", "vpa", E.NUM2),
+                                                ("P/L", "pl_mult", E.MULT), ("P/VP", "pvp_mult", E.MULT), ("Dividend yield", "dy", E.PCT)]),
+    ]
+    r = 4
+    for titulo, itens in blocos:
+        c = ws.cell(r, 5, titulo)
+        c.font = E.fonte(E.BRANCO, b=True)
+        c.fill = E.PatternFill("solid", fgColor=E.COR["escuro"])
+        for a in anos:
+            c = ws.cell(r, 6 + anos.index(a), a)
+            c.font = E.fonte(E.BRANCO, b=True)
+            c.fill = E.PatternFill("solid", fgColor=E.COR["claro"] if a >= 2026 else E.COR["escuro"])
+            if a >= 2026:
+                c.number_format = E.ANO_E
+        r += 1
+        for nome, k, fmt in itens:
+            ws.cell(r, 5, nome).font = E.fonte()
+            for a in anos:
+                c = col(a)
+                f = {"pl_mult": f"=C.Price/FSM!{c}{FR['lpa']}", "pvp_mult": f"=C.Price/FSM!{c}{FR['vpa']}",
+                     "dy": f"=FSM!{c}{FR['dpa']}/C.Price"}.get(k, f'=IF(ISBLANK(FSM!{c}{FR.get(k, 0)}),"–",FSM!{c}{FR.get(k, 0)})')
+                E.celula(ws, f"{cols[a]}{r}", f, LINK, fmt)
+            r += 1
+        r += 1
+
+
+# ============================================================================================ textos
+def textos(wb) -> None:
+    ws = wb["Como ler"]
+    r = ws.max_row + 2
+    r = E.texto(ws, r, "Fase 2 — Projeção e valuation (abas novas)", True, sz=13)
+    for s in [
+        "• Summary: preço-alvo, upside e as tabelas por ano (tudo link). Comece por aqui.",
+        "• O que revisar: as premissas que mais mexem no preço-alvo, medidas recalculando a planilha.",
+        "• Macro: o ÚNICO lugar com cenários (célula D2: Base / Upside / Downside). Selic, IPCA, PIB e desemprego do Focus.",
+        "• Correlações: as regressões que viram premissas (crédito × PIB; taxa do capital de giro × CDI; spread × CDI; "
+        "custo do crédito × desemprego). Fórmulas vivas.",
+        "• Build Up: os motores. Carteira por produto = sistema + diferencial do Itaú; margem = saldo × taxa em duas partes "
+        "(spread segue o mix; capital de giro segue o CDI); custo do crédito = mix × calibração + choque de desemprego; "
+        "serviços = PIB nominal × elasticidade; despesas = IPCA + volume − produtividade; dividendos = excesso sobre CET1 12%.",
+        "• FSM: DRE, PL, CET1, ROE, LPA e DPA, histórico e projeção, com checks.",
+        "• Valuation: lucro residual com Ke pelo CAPM, sensibilidades Ke × g e Ke × ROE.",
+        "• Só mexa nas células azuis com fundo amarelo. A coluna S diz a lógica e a confiança (🟢 🟡 🔴).",
+    ]:
+        r = E.texto(ws, r, s)
+
+
+# ============================================================================================ análise
+def premissas_testadas(B: dict, V: dict) -> list:
+    anos = [col(a) for a in range(2027, 2036)]
+    bu = "Build Up"
+    return [
+        ("Prêmio de risco (Ke)", [("Valuation", f"C{V['erp']}")], 0.01, "±1 p.p.", "🔴", "Valuation · Custo de capital"),
+        ("ROE de longo prazo", [("Valuation", f"C{V['roelp']}")], 0.02, "±2 p.p.", "🔴", "Valuation · ROE LP"),
+        ("Ajuste de spread (todos os anos)", [(bu, f"{c}{B['tx_aj']}") for c in anos], 0.002, "±20 bps", "🔴",
+         "Build Up · Ajuste de spread"),
+        ("Sensibilidade do custo ao desemprego", [(bu, f"{c}{B['sens']}") for c in anos], 0.25, "±0,25", "🔴",
+         "Build Up · Custo do crédito"),
+        ("Diferencial do consignado", [(bu, f"{c}{B['consig_dif']}") for c in anos], 0.03, "±3 p.p./ano", "🟡",
+         "Build Up · Consignado"),
+        ("Diferencial do imobiliário", [(bu, f"{c}{B['imob_dif']}") for c in anos], 0.03, "±3 p.p./ano", "🟡",
+         "Build Up · Imobiliário"),
+        ("Produtividade das despesas", [(bu, f"{c}{B['dnj_prod']}") for c in anos], 0.005, "±0,5 p.p./ano", "🟡",
+         "Build Up · Despesas"),
+        ("Margem com o mercado ÷ PL", [(bu, f"{c}{B['mm_pct']}") for c in anos], 0.005, "±0,5 p.p.", "🟡",
+         "Build Up · Margem com o mercado"),
+        ("Alíquota de IR", [(bu, f"{c}{B['aliq']}") for c in anos], 0.02, "±2 p.p.", "🟢", "Build Up · Alíquota"),
+        ("CET1 de referência", [(bu, f"{c}{B['cet1_alvo']}") for c in anos], 0.01, "±1 p.p.", "🟢", "Build Up · Capital"),
+        ("Crescimento de seguros", [(bu, f"{c}{B['seg_g']}") for c in anos[:2]], 0.03, "±3 p.p. (2027–28)", "🟡",
+         "Build Up · Seguros"),
+    ]
+
+
+def analisar(caminho: Path, B: dict, V: dict) -> dict:
+    from vellus.modelagem.recalculo import definir, erros, perturbar, recalcular
+
+    alvo = lambda wb: float(wb["Valuation"][f"C{V['alvo']}"].value)
+    base_wb = recalcular(caminho)
+    v = base_wb["Valuation"]
+    cols = [col(a) for a in range(2027, 2036)]
+    ll = [float(v[f"{c}{V['ll']}"].value) for c in cols]
+    pli = [float(v[f"{c}{V['pli']}"].value) for c in cols]
+    pl26, un = float(v[f"C{V['pl26']}"].value), float(v[f"C{V['un']}"].value)
+    pl35 = float(base_wb["FSM"]["Q" + str(B["_fsm_pl"])].value)
+    roe, g, preco = float(v[f"C{V['roelp']}"].value), float(v[f"C{V['g']}"].value), float(v[f"C{V['preco']}"].value)
+
+    def justo(k: float) -> float:
+        s = sum((x - k * y) / (1 + k) ** (i + 1) for i, (x, y) in enumerate(zip(ll, pli, strict=True)))
+        return (pl26 + s + pl35 * (roe - k) / (k - g) / (1 + k) ** 9) / un
+
+    lo, hi = g + 0.005, 0.40
+    for _ in range(80):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if justo(mid) > preco else (lo, mid)
+    testes = []
+    for nome, cel, d, rot, conf, onde in premissas_testadas(B, V):
+        mais, menos = perturbar(caminho, cel, d, alvo), perturbar(caminho, cel, -d, alvo)
+        testes.append({"nome": nome, "delta": rot, "mais": mais, "menos": menos, "impacto": abs(mais - menos) / 2,
+                       "conf": conf, "onde": onde})
+    testes.sort(key=lambda t: -t["impacto"])
+    cen = {"Base Case": alvo(base_wb)}
+    for c in ("Upside Case", "Downside Case"):
+        cen[c] = definir(caminho, "Macro", "D2", c, alvo)
+    return {"base": alvo(base_wb), "preco": preco, "ke_impl": (lo + hi) / 2, "testes": testes, "cenarios": cen,
+            "erros": erros(base_wb), "justo": float(v[f"C{V['justo']}"].value), "ke": float(v[f"C{V['ke']}"].value)}
+
+
+def o_que_revisar(wb, a: dict) -> None:
+    ws = wb.create_sheet("O que revisar", 1)
+    E.preparar(ws, E.CORES_ABA["texto"], {"A": 3, "B": 44, "C": 16, "D": 15, "E": 15, "F": 15, "G": 12, "H": 3, "I": 40})
+    r = E.texto(ws, 2, "O que revisar — comece por aqui", True, sz=14)
+    r = E.texto(ws, r, "Valores ao vivo:", cor="595959")
+    for nome, f, fmt in [("Preço justo (R$)", "=Fair.Price", E.NUM2), ("Preço-alvo 12 meses (R$)", "=T.Price", E.NUM2),
+                         ("Preço atual (R$)", "=C.Price", E.NUM2), ("Upside", "=T.Price/C.Price-1", E.PCT), ("Ke", "=Ke", E.PCT)]:
+        E.rotulo(ws, r, nome)
+        E.celula(ws, f"C{r}", f, LINK, fmt, True)
+        r += 1
+    E.rotulo(ws, r, "Ke implícito no preço de mercado")
+    E.celula(ws, f"C{r}", round(a["ke_impl"], 4), INPUT, E.PCT, True)
+    r += 2
+    r = E.texto(ws, r, "Cenários macro (aba Macro, D2) — calculado na geração", True)
+    for j, t in enumerate(["Cenário", "Preço-alvo", "Upside"]):
+        c = ws.cell(r, 2 + j, t)
+        c.font = E.fonte(E.BRANCO, b=True)
+        c.fill = E.PatternFill("solid", fgColor=E.COR["escuro"])
+    r += 1
+    for nome, p in a["cenarios"].items():
+        E.rotulo(ws, r, nome)
+        E.celula(ws, f"C{r}", round(p, 2), INPUT, E.NUM2)
+        E.celula(ws, f"D{r}", round(p / a["preco"] - 1, 4), INPUT, E.PCT)
+        r += 1
+    r += 1
+    r = E.texto(ws, r, "Premissas por impacto no preço-alvo", True)
+    for j, t in enumerate(["Premissa", "Mudança testada", "Alvo (pior)", "Alvo (melhor)", "Impacto (R$)", "Confiança", "", "Onde mudar"]):
+        c = ws.cell(r, 2 + j, t)
+        c.font = E.fonte(E.BRANCO, b=True)
+        c.fill = E.PatternFill("solid", fgColor=E.COR["escuro"])
+    r += 1
+    for t in a["testes"]:
+        lo, hi = sorted([t["mais"], t["menos"]])
+        E.rotulo(ws, r, t["nome"])
+        ws.cell(r, 3, t["delta"]).font = E.fonte()
+        E.celula(ws, f"D{r}", round(lo, 2), INPUT, E.NUM2)
+        E.celula(ws, f"E{r}", round(hi, 2), INPUT, E.NUM2)
+        E.celula(ws, f"F{r}", round(t["impacto"], 2), INPUT, E.NUM2, True)
+        ws.cell(r, 7, t["conf"]).font = E.fonte()
+        ws.cell(r, 9, t["onde"]).font = E.fonte("595959", i=True)
+        r += 1
+    E.texto(ws, r + 1, "Impacto = metade da diferença entre os dois testes (R$ por ação). Revise primeiro as 🔴 do topo.", cor="595959")
+
+
+# ============================================================================================ montagem
+def montar(base: Path, d: dict, mercado: dict, saida: Path, analise: dict | None = None) -> tuple[Path, dict, dict]:
+    E.usar_cores("EC7000", "F7A35C", "003A70")
+    wb = openpyxl.load_workbook(base)
+    for nome in ("Summary", "Macro", "Correlações", "Build Up", "FSM", "Valuation", "O que revisar"):
+        if nome in wb.sheetnames:
+            del wb[nome]
+    M = aba_macro(wb, d)
+    CR = aba_correlacoes(wb, d)
+    fix = CR.pop("_fix")
+    wc = wb["Correlações"]
+    wc[f"D{fix}"] = wc[f"D{fix}"].value.replace("{pibn}", str(M["pibn"]))
+    B = aba_build(wb, d, M, CR)
+    FR = aba_fsm(wb, B)
+    for row in wb["Build Up"].iter_rows():
+        for c in row:
+            if isinstance(c.value, str) and "{" in c.value:
+                c.value = c.value.replace("{pl}", str(FR["pl"])).replace("{pb}", str(FR["pb"]))
+    V = aba_valuation(wb, FR, mercado["preco"], mercado["data"], d["ntnb"], mercado["beta"])
+    for row in wb["Valuation"].iter_rows():
+        for c in row:
+            if isinstance(c.value, str) and "{" in c.value:
+                c.value = c.value.replace("{ipca}", str(M["ipca"])).replace("{pib}", str(M["pib"]))
+    aba_summary(wb, FR, V, B, mercado["hoje"])
+    textos(wb)
+    if analise:
+        E.celula(wb["Valuation"], f"C{V['ke_impl']}", round(analise["ke_impl"], 4), INPUT, E.PCT)
+        o_que_revisar(wb, analise)
+    ordem = ["Summary", "O que revisar", "Organization", "Como ler", "Information", "Macro", "Correlações", "Build Up",
+             "FSM", "Valuation", H, OP, "Trimestral"]
+    wb._sheets = [wb[n] for n in ordem if n in wb.sheetnames] + [s for s in wb._sheets if s.title not in ordem]
+    wb.active = 0
+    for s in wb._sheets:
+        s.sheet_view.tabSelected = s.title == "Summary"
+    B["_fsm_pl"] = FR["pl"]
+    wb.save(saida)
+    return saida, B, V
+
+
+def mercado() -> dict:
+    import pandas as pd
+
+    from vellus.armazenamento.armazem import Armazem
+
+    a = Armazem()
+    p = a.sql("select data, fechamento from cotacoes where ticker='ITUB4' order by data desc limit 1")
+    pr = a.sql("select data, fechamento from cotacoes where ticker='ITUB4' and data >= current_date - 760")
+    i = a.sql("select data, fechamento from indices where indice='IBOV' and data >= current_date - 760")
+    x = pd.concat([pr.set_index("data")["fechamento"], i.set_index("data")["fechamento"]], axis=1, keys=["b", "i"],
+                  sort=True).dropna()
+    x.index = pd.to_datetime(x.index)
+    w = x.resample("W-FRI").last().pct_change().dropna()
+    return {"preco": float(p.fechamento.iloc[0]), "data": pd.Timestamp(p.data.iloc[0]).strftime("%d/%m/%Y"),
+            "beta": float(w.cov().iloc[0, 1] / w["i"].var()), "hoje": pd.Timestamp.today().strftime("%d/%m/%Y")}
+
+
+if __name__ == "__main__":
+    import json
+    import tempfile
+
+    base, antiga, nova = (Path(x) for x in sys.argv[1:4])
+    pasta = Path(sys.argv[4]) if len(sys.argv) > 4 else Path(tempfile.gettempdir()) / "itub_macro"
+    d = D.carregar(antiga, nova, pasta)
+    m = mercado()
+    rasc, B, V = montar(base, d, m, Path(tempfile.mkdtemp()) / "rascunho.xlsx")
+    res = analisar(rasc, B, V)
+    hoje = m["hoje"][6:] + "-" + m["hoje"][3:5] + "-" + m["hoje"][:2]
+    saida = Path(sys.argv[5]) if len(sys.argv) > 5 else Path(tempfile.gettempdir())
+    final, _, _ = montar(base, d, m, saida / f"ITUB4_modelo_{hoje}.xlsx", res)
+    (saida / "analise.json").write_text(json.dumps(res, indent=1, ensure_ascii=False, default=str))
+    print(final, "erros:", res["erros"])
+    print({k: res[k] for k in ("base", "justo", "preco", "ke", "ke_impl", "cenarios")})
+    for t in res["testes"]:
+        print(f"{t['nome']:40} {t['impacto']:6.2f} ({t['menos']:.2f} / {t['mais']:.2f})")

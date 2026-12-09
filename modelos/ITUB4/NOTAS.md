@@ -79,3 +79,16 @@ uv run python modelos/ITUB4/gerar_modelo.py <Planilha_de_Séries_Históricas_-_D
 - CET1 de referência 11,5% (ROE recalculado nessa base: 24,7% no 3T26). CET1 em set/26: 12,7% → excesso ~1,2 p.p.
 - 3T26: NIM comprime por mix com garantia e spread de ativos; NPL creation +12% a/a; cobertura 218% → 201%.
 - Transcrições das calls: o site de RI bloqueia acesso automático; pedir ao usuário.
+
+## Call 3T26 (transcrição enviada pelo usuário; não versionada) — pistas de premissa
+- Macro 2027 (visão do banco, revisada): PIB ~0–0,5%, IPCA ~6%, Selic 13–14% por mais tempo, desemprego subindo, renda das famílias comprometida.
+- Carteira 2027: crescimento "não muito diferente de 2026", foco em média/alta renda (2 dígitos) e garantidos; imobiliário mantém ritmo (~15%, funding de poupança/à vista);
+  veículos sem crescimento forte; consignado privado +94% a/a (líder); MPME 58% garantida (72% em micro/pequenas); atacado: demanda menor, pode ganhar com mercado de capitais travado.
+- NIM: "relativamente estável no ciclo" com mix mais garantido (spread menor), compensado por passivos e estruturadas. Foco na NIM ajustada ao risco. 3T26: NIM 9,0% consolidada, 9,9% Brasil; ajustada 6,1% / 6,6%.
+- Custo do crédito: 2,7% da carteira estável desde 1T25; atacado "despesa" R$ 0,8–0,9 bi/trimestre; forward-looking agravado no varejo; 2027 "pior na margem" no atacado.
+  NPL MPME estável em 2,1% no 4T26. Itaú over15 PF 6,7% vs mercado 13,1%.
+- Serviços+seguros: fim de 2026 no piso do guidance (+2%); depende de atividade/mercado de capitais.
+- Despesas: +1,5% a/a no 3T26; 2027 com pressão (inflação/salários, prédios, TI/tokens) — eficiência melhora menos.
+- IR 28–29% (TJLP); reforma tributária (CBS/IBS) sem impacto estimado ainda ("regime específico").
+- Capital: CET1 12,7% + AT1 1,5%; apetite 11,5%, referência 12% para distribuir; dividendo adicional no início do ano = excedente acima de 12%; "não reter excesso". Phase-in regulatório (3º ano) consome capital.
+- Custo de capital 15,25% (piso histórico 12–12,5%, teto 17%). ROE: sem guidance; "boa rentabilidade", possivelmente um pouco menor em 2027.

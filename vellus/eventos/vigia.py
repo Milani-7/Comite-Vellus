@@ -5,7 +5,8 @@
 3. notícias novas (Google News) das empresas do universo;
 4. queda intradiária das ações da carteira (Yahoo, atraso ~15 min), só no pregão;
 5. saúde: falha de fonte e comitê diário parado;
-6. alertas → uma mensagem só, respeitando o silêncio noturno.
+6. modelo desatualizado: saiu ITR/DFP ou release de empresa com modelo em `modelos/`;
+7. alertas → uma mensagem só, respeitando o silêncio noturno.
 """
 
 from __future__ import annotations
@@ -22,6 +23,7 @@ from vellus.config import carregar
 from vellus.eventos import alertas, coleta
 from vellus.eventos.alertas import Alerta
 from vellus.fontes import yahoo
+from vellus.modelagem import atualizacao
 
 
 def top_ranking(arm: Armazem, n: int) -> dict[str, int]:
@@ -105,6 +107,12 @@ def rodar(enviar: bool = True, agora: pd.Timestamp | None = None) -> dict[str, A
     top = top_ranking(arm, cfg["pontuacao"]["histerese"]["top_n"])
     al = alertas.de_eventos(ev, carteira.tese_por_ticker(), top, set(carteira.watchlist), cfg)
     al += quedas_al + saude(arm, agora, falhas)
+    try:
+        mod = atualizacao.alertas(arm)
+        al += mod
+        info["modelos"] = len(mod)
+    except Exception as e:  # noqa: BLE001 — aviso de modelo é auxiliar; não derruba o vigia
+        info["modelos_erro"] = str(e)[:200]
     info.update(alertas.despachar(arm, al, agora, cfg, enviar=enviar))
     info["segundos"] = round(time.time() - t0, 1)
     arm.gravar("vigia_execucoes", pd.DataFrame([{

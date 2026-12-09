@@ -153,3 +153,32 @@ def test_metricas_do_backtest():
     m = _metricas(r, pd.Series(0.0, index=r.index))
     assert m["retorno_anual"] == pytest.approx(1.01 ** 12 - 1)
     assert m["max_drawdown"] == 0 and m["volatilidade"] == pytest.approx(0) and np.isnan(m["sharpe_vs_cdi"])
+
+
+def test_telegram_tenta_de_novo_quando_a_rede_cai(monkeypatch):
+    import requests
+
+    from vellus.saidas import telegram
+
+    chamadas = []
+
+    def post(*a, **kw):
+        chamadas.append(1)
+        if len(chamadas) < 3:
+            raise requests.ConnectionError("Network is unreachable")
+        r = requests.Response()
+        r.status_code = 200
+        return r
+
+    monkeypatch.setenv("TELEGRAM_TOKEN", "x")
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "1")
+    monkeypatch.setattr(telegram.requests, "post", post)
+    assert telegram._chamar("sendMessage", esperas=(0, 0, 0), data={}).status_code == 200
+    assert len(chamadas) == 3
+    chamadas.clear()
+    monkeypatch.setattr(telegram.requests, "post", lambda *a, **k: (_ for _ in ()).throw(requests.Timeout()))
+    try:
+        telegram._chamar("sendMessage", esperas=(0,), data={})
+        raise AssertionError("devia propagar na última tentativa")
+    except requests.Timeout:
+        pass

@@ -1,0 +1,261 @@
+{
+ "schema": "vellus.dossie/1",
+ "data": "2026-12-08",
+ "ticker": "ABCB4",
+ "empresa": "ABC BRASIL",
+ "setor": "bancos",
+ "perfil": "médio/nicho",
+ "rank": 1,
+ "nota": 59.7,
+ "confianca": "alta",
+ "quadrante": "OPORTUNIDADE",
+ "bate_cdi": true,
+ "retorno_implicito": 0.15746901407415545,
+ "pilares": {
+  "valor": {
+   "nota": 50.31096692570377,
+   "peso": 0.212962962962963,
+   "porque": "Retorno implícito − CDI líquido 4,1% (vs pares 54/100); Desconto para o P/VP justo -17,7% (vs pares 54/100)"
+  },
+  "qualidade": {
+   "nota": 58.655824408746284,
+   "peso": 0.32407407407407407,
+   "porque": "Inadimplência (E–H até 2024; ativos problemáticos 2025+) 4,6% (vs pares 90/100); Custo do risco 1,2% (vs pares 97/100)"
+  },
+  "momento": {
+   "nota": 70.43333333333334,
+   "peso": 0.09259259259259259,
+   "porque": "Inadimplência (E–H até 2024; ativos problemáticos 2025+) (Δ12m) -0,1% (vs pares 90/100); Índice de eficiência (Δ12m) -39,8% (vs pares 97/100)"
+  },
+  "dividendo": {
+   "nota": 72.09946171444113,
+   "peso": 0.1851851851851852,
+   "porque": "Dividend yield 12m (bruto) 11,5% (vs pares 83/100; histórico z +2,9); Cortes de dividendo (5 anos) 0,00 (vs pares 70/100)"
+  },
+  "risco": {
+   "nota": 53.96714741570733,
+   "peso": 0.1388888888888889,
+   "porque": "Volatilidade 1 ano 33,2% (vs pares 77/100); Crédito / depósitos 2,70x (vs pares 10/100; histórico z +0,9) | penalidade −5: concentração: PJ · Financiamento de Infraestrutura/Desenvolvimento/Projeto e Outros Créditos crescendo rápido"
+  },
+  "eventos": {
+   "nota": 57.23634618720189,
+   "peso": 0.0462962962962963,
+   "porque": ""
+  }
+ },
+ "numeros_chave": [
+  {
+   "indicador": "roe_12m",
+   "nome": "ROE 12 meses",
+   "valor": 0.1490494525068717,
+   "formato": "pct",
+   "delta_ano": -0.0043721252830286605,
+   "z_hist": 0.42807232521523225,
+   "percentil_pares": 0.3333333333333333
+  },
+  {
+   "indicador": "pvp",
+   "nome": "P/VP",
+   "valor": 0.8303749227664625,
+   "formato": "x",
+   "delta_ano": -0.019084640688080134,
+   "z_hist": 0.35293775370565933,
+   "percentil_pares": 0.5333333333333333
+  },
+  {
+   "indicador": "pvp_justo",
+   "nome": "P/VP justo (Gordon)",
+   "valor": 0.6832209884695944,
+   "formato": "x",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.3333333333333333
+  },
+  {
+   "indicador": "retorno_implicito",
+   "nome": "Retorno implícito",
+   "valor": 0.15746901407415545,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.5714285714285714
+  },
+  {
+   "indicador": "npl",
+   "nome": "Inadimplência (E–H até 2024; ativos problemáticos 2025+)",
+   "valor": 0.045764780683398655,
+   "formato": "pct",
+   "delta_ano": -0.001356656775265891,
+   "z_hist": null,
+   "percentil_pares": 0.13333333333333333
+  },
+  {
+   "indicador": "cobertura",
+   "nome": "Cobertura",
+   "valor": 0.3090970492815261,
+   "formato": "x",
+   "delta_ano": -0.08177735346337933,
+   "z_hist": null,
+   "percentil_pares": 0.06666666666666667
+  },
+  {
+   "indicador": "formacao_npl_12m",
+   "nome": "Formação de inadimplência 12m (estimada)",
+   "valor": 0.020022564302950064,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.07142857142857142
+  },
+  {
+   "indicador": "custo_do_risco",
+   "nome": "Custo do risco",
+   "valor": 0.011740728284234378,
+   "formato": "pct",
+   "delta_ano": 0.0006166446395568827,
+   "z_hist": null,
+   "percentil_pares": 0.06666666666666667
+  },
+  {
+   "indicador": "eficiencia",
+   "nome": "Índice de eficiência",
+   "valor": 0.46345178925887226,
+   "formato": "pct",
+   "delta_ano": -0.39788897927726125,
+   "z_hist": null,
+   "percentil_pares": 0.6
+  },
+  {
+   "indicador": "basileia",
+   "nome": "Índice de Basileia",
+   "valor": 0.161796402088591,
+   "formato": "pct",
+   "delta_ano": -0.011156333195456003,
+   "z_hist": 0.04332868836595023,
+   "percentil_pares": 0.8666666666666667
+  },
+  {
+   "indicador": "cet1",
+   "nome": "Capital principal (CET1)",
+   "valor": 0.11869642396742,
+   "formato": "pct",
+   "delta_ano": 0.000687699431235006,
+   "z_hist": -0.20969726973203695,
+   "percentil_pares": 0.4666666666666667
+  },
+  {
+   "indicador": "credito_cresc_12m",
+   "nome": "Crescimento da carteira 12m",
+   "valor": 0.06952635204364843,
+   "formato": "pct",
+   "delta_ano": 0.15202333741935803,
+   "z_hist": null,
+   "percentil_pares": 0.4666666666666667
+  },
+  {
+   "indicador": "dy_12m",
+   "nome": "Dividend yield 12m (bruto)",
+   "valor": 0.1153846153846154,
+   "formato": "pct",
+   "delta_ano": 0.004920480363518345,
+   "z_hist": 2.8755125080497193,
+   "percentil_pares": 0.8666666666666667
+  },
+  {
+   "indicador": "momentum_12_1",
+   "nome": "Momentum 12−1",
+   "valor": 0.038836895586970455,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.5333333333333333
+  }
+ ],
+ "o_que_mudou": [],
+ "riscos": [
+  "Volatilidade 1 ano 33,2% (vs pares 77/100)",
+  "Crédito / depósitos 2,70x (vs pares 10/100",
+  "histórico z +0,9) | penalidade −5: concentração: PJ · Financiamento de Infraestrutura/Desenvolvimento/Projeto e Outros Créditos crescendo rápido"
+ ],
+ "eventos_recentes": [
+  {
+   "data": "2026-11-16",
+   "fonte": "CVM IPE",
+   "resumo": "Comunicado ao Mercado: Apresentação Associação com Angá Asset Management",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1589724&numSequencia=1114430&numVersao=1"
+  },
+  {
+   "data": "2026-11-14",
+   "fonte": "CVM IPE",
+   "resumo": "Fato Relevante: Associação com Angá Asset Management",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1589681&numSequencia=1114387&numVersao=1"
+  },
+  {
+   "data": "2026-11-06",
+   "fonte": "CVM IPE",
+   "resumo": "Comunicado ao Mercado: Apresentação ABC Day 2026 / APIMEC",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1585281&numSequencia=1109987&numVersao=1"
+  },
+  {
+   "data": "2026-11-05",
+   "fonte": "CVM IPE",
+   "resumo": "Comunicado ao Mercado: Live CNN Money",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1584321&numSequencia=1109027&numVersao=1"
+  },
+  {
+   "data": "2026-11-05",
+   "fonte": "CVM IPE",
+   "resumo": "Dados Econômico-Financeiros: Demonstrações financeiras em BRGAAP",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1584310&numSequencia=1109016&numVersao=1"
+  },
+  {
+   "data": "2026-11-05",
+   "fonte": "CVM IPE",
+   "resumo": "Dados Econômico-Financeiros: Demonstrações Financeiras em BR GAAP (versão em inglês)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1584316&numSequencia=1109022&numVersao=1"
+  },
+  {
+   "data": "2026-11-05",
+   "fonte": "CVM IPE",
+   "resumo": "Dados Econômico-Financeiros: Earnings Release English version",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1584312&numSequencia=1109018&numVersao=1"
+  },
+  {
+   "data": "2026-11-05",
+   "fonte": "CVM IPE",
+   "resumo": "Dados Econômico-Financeiros: Earnings Release versão Português",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1584313&numSequencia=1109019&numVersao=1"
+  },
+  {
+   "data": "2026-10-19",
+   "fonte": "CVM IPE",
+   "resumo": "Comunicado ao Mercado: Homologação de aumento de capital",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1578172&numSequencia=1102878&numVersao=1"
+  }
+ ],
+ "perguntas": [
+  "O crescimento em PJ · Financiamento de Infraestrutura/Desenvolvimento/Projeto e Outros Créditos é sustentável ou é apetite de risco fora do ciclo?",
+  "A cobertura está baixa: o banco precisará reforçar provisão (e cortar lucro) nos próximos tri?",
+  "Concentração: True — qual o plano para esse segmento?",
+  "Há risco de uso político (crédito direcionado, dividendos, troca de gestão) no próximo ciclo?",
+  "O que precisaria acontecer para esta ação ser uma armadilha de valor daqui a um ano?"
+ ]
+}

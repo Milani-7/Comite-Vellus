@@ -1,0 +1,269 @@
+{
+ "schema": "vellus.dossie/1",
+ "data": "2026-12-11",
+ "ticker": "PINE4",
+ "empresa": "PINE",
+ "setor": "bancos",
+ "perfil": "médio/nicho",
+ "rank": 2,
+ "nota": 56.1,
+ "confianca": "alta",
+ "quadrante": "OPORTUNIDADE",
+ "bate_cdi": true,
+ "retorno_implicito": 0.1729251486834124,
+ "pilares": {
+  "valor": {
+   "nota": 51.982792613156654,
+   "peso": 0.212962962962963,
+   "porque": "P/VP 1,38x (vs pares 25/100; histórico z +1,6); P/L 4,19x (vs pares 75/100; histórico z -0,8)"
+  },
+  "qualidade": {
+   "nota": 72.74962652801769,
+   "peso": 0.32407407407407407,
+   "porque": "ROE 12 meses 40,2% (vs pares 97/100; histórico z +1,9); Formação de inadimplência 12m (estimada) 2,0% (vs pares 89/100)"
+  },
+  "momento": {
+   "nota": 71.76666666666668,
+   "peso": 0.09259259259259259,
+   "porque": "ROE 12 meses (Δ12m) +15,0% (vs pares 97/100); Inadimplência (E–H até 2024; ativos problemáticos 2025+) (Δ12m) -1,2% (vs pares 97/100)"
+  },
+  "dividendo": {
+   "nota": 45.43236958135075,
+   "peso": 0.1851851851851852,
+   "porque": "Capacidade de payout 1,03x (vs pares 3/100; histórico z +0,0); Anos pagando proventos (de 5) 3,00 (vs pares 3/100)"
+  },
+  "risco": {
+   "nota": 27.48009463461406,
+   "peso": 0.1388888888888889,
+   "porque": "Volatilidade 1 ano 58,1% (vs pares 10/100); Peso da maior modalidade 75,1% (vs pares 3/100)"
+  },
+  "eventos": {
+   "nota": 55.05706888292424,
+   "peso": 0.0462962962962963,
+   "porque": ""
+  }
+ },
+ "numeros_chave": [
+  {
+   "indicador": "roe_12m",
+   "nome": "ROE 12 meses",
+   "valor": 0.4016482686737097,
+   "formato": "pct",
+   "delta_ano": 0.15010097417943485,
+   "z_hist": 1.9162404180906083,
+   "percentil_pares": 1.0
+  },
+  {
+   "indicador": "pvp",
+   "nome": "P/VP",
+   "valor": 1.3774341109201846,
+   "formato": "x",
+   "delta_ano": -0.9463859854821823,
+   "z_hist": 1.5563343369485665,
+   "percentil_pares": 0.8
+  },
+  {
+   "indicador": "pvp_justo",
+   "nome": "P/VP justo (Gordon)",
+   "valor": 1.3088782918362674,
+   "formato": "x",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.8666666666666667
+  },
+  {
+   "indicador": "retorno_implicito",
+   "nome": "Retorno implícito",
+   "valor": 0.1729251486834124,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.6428571428571429
+  },
+  {
+   "indicador": "npl",
+   "nome": "Inadimplência (E–H até 2024; ativos problemáticos 2025+)",
+   "valor": 0.059948000122858475,
+   "formato": "pct",
+   "delta_ano": -0.011857000589159825,
+   "z_hist": null,
+   "percentil_pares": 0.4
+  },
+  {
+   "indicador": "cobertura",
+   "nome": "Cobertura",
+   "valor": 0.9070819756141242,
+   "formato": "x",
+   "delta_ano": 0.3417892630214834,
+   "z_hist": null,
+   "percentil_pares": 0.6
+  },
+  {
+   "indicador": "formacao_npl_12m",
+   "nome": "Formação de inadimplência 12m (estimada)",
+   "valor": 0.02041344512946832,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.14285714285714285
+  },
+  {
+   "indicador": "custo_do_risco",
+   "nome": "Custo do risco",
+   "valor": 0.03577616716267197,
+   "formato": "pct",
+   "delta_ano": 0.023932223814646686,
+   "z_hist": null,
+   "percentil_pares": 0.4666666666666667
+  },
+  {
+   "indicador": "eficiencia",
+   "nome": "Índice de eficiência",
+   "valor": 0.2922688210618672,
+   "formato": "pct",
+   "delta_ano": -0.13002657290265057,
+   "z_hist": null,
+   "percentil_pares": 0.06666666666666667
+  },
+  {
+   "indicador": "basileia",
+   "nome": "Índice de Basileia",
+   "valor": 0.143133791746668,
+   "formato": "pct",
+   "delta_ano": 0.0022798094318169926,
+   "z_hist": 1.3273350303760634,
+   "percentil_pares": 0.3333333333333333
+  },
+  {
+   "indicador": "cet1",
+   "nome": "Capital principal (CET1)",
+   "valor": 0.10297311948597,
+   "formato": "pct",
+   "delta_ano": 0.009344828725222201,
+   "z_hist": 0.46646570398772125,
+   "percentil_pares": 0.13333333333333333
+  },
+  {
+   "indicador": "credito_cresc_12m",
+   "nome": "Crescimento da carteira 12m",
+   "valor": 0.7264108784396679,
+   "formato": "pct",
+   "delta_ano": 0.5206544818701366,
+   "z_hist": null,
+   "percentil_pares": 1.0
+  },
+  {
+   "indicador": "dy_12m",
+   "nome": "Dividend yield 12m (bruto)",
+   "valor": 0.07984462226640159,
+   "formato": "pct",
+   "delta_ano": 0.03206805827234954,
+   "z_hist": 0.6039349730941083,
+   "percentil_pares": 0.5333333333333333
+  },
+  {
+   "indicador": "momentum_12_1",
+   "nome": "Momentum 12−1",
+   "valor": 0.14198871231219012,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.6666666666666666
+  }
+ ],
+ "o_que_mudou": [],
+ "riscos": [
+  "Volatilidade 1 ano 58,1% (vs pares 10/100)",
+  "Peso da maior modalidade 75,1% (vs pares 3/100)",
+  "PINE4: reapresentou o ITR de 09/2026 (versão 3, 13/11); versão anterior indisponível para comparar"
+ ],
+ "eventos_recentes": [
+  {
+   "data": "2026-12-10",
+   "fonte": "Google News",
+   "resumo": "Projeções econômicas do Banco Pine figuram nos Top 5 do Focus e do Prisma Fiscal em 2026 (Economic News Brasil)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNbWFsNVRUUExxdWQ3RmI5Ukl6VnB2cmhWTERqd3YtOS1CQ2xaY2VGNjJrdHlaOWpDNW1mSmxmRTF6MDVwWmo3VFcwUkJ4a0ZwM3QxVmRiMzdETTlpbDRqOEMyMWNCMmQyV0I2WThIQTBnOF9XdFp0THFaZzRiQTBlNWYwbXlEeDR0VHc?oc=5"
+  },
+  {
+   "data": "2026-12-08",
+   "fonte": "Google News",
+   "resumo": "Bancários do Banco Pine aprovam renovação de acordo de PLR para 2026 (Sindicato dos Bancários)",
+   "materialidade": 2,
+   "direcao": 1,
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxObjlUTGNiOEN1dmVPRHhJQ3dDdjZNcTJxNHZQVFZCOXlsc0pIdWlXNEtzMjJONjFtN256WGVSblN5VHg0UzdDSEN1Zm5qbmd1NmN1QW1KVDNINXFybmJOVFc2SkVoOFRxdmpkN2xrakZVLVV4TTlHVjc3RE1UWlVJUDlWUnlEblpmRW1vM3VTUklpMG8wYUZBV1dTUDZzVHNfVVBCRllB?oc=5"
+  },
+  {
+   "data": "2026-12-08",
+   "fonte": "Google News",
+   "resumo": "InvestingPro identificou sobrevalorização do Banco Pine antes de queda de 40% Por Investing.com (Investing.com Brasil - Finanças, Câmbio e Investimentos)",
+   "materialidade": 2,
+   "direcao": -1,
+   "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOQ1hXNXc2NmIwdThQRWVoSGQwZ3dfRmwxTFRjMlAwZEdDdHdkVHk4M2xkMG5haVVUdTBkaHNaRE8xeDF4UU5ZTDFla2pvN3ZuZFNvOFE1d2ZuSUNkc0xCX2V4bkhIY1hCMUdnVzFiMnBJbVAtblliNUw1VmJKOVNfY1BEaHNlSzBfd1c4YlNhRVBVZ2p5Nm95REo1WUNrbTZuWFFfX2gwUE9KdC1kWWtaVHFJOGQxUVBTV1kydlpyc2s2bDdqSXVZQkpEcmlrOUl3UVE?oc=5"
+  },
+  {
+   "data": "2026-12-07",
+   "fonte": "Google News",
+   "resumo": "Banco Pine: lucro quase dobra no trimestre e ROAE chega a 37,5% (Times Brasil | CNBC)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPMEdQSzJvRG1CVDNGNkVNWlVMTjdyOWhQSHVOOHlMbDFFYXZWMGJiaDJXX3FheWJCMThSNEljdmlrOTI1Y3dMRTlmVXVyamdfZ0hYOGh4TkVXR0oyNl8zVW1yZ1FvbTlQV3RETndfMDNTb19VNmlrN0N2b0VuTnBMRENfT2tscVliMkhwaVpNdkVfQlZ3?oc=5"
+  },
+  {
+   "data": "2026-11-11",
+   "fonte": "CVM IPE",
+   "resumo": "Dados Econômico-Financeiros: Relatório de Análise Gerencial 3T26",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1587693&numSequencia=1112399&numVersao=1"
+  },
+  {
+   "data": "2026-11-11",
+   "fonte": "CVM IPE",
+   "resumo": "Dados Econômico-Financeiros: Demonstrações Financeiras 3T26",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1587692&numSequencia=1112398&numVersao=1"
+  },
+  {
+   "data": "2026-11-11",
+   "fonte": "CVM IPE",
+   "resumo": "Comunicado ao Mercado: Versão em Portugues",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1587694&numSequencia=1112400&numVersao=1"
+  },
+  {
+   "data": "2026-11-03",
+   "fonte": "CVM IPE",
+   "resumo": "Aviso aos Acionistas: OITAVO PERÍODO DE EXERCÍCIO DO BÔNUS DE SUBSCRIÇÃO",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1583580&numSequencia=1108286&numVersao=1"
+  },
+  {
+   "data": "2026-11-03",
+   "fonte": "CVM IPE",
+   "resumo": "Aviso aos Acionistas: QUARTO PERÍODO DE EXERCÍCIO DO BÔNUS DE SUBSCRIÇÃO",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1583562&numSequencia=1108268&numVersao=1"
+  },
+  {
+   "data": "2026-10-20",
+   "fonte": "CVM IPE",
+   "resumo": "Aviso aos Acionistas: Ajuste nos valores pagos por ação",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1578780&numSequencia=1103486&numVersao=1"
+  }
+ ],
+ "perguntas": [
+  "O crescimento em PF · Cartão de Crédito é sustentável ou é apetite de risco fora do ciclo?",
+  "A carteira cresceu 72,6% em 12 meses: com que garantias e em que safras?",
+  "A cobertura está baixa: o banco precisará reforçar provisão (e cortar lucro) nos próximos tri?",
+  "O ROE acima de 20% tem algo não recorrente (crédito tributário, venda de ativo, reversão)?",
+  "O que precisaria acontecer para esta ação ser uma armadilha de valor daqui a um ano?"
+ ]
+}

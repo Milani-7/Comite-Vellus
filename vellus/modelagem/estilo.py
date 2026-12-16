@@ -11,6 +11,7 @@ from typing import Any
 from openpyxl.comments import Comment
 from openpyxl.formatting.rule import FormulaRule
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+from openpyxl.workbook.workbook import Workbook
 from openpyxl.worksheet.worksheet import Worksheet
 
 FONTE = "Aptos Display"
@@ -212,3 +213,54 @@ def pele(wb: Any, pular: tuple[str, ...] = ()) -> None:
                 if secao_ and c.fill is not None and c.fill.fill_type == "solid":
                     c.fill = PatternFill("solid", fgColor=CINZA)
                     c.font = fonte(b=True)
+
+
+def copiar_aba(origem: Worksheet, wb: Workbook, posicao: int | None = None) -> Worksheet:
+    """Copia uma aba de outro arquivo para wb, exatamente como está (valores, fórmulas, estilos, mesclagens,
+    larguras, alturas, formatação condicional e vista). Substitui a aba de mesmo nome, se existir.
+
+    Uso: preservar uma aba que o usuário editou à mão quando o modelo é gerado de novo.
+    """
+    from copy import copy
+
+    nome = origem.title
+    if nome in wb.sheetnames:
+        idx = wb.sheetnames.index(nome)
+        del wb[nome]
+        posicao = idx if posicao is None else posicao
+    ws = wb.create_sheet(nome, posicao)
+    for linha in origem.iter_rows():
+        for c in linha:
+            if c.__class__.__name__ == "MergedCell":
+                continue
+            n = ws.cell(c.row, c.column)
+            n.value = c.value
+            if c.data_type == "e":
+                n.data_type = "e"
+            if c.has_style:
+                n.font, n.fill, n.border = copy(c.font), copy(c.fill), copy(c.border)
+                n.alignment, n.protection = copy(c.alignment), copy(c.protection)
+                n.number_format = c.number_format
+            if c.hyperlink:
+                n.hyperlink = copy(c.hyperlink)
+            if c.comment:
+                n.comment = copy(c.comment)
+    for m in origem.merged_cells.ranges:
+        ws.merge_cells(str(m))
+    for k, d in origem.column_dimensions.items():
+        nd = ws.column_dimensions[k]
+        nd.width, nd.hidden, nd.outlineLevel = d.width, d.hidden, d.outlineLevel
+        nd.min, nd.max = d.min, d.max
+    for k, d in origem.row_dimensions.items():
+        nd = ws.row_dimensions[k]
+        nd.height, nd.hidden, nd.outlineLevel = d.height, d.hidden, d.outlineLevel
+    for faixa in origem.conditional_formatting:
+        for regra in faixa.rules:
+            ws.conditional_formatting.add(str(faixa.sqref), copy(regra))
+    for dv in origem.data_validations.dataValidation:
+        ws.add_data_validation(copy(dv))
+    ws.sheet_properties.tabColor = copy(origem.sheet_properties.tabColor)
+    ws.sheet_view.showGridLines = origem.sheet_view.showGridLines
+    ws.sheet_view.zoomScale = origem.sheet_view.zoomScale
+    ws.freeze_panes = origem.freeze_panes
+    return ws

@@ -130,3 +130,8 @@ produtividade das despesas. Pendências: RWA/CET1 calibrados por fator (densidad
 - Projeção explícita até 2030 (`ANO_FIM` em `projetar.py`), perpetuidade a partir de 2031 com ROE de 2030 e g = (1 + IPCA) × (1 + PIB) − 1.
 - Verificação contra a versão de 10 anos (preço-alvo, R$): Base 32,37 → 31,77; Upside 38,83 → 37,01; Downside 24,86 → 25,51. Ke implícito 12,9% → 12,7%.
 - A diferença vinha de 2031–35 com PL/carteira crescendo ~7,5% a.a. (crédito 1,25 × PIB nominal) contra g de 5,3% da perpetuidade, ou seja, crédito/PIB subindo sem parar. Cortar remove essa premissa otimista; a conclusão (alvo abaixo da cotação em todos os cenários) não muda.
+
+## Sem cenários macro + Ke implícito + Summary do usuário (16/12/2026)
+- **Regra do usuário:** a macro é a do Itaú BBA, sem contestar (o mercado inteiro usa). Cenário macro só existe se o BBA publicar cenários; hoje publica um só, então o modelo não tem Upside/Downside. `Macro!D2` virou o rótulo fixo "Itaú BBA" (a Summary do usuário lê essa célula).
+- **Ke implícito (TIR implícita)** ao vivo no Valuation: taxa que iguala o preço justo do modelo ao preço de hoje, por iterações de Newton visíveis (parte do Ke do CAPM e converge em ~5 passos). Nome definido `Ke.Impl`. Em 16/12: 12,7% contra 15,3% do CAPM, ou seja, o preço embute um prêmio de risco de só ~0,7% sobre a NTN-B (o CAPM usa 3%).
+- **Summary:** o usuário reorganizou a aba à mão. Não mexer, nem no erro de B2. Ao gerar de novo, passar o arquivo dele como 7º argumento de `projetar.py`; a aba é copiada exatamente como está (`estilo.copiar_aba`). Ela lê `Valuation!C31:C35` e linhas fixas do FSM: não mudar a posição dessas linhas.

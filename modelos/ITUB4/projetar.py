@@ -788,7 +788,8 @@ def aba_valuation(wb, FR: dict, preco: float, data_preco: str, ntnb: tuple, beta
     ])
     V.update(coe)
     _comentar(ws, f"C{V['ke_impl']}", "Ke que faz o preço justo = preço atual (Atingir Meta, como no modelo da T&F). "
-                                      "Mudou premissa? Rode a macro Ke_Seek para recalcular.")
+                                      "Mudou premissa? Rode a macro Ke_Seek (Alt+F8), instalada uma vez na Pasta Pessoal "
+                                      "de Macros: docs/modelagem/macros/Ke_Seek.bas no repositório.")
     E.checks_condicionais(ws, f"C{V['chk']}:C{V['chk']}")
 
     # ---- lado direito: sensibilidades e múltiplos

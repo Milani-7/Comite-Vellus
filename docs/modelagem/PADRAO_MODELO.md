@@ -37,7 +37,10 @@ Todo modelo gerado pelo Comitê Vellus segue este padrão. Mudanças pedidas pel
 - **Ke implícito (TIR implícita): sempre na metodologia do modelo da T&F (TFCO4) do usuário.** Uma única célula
   digitada (azul, nome definido `Ke.Impl`), achada por **Atingir Meta** para o valuation dar exatamente o preço de
   hoje (na T&F: `Range("T.Price").GoalSeek Goal:=Range("C.Price"), ChangingCell:=Range("Ke")`), recalculada por uma
-  macro `Ke_Seek`. Sem linhas extras (nada de "preço com o Ke implícito", "diferença" ou "prêmio implícito" — é
+  macro `Ke_Seek` (`docs/modelagem/macros/Ke_Seek.bas`, instalada uma vez na Pasta de Trabalho Pessoal de Macros do
+  usuário, vale para todos os modelos; os modelos continuam `.xlsx`). Instalar: Exibir → Macros → Gravar Macro →
+  Armazenar em "Pasta de Trabalho Pessoal de Macros" → OK → Parar Gravação; Alt+F11 → em PERSONAL.XLSB, Arquivo →
+  Importar Arquivo → `Ke_Seek.bas` → salvar; atalho em Alt+F8 → Ke_Seek → Opções (ex.: Ctrl+Shift+K). Sem linhas extras (nada de "preço com o Ke implícito", "diferença" ou "prêmio implícito" — é
   redundante). Na `Summary`, "Ke implícito" fica logo abaixo de "Ke (CAPM)".
 - **Sem emojis no Excel** (🟢🟡🔴⚠️ viram bolinhas coloridas). Confiança da premissa por extenso na nota:
   "Confiança alta/média/baixa: …".

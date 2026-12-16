@@ -34,6 +34,21 @@ Todo modelo gerado pelo Comitê Vellus segue este padrão. Mudanças pedidas pel
   - Blocos de apoio (ex.: Balanço gerencial e retorno) ficam agrupados/recolhidos (outline) para a DRE caber na tela.
 - **Ke pelo CAPM é o principal**: o preço-alvo usa sempre Ke = Rf (NTN-B + IPCA) + β × prêmio de risco. O Ke/TIR
   implícito no preço de mercado é só checagem de referência, nunca a base do valuation.
+- **Ke implícito (TIR implícita): sempre na metodologia do modelo da T&F (TFCO4) do usuário.** Uma célula digitada
+  (azul, nome definido `Ke.Impl`) achada por **Atingir Meta**: o Ke que faz o valuation dar exatamente o preço de
+  hoje (na T&F, a macro `Ke_Seek` faz `Range("T.Price").GoalSeek Goal:=Range("C.Price"), ChangingCell:=Range("Ke")`).
+  Na caixa do Ke implícito: Ke implícito (input) → preço justo recalculado com ele (mesma conta do valuation) →
+  preço atual → diferença (meta = 0) → Ke pelo CAPM → prêmio de risco implícito ((Ke impl. − Rf) ÷ β) → check
+  (Error = refazer o Atingir Meta). O gerador resolve o valor na hora de montar; o comentário da célula diz como
+  refazer (Dados → Teste de Hipóteses → Atingir Meta). Nada de tabela de iterações nem fórmula fechada.
+  Na `Summary`, "Ke implícito" fica logo abaixo de "Ke (CAPM)".
+- **Macro = Itaú BBA, sem contestar e sem cenários** (o mercado inteiro usa). Cenário macro só se o BBA publicar
+  cenários. Os números do BBA entram direto na aba `Macro` (inputs azuis); anos depois do último do BBA repetem o último.
+- **Horizonte explícito conforme a maturidade**: empresa madura (ex.: Itaú) ~5 anos, até o retorno estabilizar e a
+  macro do BBA acabar; depois perpetuidade. 10 anos só se a empresa ainda estiver mudando de patamar.
+- **Poucas abas de texto**: `Organization` (legenda + mapa das abas + avisos de leitura) e `Revisão` (premissas por
+  impacto no preço-alvo + roteiro passo a passo com checklist). Nada de `Como ler`, `Information`, `O que revisar`,
+  `Roteiro` separadas.
 - **Aba `Summary`** (primeira aba), no formato do modelo da Ascenty do usuário: à esquerda, bloco "Última
   atualização" + empresa + preço-alvo, preço, upside, Ke, valor de mercado e o resumo do valuation; à direita,
   tabelas por ano (histórico + projeção, cabeçalho na cor da empresa) com Key Financials, Balanço, Retorno e

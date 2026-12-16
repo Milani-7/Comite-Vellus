@@ -5,7 +5,7 @@ Uso:
     uv run python modelos/ITUB4/projetar.py <modelo_base.xlsx> <ri_antiga.xlsx> <ri_nova.xlsx> <pasta_macro> <pasta_saida> <bba.xlsx> [summary_do_usuario.xlsx]
 
 O modelo base é o arquivo do usuário (abas Histórico, Dados operacionais, Trimestral no layout dele). O script
-acrescenta Summary, Macro, Correlações, Build Up, FSM, Valuation e O que revisar, sem tocar no histórico.
+acrescenta Summary, Revisão, Macro, Correlações, Build Up, FSM e Valuation, sem tocar no histórico.
 Nada é versionado além deste script: as planilhas do RI e o modelo do usuário ficam fora do repositório.
 
 Lógica (docs/modelagem/BANCOS.md + seção 0 do PADRAO_MODELO.md):
@@ -171,43 +171,13 @@ def ler_bba(caminho: Path) -> dict[str, dict[int, float]]:
     return out
 
 
-def aba_bba(wb, bba: dict) -> dict:
-    """Cópia dos números do BBA usados no modelo (mesmas colunas de ano das outras abas: C = 2021 … K = 2029)."""
-    ws = wb.create_sheet("BBA")
-    anos = list(range(2021, BBA_ULTIMO + 1))
-    E.preparar(ws, E.CORES_ABA["build"], {"A": 1.7, "B": 44, **{L(c): 11.5 for c in range(3, 12)}, "L": 2, "M": 70}, "C5")
-    ws["B1"] = "Itaú BBA — Brazil long-term forecasts (fonte de toda a macro do modelo)"
-    ws["B1"].font = E.fonte(b=True, sz=14)
-    ws["B2"] = (f"Copiado da planilha do BBA (aba Brasil). Anos depois de {BBA_ULTIMO} repetem {BBA_ULTIMO}. "
-                "Para atualizar: cole os números novos aqui (azul).")
-    ws["B2"].font = E.fonte("595959", i=True)
-    E.cabecalho(ws, 4, "Brasil", anos, n_hist=5)
-    nomes = {"pibn_nivel": ("PIB nominal (R$ bilhões)", E.NUM), "pib": ("Crescimento real do PIB", E.PCT),
-             "des": ("Taxa de desemprego — média do ano", E.PCT), "ipca": ("IPCA", E.PCT),
-             "selic_fim": ("Selic — fim do ano", E.PCT), "selic_med": ("Selic — média do ano", E.PCT),
-             "cdi": ("CDI — acumulado no ano", E.PCT), "cdi_fim": ("CDI — fim do ano", E.PCT),
-             "tjlp": ("TJLP — fim do ano", E.PCT), "cambio": ("R$/US$ — média do ano", E.NUM2)}
-    R = {}
-    r = 6
-    for k, (nome, fmt) in nomes.items():
-        R[k] = r
-        E.rotulo(ws, r, nome)
-        for a in anos:
-            E.celula(ws, f"{col(a)}{r}", bba[k][a], INPUT, fmt)
-        r += 1
-    E.fecha_bloco(ws, r - 1, 2, 11)
-    E.nota(ws, R["cdi"], 13, "Usado como 'CDI médio do ano' (taxa que remunera o capital do banco no ano)")
-    E.nota(ws, R["pibn_nivel"], 13, "Crescimento do PIB nominal = nível do ano ÷ nível do ano anterior − 1")
-    return R
-
-
 # ============================================================================================ Macro
 def aba_macro(wb, d: dict) -> dict:
     bba = d["bba"]
-    RB = aba_bba(wb, bba)
     ws = wb.create_sheet("Macro")
     F = Folha(ws, E.CORES_ABA["build"], "Itaú Unibanco (ITUB4) — Premissas macro (Itaú BBA)",
-              f"Sem cenários: o mercado inteiro usa o BBA. Valores do BBA até {BBA_ULTIMO}; depois repete {BBA_ULTIMO}.")
+              f"Números do Itaú BBA (Brazil long-term forecasts, aba Brasil), sem cenários. Depois de {BBA_ULTIMO} repete "
+              f"{BBA_ULTIMO}. Para atualizar: cole os números novos do BBA nas linhas azuis.")
     ws["C2"] = "FONTE"
     ws["C2"].font = E.fonte(b=True)
     ws["C2"].border = E.Border(left=E.FINA, top=E.FINA, bottom=E.FINA)
@@ -215,26 +185,29 @@ def aba_macro(wb, d: dict) -> dict:
     ws["D2"].border = E.Border(right=E.FINA, top=E.FINA, bottom=E.FINA)
     U = col(BBA_ULTIMO)
     macro = {
-        "cdi": ("CDI médio do ano", "🟢 Itaú BBA (CDI acumulado no ano)"),
+        "cdi": ("CDI médio do ano", "🟢 Itaú BBA, 'CDI – acumulado no ano' (taxa que remunera o capital do banco no ano)"),
         "ipca": ("IPCA", "🟢 Itaú BBA"),
-        "pib": ("PIB real", "🟢 Itaú BBA"),
-        "des": ("Taxa de desemprego (média do ano)", "🟢 Itaú BBA (média do ano)"),
+        "pib": ("PIB real", "🟢 Itaú BBA, 'Crescimento real do PIB'"),
+        "des": ("Taxa de desemprego (média do ano)", "🟢 Itaú BBA"),
     }
-    F.secao(f"Premissas macro — Itaú BBA até {BBA_ULTIMO}; depois repete {BBA_ULTIMO}")
+    F.secao(f"Itaú BBA — números da planilha até {BBA_ULTIMO}; depois repete {BBA_ULTIMO}")
     F.pula()
     for k, (nome, nota) in macro.items():
         rr = F.r
-        F.linha(k, nome, lambda a, k=k: f"=BBA!{col(a)}{RB[k]}",
-                lambda a, k=k, rr=rr: f"=BBA!{col(a)}{RB[k]}" if a <= BBA_ULTIMO else f"=${U}{rr}",
-                E.PCT, LINK, LINK, nota=f"{nota}; depois de {BBA_ULTIMO} repete {BBA_ULTIMO}", negrito=True)
+        F.linha(k, nome, lambda a, k=k: bba[k][a],
+                lambda a, k=k, rr=rr: bba[k][a] if a <= BBA_ULTIMO else f"=${U}{rr}",
+                E.PCT, INPUT, INPUT, nota=f"{nota}; depois de {BBA_ULTIMO} repete {BBA_ULTIMO}", negrito=True)
+    rn = F.r
+    F.linha("pibn_nivel", "PIB nominal (R$ bilhões)", lambda a: bba["pibn_nivel"][a],
+            lambda a: bba["pibn_nivel"][a] if a <= BBA_ULTIMO else f"={prev(a)}{rn}*(1+{col(a)}{rn + 3})",
+            E.NUM, INPUT, INPUT, nota=f"🟢 Itaú BBA, 'PIB nominal – Bilhões de reais'; depois de {BBA_ULTIMO} cresce como {BBA_ULTIMO}")
     F.secao("Derivados")
     F.pula()
-    rn = RB["pibn_nivel"]
-    F.linha("pibn", "PIB nominal — Itaú BBA (crescimento)",
-            lambda a: (f"=BBA!{col(a)}{rn}/BBA!{prev(a)}{rn}-1" if a > 2021 else None),
-            lambda a: f"=BBA!{col(a)}{rn}/BBA!{prev(a)}{rn}-1" if a <= BBA_ULTIMO else f"=${U}{F.r}",
-            E.PCT, LINK, FORMULA, negrito=True,
-            nota=f"Nível do PIB nominal do BBA (ano ÷ ano anterior − 1); depois de {BBA_ULTIMO} repete {BBA_ULTIMO}")
+    F.linha("pibn", "PIB nominal (crescimento)",
+            lambda a: (f"={col(a)}{rn}/{prev(a)}{rn}-1" if a > 2021 else None),
+            lambda a: f"={col(a)}{rn}/{prev(a)}{rn}-1" if a <= BBA_ULTIMO else f"=${U}{F.r}",
+            E.PCT, FORMULA, FORMULA, negrito=True,
+            nota=f"Nível do ano ÷ nível do ano anterior − 1; depois de {BBA_ULTIMO} repete {BBA_ULTIMO}")
     A = d["anual"]
     cg = {a: A["credito"][a] / A["credito"][a - 1] - 1 for a in ANOS_H}
     F.linha("sfn", "Crédito do sistema financeiro (crescimento)", lambda a: round(cg[a], 5),
@@ -731,55 +704,32 @@ def _tabela_sens(ws, r0: int, c0: int, titulo: str, eixo: str, eixo_vals: list[s
 
 
 def _ke_implicito(ws, V: dict, rim, r0: int) -> None:
-    """Ke implícito (TIR implícita): a taxa que faz o preço justo do modelo = preço de hoje.
-
-    Excel não resolve isso direto (o Ke aparece no desconto E na perpetuidade), então a conta é feita por
-    iterações de Newton visíveis na planilha: parte do Ke do CAPM e, a cada linha, corrige o Ke pela
-    diferença entre o preço justo e o preço atual dividida pela inclinação da curva. Converge em 4–5 passos.
-    """
+    """Ke implícito no mesmo método do modelo da T&F (TFCO4): uma célula digitada, achada por Atingir Meta,
+    que faz o valuation dar exatamente o preço da ação (na T&F a macro Ke_Seek faz T.Price = C.Price).
+    Aqui a meta é o preço justo de hoje = preço atual (é o equivalente ao T.Price da T&F, que não rola 12 meses)."""
     ws.cell(r0, 1, "x")
-    res = E.caixa(ws, r0, 2, "Ke implícito (TIR implícita) — o retorno que o preço de hoje embute", [
-        ("kei", "(=) Ke implícito", None, SOMA, E.PCT, True),
+    res = E.caixa(ws, r0, 2, "Ke implícito (Atingir Meta)", [
+        ("kei", "Ke implícito", None, INPUT, E.PCT, True),
+        ("kei_justo", "Preço justo com o Ke implícito", None, FORMULA, E.NUM2, False),
+        ("kei_preco", "Preço atual", "=C.Price", LINK, E.NUM2, False),
+        ("kei_dif", "Diferença (meta = 0)", None, FORMULA, E.NUM2, False),
         ("kei_capm", "Ke pelo CAPM", "=Ke", LINK, E.PCT, False),
-        ("kei_dif", "CAPM − implícito", None, FORMULA, E.PCT, False),
-        ("kei_erp", "Prêmio de risco implícito ((Ke impl. − rf) ÷ beta)", None, FORMULA, E.PCT, False),
-        ("kei_chk", "Check: preço justo com o Ke implícito = preço atual", None, CHECK, None, False),
+        ("kei_erp", "Prêmio de risco implícito", None, FORMULA, E.PCT, False),
+        ("kei_chk", "Check (Error = refazer o Atingir Meta)", None, CHECK, None, False),
     ])
     V.update(res)
-    t0 = res["kei_chk"] + 2
-    cab = ["Iteração", "Ke testado", "Preço justo", "Preço c/ Ke + 0,01 p.p.", "Próximo Ke"]
-    for j, t in enumerate(cab):
-        c = ws.cell(t0, 2 + j, t)
-        c.fill = E.PatternFill("solid", fgColor=E.COR["escuro"])
-        c.font = E.fonte(E.BRANCO, b=True)
-        c.alignment = E.Alignment(horizontal="left" if j == 0 else "center", wrap_text=True)
-    n = 8
-    g = f"$C${V['g']}"
-    for i in range(n):
-        r = t0 + 1 + i
-        ws.cell(r, 2, f"Passo {i + 1}" + (" (parte do CAPM)" if i == 0 else "")).font = E.fonte()
-        E.celula(ws, f"C{r}", "=Ke" if i == 0 else f"=F{r - 1}", FORMULA, E.PCT)
-        E.celula(ws, f"D{r}", rim(f"C{r}", g, f"$C${V['roelp']}"), FORMULA, E.NUM2)
-        E.celula(ws, f"E{r}", rim(f"(C{r}+0.0001)", g, f"$C${V['roelp']}"), FORMULA, E.NUM2)
-        # Newton: Ke novo = Ke − (preço justo − preço) ÷ inclinação; nunca abaixo de g + 0,5 p.p. (a perpetuidade explode)
-        E.celula(ws, f"F{r}", f"=MAX({g}+0.005,C{r}-(D{r}-C.Price)/((E{r}-D{r})/0.0001))", FORMULA, E.PCT)
-        for cc in range(2, 7):
-            c = ws.cell(r, cc)
-            c.border = E.Border(left=E.FINA if cc == 2 else None, right=E.FINA if cc == 6 else None,
-                                bottom=E.FINA if i == n - 1 else None)
-    rf = t0 + n
-    E.celula(ws, f"C{res['kei']}", f"=F{rf}", SOMA, E.PCT, True)
-    E.celula(ws, f"C{res['kei_dif']}", f"=Ke-C{res['kei']}", FORMULA, E.PCT)
+    E.celula(ws, f"C{res['kei_justo']}", rim(f"$C${res['kei']}", f"$C${V['g']}", f"$C${V['roelp']}"), FORMULA, E.NUM2)
+    E.celula(ws, f"C{res['kei_dif']}", f"=C{res['kei_justo']}-C{res['kei_preco']}", FORMULA, E.NUM2)
     E.celula(ws, f"C{res['kei_erp']}", f"=(C{res['kei']}-C{V['rf']})/C{V['beta']}", FORMULA, E.PCT)
-    E.celula(ws, f"C{res['kei_chk']}", f'=IF(ABS(D{rf}-C.Price)<0.01,"Ok","Error")', CHECK, None)
+    E.celula(ws, f"C{res['kei_chk']}", f'=IF(ABS(C{res["kei_dif"]})<0.05,"Ok","Error")', CHECK, None)
     E.checks_condicionais(ws, f"C{res['kei_chk']}:C{res['kei_chk']}")
-    for k, t in [("kei", "Taxa que faz o preço justo do modelo = preço de hoje. É a TIR de quem compra hoje se o "
-                         "modelo acertar e o mercado continuar precificando o Itaú com essa mesma taxa"),
-                 ("kei_dif", "Positivo = o mercado aceita um retorno MENOR que o CAPM pede (ação cara pelo modelo)"),
-                 ("kei_erp", "Prêmio sobre a NTN-B que o preço de hoje paga, já ajustado pelo beta. Compare com os 3% do CAPM")]:
+    for k, t in [("kei", "Taxa que faz o preço justo do modelo = preço de hoje: o retorno anual de quem compra hoje se o "
+                         "modelo acertar. Para recalcular depois de mudar premissas: Dados → Teste de Hipóteses → Atingir "
+                         f"Meta → Definir célula C{res['kei_dif']}, Para valor 0, Alternando célula C{res['kei']}"),
+                 ("kei_erp", "(Ke implícito − taxa livre de risco) ÷ beta: o prêmio sobre a NTN-B que o preço de hoje "
+                             "paga. Compare com os 3% do CAPM")]:
         _comentar(ws, f"C{res[k]}", t)
-    E.nota(ws, t0, NOTA, "Iterações de Newton: cada linha corrige o Ke pela distância entre o preço justo e o preço atual. "
-                         "Tudo ao vivo: mude qualquer premissa e o Ke implícito recalcula")
+    ws.cell(res["kei"], 4, "← Atingir Meta").font = E.fonte("595959", i=True)
 
 
 def aba_valuation(wb, FR: dict, preco: float, data_preco: str, ntnb: tuple, beta: float) -> dict:
@@ -911,7 +861,7 @@ def aba_valuation(wb, FR: dict, preco: float, data_preco: str, ntnb: tuple, beta
             b = c.border
             c.border = E.Border(left=E.FINA if cc == c0 else b.left, right=E.FINA if cc == c0 + 3 else b.right,
                                 top=E.FINA if rr == m0 else b.top, bottom=E.FINA if rr == mf else b.bottom)
-    _ke_implicito(ws, V, rim, max(mf, V["chk"]) + 3)
+    _ke_implicito(ws, V, rim, V["chk"] + 3)
     for nome, ref in [("Ke", f"'Valuation'!$C${V['ke']}"), ("T.Price", f"'Valuation'!$C${V['alvo']}"),
                       ("Ke.Impl", f"'Valuation'!$C${V['kei']}"),
                       ("C.Price", f"'Valuation'!$C${V['preco']}"), ("Fair.Price", f"'Valuation'!$C${V['justo']}")]:
@@ -938,6 +888,7 @@ def aba_summary(wb, FR: dict, V: dict, B: dict, hoje: str) -> None:
         ("preco", "Preço atual (R$)", "=C.Price", LINK, E.NUM2, False),
         ("up", "Upside", "=T.Price/C.Price-1", LINK, E.PCT, True),
         ("ke", "Ke (CAPM)", "=Ke", LINK, E.PCT, False),
+        ("kei", "Ke implícito", "=Ke.Impl", LINK, E.PCT, False),
         ("roe", "ROE de longo prazo", f"=Valuation!C{V['roelp']}", LINK, E.PCT, False),
     ])
     for k in ("dt", "cen"):
@@ -997,25 +948,76 @@ def aba_summary(wb, FR: dict, V: dict, B: dict, hoje: str) -> None:
         r += 1
 
 
-# ============================================================================================ Roteiro
-def aba_roteiro(wb, M: dict, B: dict, FR: dict, V: dict) -> None:
-    """Passo a passo para o usuário revisar o modelo na ordem em que ele é calculado (cada passo só usa os anteriores)."""
-    ws = wb.create_sheet("Roteiro")
-    E.preparar(ws, E.CORES_ABA["texto"], {"A": 1.7, "B": 5, "C": 16, "D": 30, "E": 52, "F": 62, "G": 16, "H": 12, "I": 45},
-               "A5")
-    ws["B1"] = "Roteiro de revisão — siga na ordem (cada passo só depende dos anteriores)"
+def summary_usuario(ws) -> None:
+    """Na Summary que o usuário montou: põe 'Ke implícito' logo abaixo de 'Ke (CAPM)', descendo só o bloco B:C
+    (as tabelas da direita ficam onde estão). Idempotente."""
+    from copy import copy
+
+    rke = next((r for r in range(1, ws.max_row + 1) if ws.cell(r, 2).value == "Ke (CAPM)"), None)
+    if rke is None or ws.cell(rke + 1, 2).value == "Ke implícito":
+        return
+    fim = max(r for r in range(1, ws.max_row + 1) if ws.cell(r, 2).value is not None or ws.cell(r, 3).value is not None)
+    mescladas = [m for m in ws.merged_cells.ranges if m.min_col >= 2 and m.max_col <= 3 and m.min_row > rke]
+    for m in mescladas:
+        ws.unmerge_cells(str(m))
+    ws.move_range(f"B{rke + 1}:C{fim}", rows=1)
+    for m in mescladas:
+        ws.merge_cells(start_row=m.min_row + 1, start_column=m.min_col, end_row=m.max_row + 1, end_column=m.max_col)
+    for c, v in ((2, "Ke implícito"), (3, "=Ke.Impl")):
+        o, n = ws.cell(rke, c), ws.cell(rke + 1, c)
+        n.value = v
+        n.font, n.fill, n.border = copy(o.font), copy(o.fill), copy(o.border)
+        n.alignment, n.number_format = copy(o.alignment), o.number_format
+
+
+# ============================================================================================ Revisão
+def _faixa(ws, r: int, cab: list[str], c0: int = 2) -> None:
+    for j, t in enumerate(cab):
+        c = ws.cell(r, c0 + j, t)
+        c.font = E.fonte(E.BRANCO, b=True)
+        c.fill = E.PatternFill("solid", fgColor=E.COR["escuro"])
+        c.alignment = E.Alignment(wrap_text=True, vertical="center")
+
+
+def aba_revisao(wb, M: dict, B: dict, FR: dict, V: dict, analise: dict | None) -> None:
+    """Uma aba só para revisar: (1) as premissas que mais mexem no preço-alvo, medidas recalculando a planilha;
+    (2) o roteiro na ordem em que o modelo é calculado (cada passo só usa os anteriores), com checklist."""
+    ws = wb.create_sheet("Revisão", 1)
+    E.preparar(ws, E.CORES_ABA["texto"], {"A": 1.7, "B": 5, "C": 16, "D": 30, "E": 52, "F": 62, "G": 16, "H": 12, "I": 45})
+    ws["B1"] = "Revisão do modelo — o que mais mexe no preço e o passo a passo"
     ws["B1"].font = E.fonte(b=True, sz=14)
-    ws["B2"] = ("Clique em 'Onde' para ir à linha. Confira a conta de 2027e com a calculadora, marque 'S' em Conferido e anote o "
-                "que quer mudar. Atalho útil: Ctrl+[ mostra de onde vem a fórmula.")
+    ws["B2"] = ("Comece pelas premissas do topo da tabela 1 (🔴 = mais incerta). Depois siga o roteiro 2: clique em 'Onde', "
+                "confira a conta de 2027e, marque 'S' e anote o que quer mudar. Ctrl+[ mostra de onde vem a fórmula.")
     ws["B2"].font = E.fonte("595959", i=True)
+    r = 4
+    if analise:
+        ws.cell(r, 1, "x")
+        E.secao(ws, r, "1. Premissas que mais mexem no preço-alvo (testadas recalculando a planilha inteira)", 9)
+        r += 1
+        _faixa(ws, r, ["Nº", "Confiança", "Premissa", "Onde mudar", "Teste → preço-alvo (pior a melhor)", "Impacto (R$)"])
+        for i, t in enumerate(analise["testes"]):
+            r += 1
+            lo, hi = sorted([t["mais"], t["menos"]])
+            ws.cell(r, 2, i + 1).font = E.fonte(b=True)
+            ws.cell(r, 3, t["conf"]).font = E.fonte()
+            ws.cell(r, 4, t["nome"]).font = E.fonte(b=i < 3)
+            ws.cell(r, 5, t["onde"]).font = E.fonte("595959", i=True)
+            br = lambda x: f"{x:.2f}".replace(".", ",")
+            ws.cell(r, 6, f"{t['delta']} → R$ {br(lo)} a R$ {br(hi)}").font = E.fonte()
+            E.celula(ws, f"G{r}", round(t["impacto"], 2), INPUT, E.NUM2, i < 3)
+        E.fecha_bloco(ws, r, 2, 7)
+        r += 1
+        ws.cell(r, 2, "Impacto = metade da distância entre os dois testes, em R$ por ação. Calculado na geração do modelo.").font = \
+            E.fonte("595959", i=True)
+        r += 3
+    ws.cell(r, 1, "x")
+    E.secao(ws, r, "2. Roteiro — siga na ordem (cada passo só depende dos anteriores)", 9)
+    r0 = r + 1
     C27 = col(2027)
     bu = lambda k: ("Build Up", B[k])
     passos = [
-        ("Macro", ("BBA", 6), "Números do Itaú BBA (PIB, IPCA, CDI, desemprego…). Fonte de toda a macro.",
-         "Bater 2 ou 3 números com a planilha original do BBA. Depois de 2029 o modelo repete 2029.", None, E.PCT),
-        ("Macro", ("Macro", M["cdi"]), "Macro do modelo = BBA linha a linha, sem cenários.",
-         "Conferir que cada linha da aba Macro é o link da aba BBA (2026–29) e que 2030 repete 2029.",
-         f"=Macro!{C27}{M['cdi']}", E.PCT),
+        ("Macro", ("Macro", M["cdi"]), "Números do Itaú BBA (CDI, IPCA, PIB, desemprego, PIB nominal), sem cenários.",
+         "Bater 2 ou 3 números com a planilha original do BBA. 2030 repete 2029.", f"=Macro!{C27}{M['cdi']}", E.PCT),
         ("Macro", ("Macro", M["des"]), "Desemprego — é o que mais mexe no preço (via custo do crédito).",
          "BBA vai a 7,3% em 2029 e o modelo repete 7,3% para sempre. Pergunta: é um pico de ciclo ou o novo normal?",
          f"=Macro!{C27}{M['des']}", E.PCT),
@@ -1071,19 +1073,19 @@ def aba_roteiro(wb, M: dict, B: dict, FR: dict, V: dict) -> None:
          f"=Valuation!C{V['roelp']}", E.PCT),
         ("Valuation", ("Valuation", V["alvo"]), "Preço-alvo = preço justo × (1 + Ke) − dividendo de 2027.",
          "Perpetuidade pesa quanto do valor? Ver as tabelas de sensibilidade ao lado.", f"=Valuation!C{V['alvo']}", E.NUM2),
+        ("Valuation", ("Valuation", V["kei"]), "Ke implícito: o Ke que faz o preço justo = preço de hoje (Atingir Meta).",
+         "Mudou premissa? Check vira Error: Dados → Teste de Hipóteses → Atingir Meta. Compare com o Ke do CAPM.",
+         f"=Valuation!C{V['kei']}", E.PCT),
     ]
-    cab = ["Nº", "Bloco", "Onde (clique)", "O que é", "Como conferir", "2027e (ao vivo)", "Conferido?", "Minhas observações"]
-    for j, t in enumerate(cab):
-        c = ws.cell(4, 2 + j, t)
-        c.font = E.fonte(E.BRANCO, b=True)
-        c.fill = E.PatternFill("solid", fgColor=E.COR["escuro"])
+    _faixa(ws, r0, ["Nº", "Bloco", "Onde (clique)", "O que é", "Como conferir", "2027e (ao vivo)", "Conferido?",
+                    "Minhas observações"])
     from openpyxl.worksheet.datavalidation import DataValidation as DV
 
     dv = DV(type="list", formula1='"S,N"', allow_blank=True)
     ws.add_data_validation(dv)
     bloco_ant = None
     for i, (bloco, (aba, linha), oque, como, val, fmt) in enumerate(passos):
-        r = 5 + i
+        r = r0 + 1 + i
         if bloco != bloco_ant and bloco_ant is not None:
             E.fecha_bloco(ws, r - 1, 2, 9)
         bloco_ant = bloco
@@ -1104,33 +1106,49 @@ def aba_roteiro(wb, M: dict, B: dict, FR: dict, V: dict) -> None:
         for cc in (2, 3, 4, 7, 8):
             ws.cell(r, cc).alignment = E.Alignment(vertical="top", horizontal=ws.cell(r, cc).alignment.horizontal)
         ws.row_dimensions[r].height = 46
-    fim = 5 + len(passos)
+    fim = r0 + 1 + len(passos)
     E.fecha_bloco(ws, fim - 1, 2, 9)
     ws.cell(fim + 1, 2, "Feitos:").font = E.fonte(b=True)
-    E.celula(ws, f"D{fim + 1}", f'=COUNTIF(H5:H{fim - 1},"S")&" de {len(passos)}"', FORMULA, None, True)
+    E.celula(ws, f"D{fim + 1}", f'=COUNTIF(H{r0 + 1}:H{fim - 1},"S")&" de {len(passos)}"', FORMULA, None, True)
 
 
-# ============================================================================================ textos
-def textos(wb) -> None:
-    ws = wb["Como ler"]
+# ============================================================================================ Organization
+def organizacao(wb) -> None:
+    """Organization (padrão do modelo-exemplo): legenda de células + mapa das abas + avisos de leitura.
+    Substitui as antigas abas 'Como ler' e 'Information' da fase 1."""
+    ws = wb["Organization"]
+    for nome in ("Como ler", "Information"):
+        if nome in wb.sheetnames:
+            del wb[nome]
     r = ws.max_row + 2
-    r = E.texto(ws, r, "Fase 2 — Projeção e valuation (abas novas)", True, sz=13)
-    for s in [
-        "• Summary: preço-alvo, upside e as tabelas por ano (tudo link). Comece por aqui.",
-        "• O que revisar: as premissas que mais mexem no preço-alvo, medidas recalculando a planilha.",
-        "• Roteiro: o passo a passo para revisar o modelo na ordem do cálculo, com link para cada linha e coluna para marcar o que já conferiu.",
-        "• BBA: a projeção macro do Itaú BBA (PIB, IPCA, CDI, desemprego). Depois de 2029 o modelo repete 2029.",
-        "• Macro: Itaú BBA, sem cenários (é o que o mercado usa). Depois de 2029 repete 2029.",
-        "• Correlações: as regressões que viram premissas (crédito × PIB; taxa do capital de giro × CDI; spread × CDI; "
-        "custo do crédito × desemprego). Fórmulas vivas.",
-        "• Build Up: os motores. Carteira por produto = sistema + diferencial do Itaú; margem = saldo × taxa em duas partes "
-        "(spread segue o mix; capital de giro segue o CDI); custo do crédito = mix × calibração + choque de desemprego; "
-        "serviços = PIB nominal × elasticidade; despesas = IPCA + volume − produtividade; dividendos = excesso sobre CET1 12%.",
-        "• FSM: DRE, PL, CET1, ROE, LPA e DPA, histórico e projeção, com checks.",
-        "• Valuation: lucro residual com Ke pelo CAPM, sensibilidades Ke × g e Ke × ROE.",
-        "• Só mexa nas células azuis com fundo amarelo. A coluna de nota (à direita dos anos) diz a lógica e a confiança (🟢 🟡 🔴).",
+    ws.cell(r, 2, "Mapa das abas (na ordem em que o modelo calcula)").font = E.fonte(b=True, sz=13)
+    r += 1
+    for aba, t in [
+        ("Summary", "Preço-alvo, upside, Ke (CAPM e implícito) e as tabelas por ano. Tudo link."),
+        ("Revisão", "As premissas que mais mexem no preço e o roteiro passo a passo com checklist."),
+        ("Macro", "Itaú BBA (CDI, IPCA, PIB, desemprego, PIB nominal), sem cenários; 2030 repete 2029. Crédito do SFN pela regressão."),
+        ("Correlações", "Regressões que viram premissas: crédito × PIB nominal; taxa do capital de giro × CDI; spread e custo × macro."),
+        ("Build Up", "Os motores: carteira por produto, margem (spread pelo mix + capital de giro pelo CDI), custo do crédito, "
+                     "serviços, seguros, despesas, impostos e capital."),
+        ("FSM", "DRE, PL, CET1, ROE, payout, LPA e DPA: histórico e projeção, com checks."),
+        ("Valuation", "Lucro residual: Ke pelo CAPM, perpetuidade, preço-alvo, Ke implícito (Atingir Meta) e sensibilidades."),
+        ("Histórico / Dados operacionais / Trimestral", "Os números do RI (azul), sem projeção."),
     ]:
-        r = E.texto(ws, r, s)
+        ws.cell(r, 2, aba).font = E.fonte(b=True)
+        ws.cell(r, 3, t).font = E.fonte()
+        r += 1
+    r += 1
+    ws.cell(r, 2, "Para ler certo").font = E.fonte(b=True, sz=13)
+    r += 1
+    for t in [
+        "• Só mude células azuis com fundo amarelo (premissas). A coluna de nota, à direita dos anos, diz a lógica e a "
+        "confiança: 🟢 dado/guidance, 🟡 estimativa com base, 🔴 julgamento.",
+        "• Quebra de série em 2024 (cabeçalho '4.966 →'): a Res. 4.966 mudou o provisionamento para perda esperada. O RI "
+        "refez 2024 no critério novo; 2021–2023 estão no antigo. Compare taxas, não níveis, através de 2024.",
+        "• 2026 = 9M26 realizado anualizado (âncora). A projeção começa em 2027 e vai até 2030; depois, perpetuidade.",
+    ]:
+        ws.cell(r, 2, t).font = E.fonte()
+        r += 1
 
 
 # ============================================================================================ análise
@@ -1190,43 +1208,11 @@ def analisar(caminho: Path, B: dict, V: dict) -> dict:
             "erros": erros(base_wb), "justo": float(v[f"C{V['justo']}"].value), "ke": float(v[f"C{V['ke']}"].value)}
 
 
-def o_que_revisar(wb, a: dict) -> None:
-    ws = wb.create_sheet("O que revisar", 1)
-    E.preparar(ws, E.CORES_ABA["texto"], {"A": 3, "B": 44, "C": 16, "D": 15, "E": 15, "F": 15, "G": 12, "H": 3, "I": 40})
-    r = E.texto(ws, 2, "O que revisar — comece por aqui", True, sz=14)
-    r = E.texto(ws, r, "Valores ao vivo:", cor="595959")
-    for nome, f, fmt in [("Preço justo (R$)", "=Fair.Price", E.NUM2), ("Preço-alvo 12 meses (R$)", "=T.Price", E.NUM2),
-                         ("Preço atual (R$)", "=C.Price", E.NUM2), ("Upside", "=T.Price/C.Price-1", E.PCT), ("Ke", "=Ke", E.PCT)]:
-        E.rotulo(ws, r, nome)
-        E.celula(ws, f"C{r}", f, LINK, fmt, True)
-        r += 1
-    E.rotulo(ws, r, "Ke implícito (TIR implícita no preço de hoje)")
-    E.celula(ws, f"C{r}", "=Ke.Impl", LINK, E.PCT, True)
-    r += 2
-    r = E.texto(ws, r, "Premissas por impacto no preço-alvo", True)
-    for j, t in enumerate(["Premissa", "Mudança testada", "Alvo (pior)", "Alvo (melhor)", "Impacto (R$)", "Confiança", "", "Onde mudar"]):
-        c = ws.cell(r, 2 + j, t)
-        c.font = E.fonte(E.BRANCO, b=True)
-        c.fill = E.PatternFill("solid", fgColor=E.COR["escuro"])
-    r += 1
-    for t in a["testes"]:
-        lo, hi = sorted([t["mais"], t["menos"]])
-        E.rotulo(ws, r, t["nome"])
-        ws.cell(r, 3, t["delta"]).font = E.fonte()
-        E.celula(ws, f"D{r}", round(lo, 2), INPUT, E.NUM2)
-        E.celula(ws, f"E{r}", round(hi, 2), INPUT, E.NUM2)
-        E.celula(ws, f"F{r}", round(t["impacto"], 2), INPUT, E.NUM2, True)
-        ws.cell(r, 7, t["conf"]).font = E.fonte()
-        ws.cell(r, 9, t["onde"]).font = E.fonte("595959", i=True)
-        r += 1
-    E.texto(ws, r + 1, "Impacto = metade da diferença entre os dois testes (R$ por ação). Revise primeiro as 🔴 do topo.", cor="595959")
-
-
 # ============================================================================================ montagem
 def montar(base: Path, d: dict, mercado: dict, saida: Path, analise: dict | None = None) -> tuple[Path, dict, dict]:
     E.usar_cores("EC7000", "F7A35C", "003A70")
     wb = openpyxl.load_workbook(base)
-    for nome in ("Summary", "Roteiro", "BBA", "Macro", "Correlações", "Build Up", "FSM", "Valuation", "O que revisar"):
+    for nome in ("Summary", "Roteiro", "Revisão", "BBA", "Macro", "Correlações", "Build Up", "FSM", "Valuation", "O que revisar"):
         if nome in wb.sheetnames:
             del wb[nome]
     M = aba_macro(wb, d)
@@ -1246,12 +1232,10 @@ def montar(base: Path, d: dict, mercado: dict, saida: Path, analise: dict | None
             if isinstance(c.value, str) and "{" in c.value:
                 c.value = c.value.replace("{ipca}", str(M["ipca"])).replace("{pib}", str(M["pib"]))
     aba_summary(wb, FR, V, B, mercado["hoje"])
-    aba_roteiro(wb, M, B, FR, V)
-    textos(wb)
-    if analise:
-        o_que_revisar(wb, analise)
-    ordem = ["Summary", "O que revisar", "Roteiro", "Organization", "Como ler", "Information", "Macro", "BBA", "Correlações", "Build Up",
-             "FSM", "Valuation", H, OP, "Trimestral"]
+    aba_revisao(wb, M, B, FR, V, analise)
+    organizacao(wb)
+    E.celula(wb["Valuation"], f"C{V['kei']}", round(analise["ke_impl"], 6) if analise else 0.15, INPUT, E.PCT, True)
+    ordem = ["Summary", "Revisão", "Organization", "Macro", "Correlações", "Build Up", "FSM", "Valuation", H, OP, "Trimestral"]
     wb._sheets = [wb[n] for n in ordem if n in wb.sheetnames] + [s for s in wb._sheets if s.title not in ordem]
     E.pele(wb)
     wb.active = 0
@@ -1298,6 +1282,7 @@ if __name__ == "__main__":
 
         wb = openpyxl.load_workbook(final)
         E.copiar_aba(openpyxl.load_workbook(sys.argv[7])["Summary"], wb, 0)
+        summary_usuario(wb["Summary"])
         wb.active = 0
         wb.save(final)
     (saida / "analise.json").write_text(json.dumps(res, indent=1, ensure_ascii=False, default=str))

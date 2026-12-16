@@ -254,7 +254,7 @@ def aba_correlacoes(wb, d: dict) -> None:
     ws["B2"].font = E.fonte("595959", i=True)
     A = d["anual"]
     # ---- bloco 1: crédito do SFN × PIB nominal (anual)
-    E.secao(ws, 5, "1. Crédito do sistema (SFN) × PIB nominal — anual 2008–2025", 10)
+    E.secao(ws, 5, "Crédito do sistema (SFN) × PIB nominal — anual 2008–2025", 10)
     cab_tabela(ws, 7, 2, ["Crédito (a/a) = intercepto + elasticidade × PIB (a/a)", "", "Valor"], 20)
     anos = list(range(2008, 2026))
     r0 = 15
@@ -276,7 +276,7 @@ def aba_correlacoes(wb, d: dict) -> None:
     E.nota(ws, 10, 10, "R² ≈ 0,5: o PIB explica metade; o resto é ciclo de crédito (2008–14 boom, 2016–17 crise). Fontes: SGS 20539 e 4382.")
     # ---- bloco 2: trimestral (RI aba NIM) × CDI × desemprego
     q0 = rf + 4
-    E.secao(ws, q0, "2. Itaú trimestral (RI, aba NIM) × CDI e desemprego — 2T16 a 3T26", 10)
+    E.secao(ws, q0, "Itaú trimestral (RI, aba NIM) × CDI e desemprego — 2T16 a 3T26", 10)
     n, cdi, des = d["nim"], d["tri"]["cdi"], d["tri"]["desemprego"]
     tris = list(n)
     stats = q0 + 2
@@ -326,7 +326,7 @@ def aba_correlacoes(wb, d: dict) -> None:
     ws["J" + str(stats - 1)].font = E.fonte("595959", i=True, sz=10)
     # ---- bloco 3: elasticidade de serviços
     s0 = tf + 3
-    E.secao(ws, s0, "3. Receita de serviços × PIB nominal — 2021–2025 (Histórico)", 10)
+    E.secao(ws, s0, "Receita de serviços × PIB nominal — 2021–2025 (Histórico)", 10)
     E.rotulo(ws, s0 + 2, "Crescimento anual composto dos serviços 2021–2025")
     E.celula(ws, f"D{s0 + 2}", f"=({H}!G{HR['serv']}/{H}!C{HR['serv']})^(1/4)-1", LINK, E.PCT)
     E.rotulo(ws, s0 + 3, "Crescimento anual composto do PIB nominal 2021–2025")
@@ -363,7 +363,7 @@ def robustez_correlacoes(ws, r0: int, A: dict, anos: list, n: dict, cdi: dict, d
         "cus": ("Custo do crédito × desemprego", robustez(cc, xd, tris),
                 "NÃO usada direto: o custo = perda estrutural do mix + choque de ciclo (premissa de sensibilidade no Build Up)."),
     }
-    E.secao(ws, r0, "4. Dá para confiar nessas regressões? Testes de robustez (calculados na geração do modelo)", 10)
+    E.secao(ws, r0, "Dá para confiar nessas regressões? Testes de robustez (calculados na geração do modelo)", 10)
     ws.cell(r0 + 1, 2, "Correlação alta engana: séries que só sobem juntas, um ano atípico ou erro autocorrelacionado "
             "fazem a regressão parecer melhor do que é. Cada linha abaixo é um teste; a coluna J explica.").font = \
         E.fonte("595959", i=True)
@@ -1077,13 +1077,13 @@ def aba_revisao(wb, M: dict, B: dict, FR: dict, V: dict, analise: dict | None) -
     E.preparar(ws, E.CORES_ABA["texto"], {"A": 1.7, "B": 5, "C": 16, "D": 52, "E": 52, "F": 62, "G": 16, "H": 12, "I": 45})
     ws["B1"] = "Revisão do modelo — o que mais mexe no preço e o passo a passo"
     ws["B1"].font = E.fonte(b=True, sz=14)
-    ws["B2"] = ("Comece pelas premissas do topo da tabela 1 (confiança baixa = mais incerta). Depois siga o roteiro 2: clique em 'Onde', "
+    ws["B2"] = ("Comece pelas premissas do topo da primeira tabela (confiança baixa = mais incerta). Depois siga o roteiro: clique em 'Onde', "
                 "confira a conta de 2027e, marque 'S' e anote o que quer mudar. Ctrl+[ mostra de onde vem a fórmula.")
     ws["B2"].font = E.fonte("595959", i=True)
     r = 4
     if analise:
         ws.cell(r, 1, "x")
-        E.secao(ws, r, "1. Premissas que mais mexem no preço-alvo (testadas recalculando a planilha inteira)", 9)
+        E.secao(ws, r, "Premissas que mais mexem no preço-alvo (testadas recalculando a planilha inteira)", 9)
         r += 1
         _faixa(ws, r, ["Nº", "Confiança", "Premissa", "Onde mudar", "Teste → preço-alvo (pior a melhor)", "Impacto (R$)"])
         for i, t in enumerate(analise["testes"]):
@@ -1102,7 +1102,7 @@ def aba_revisao(wb, M: dict, B: dict, FR: dict, V: dict, analise: dict | None) -
             E.fonte("595959", i=True)
         r += 3
     ws.cell(r, 1, "x")
-    E.secao(ws, r, "2. Roteiro — siga na ordem (cada passo só depende dos anteriores)", 9)
+    E.secao(ws, r, "Roteiro — siga na ordem (cada passo só depende dos anteriores)", 9)
     r0 = r + 1
     C27 = col(2027)
     bu = lambda k: ("Build Up", B[k])
@@ -1247,9 +1247,9 @@ def premissas_testadas(B: dict, V: dict) -> list:
     bu = "Build Up"
     ic = B.get("_ic", {})
     reg = [("Crédito do SFN × PIB (regressão, IC 95%)", [("Correlações", B["_cel"]["cred"])], ic["cred"],
-            f"±{ic['cred'] * 100:.1f}".replace(".", ",") + " p.p./ano", "🔴", "Correlações · bloco 1 e 4"),
+            f"±{ic['cred'] * 100:.1f}".replace(".", ",") + " p.p./ano", "🔴", "Correlações · Crédito × PIB e robustez"),
            ("Capital de giro × CDI (regressão, IC 95%)", [("Correlações", B["_cel"]["cgp"])], ic["cgp"],
-            f"±{ic['cgp'] * 100:.2f}".replace(".", ",") + " p.p.", "🟢", "Correlações · bloco 2 e 4")] if ic else []
+            f"±{ic['cgp'] * 100:.2f}".replace(".", ",") + " p.p.", "🟢", "Correlações · Capital de giro × CDI e robustez")] if ic else []
     return reg + [
         ("Prêmio de risco (Ke)", [("Valuation", f"C{V['erp']}")], 0.01, "±1 p.p.", "🔴", "Valuation · Custo de capital"),
         ("ROE de longo prazo", [("Valuation", f"C{V['roelp']}")], 0.02, "±2 p.p.", "🔴", "Valuation · ROE LP"),

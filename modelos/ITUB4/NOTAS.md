@@ -144,7 +144,7 @@ produtividade das despesas. Pendências: RWA/CET1 calibrados por fator (densidad
 - Sem emojis em nenhuma célula (viravam bolinhas no Excel): confiança por extenso; `estilo.sem_emoji` limpa a pasta inteira.
 
 ## Robustez estatística das regressões e estética (16/12/2026)
-- Correlações, bloco 4: cada regressão passa por testes simples (módulo `vellus/modelagem/estatistica.py`, só numpy):
+- Correlações, seção de robustez: cada regressão passa por testes simples (módulo `vellus/modelagem/estatistica.py`, só numpy):
   erro-padrão robusto (Newey-West) e IC 95%, regressão em variações (correlação espúria), sem a observação mais influente
   (distância de Cook), tirando um ponto por vez e 1ª × 2ª metade.
 - Resultado: capital de giro × CDI é robusta (usada); crédito SFN × PIB é frágil (elasticidade 1,8 em 2008–16 e 0,6 em

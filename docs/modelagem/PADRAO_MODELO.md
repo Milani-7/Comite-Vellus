@@ -45,7 +45,7 @@ Todo modelo gerado pelo Comitê Vellus segue este padrão. Mudanças pedidas pel
 - **Sem emojis no Excel** (🟢🟡🔴⚠️ viram bolinhas coloridas). Confiança da premissa por extenso na nota:
   "Confiança alta/média/baixa: …".
 - **Conferir a estética com print antes de entregar** (LibreOffice → PDF → PNG de cada aba): texto legível sobre o fundo
-  (faixa escura = letra branca), cabeçalhos sem corte, tabelas alinhadas. Nada de cinza com letra preta.
+  (faixa escura = letra branca), cabeçalhos sem corte, tabelas alinhadas. Nada de cinza com letra preta. Título de seção sem número ("3. Receita…" não; só "Receita…").
 - **Regressão que vira premissa passa por robustez** (`vellus/modelagem/estatistica.py`): IC 95% robusto (Newey-West),
   teste em variações, sem a observação mais influente e 1ª × 2ª metade; veredito na aba Correlações e o IC levado ao
   preço-alvo na Revisão. R² alto sozinho não prova nada.

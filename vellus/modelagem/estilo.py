@@ -18,10 +18,9 @@ FONTE = "Aptos Display"
 TITULO = "Aptos Display"
 AZUL, VERDE, VERMELHO, PRETO, BRANCO = "0000FF", "008000", "FF0000", "000000", "FFFFFF"
 AMARELO = "FFFFCC"
-CINZA = "AEAEAE"  # faixa de seção (tema lt2 −25%, como no modelo-exemplo do usuário)
 # Cores da EMPRESA modelada (cabeçalhos, seções, abas). Cada modelo chama usar_cores() com a identidade visual
 # da companhia; o padrão abaixo é neutro.
-COR = {"escuro": "1F2937", "claro": "6B7280"}
+COR = {"escuro": "1F2937", "claro": "6B7280", "secao": "1F2937"}
 NUM = "#,##0_);\\(#,##0\\);\\–_);\\–_)"
 NUM1 = "#,##0.0_);\\(#,##0.0\\);\\–_);\\–_)"
 NUM2 = "#,##0.00_);\\(#,##0.00\\);\\–_);\\–_)"
@@ -41,7 +40,7 @@ CORES_ABA = {"organizacao": "1F2937", "build": "6B7280", "valuation": "1F2937", 
 
 def usar_cores(escuro: str, claro: str, destaque: str | None = None) -> None:
     """Aplica a identidade visual da empresa: escuro = histórico/seções, claro = anos projetados."""
-    COR.update(escuro=escuro, claro=claro)
+    COR.update(escuro=escuro, claro=claro, secao=destaque or escuro)
     CORES_ABA.update(organizacao=escuro, texto=escuro, demonstracoes=escuro, valuation=destaque or claro,
                      build=claro)
 
@@ -79,11 +78,13 @@ def rotulo(ws: Worksheet, linha: int, texto: str, negrito: bool = False, italico
 
 
 def secao(ws: Worksheet, linha: int, titulo: str, ate_col: int = 17) -> None:
-    """Faixa cinza de seção com 'x' na coluna A (as linhas de baixo podem ser agrupadas com agrupar())."""
+    """Faixa de seção na cor de destaque da empresa, texto branco, com 'x' na coluna A
+    (as linhas de baixo podem ser agrupadas com agrupar())."""
     ws.cell(linha, 1, "x").font = fonte()
     for col in range(2, ate_col + 1):
-        ws.cell(linha, col).fill = PatternFill("solid", fgColor=CINZA)
-        ws.cell(linha, col).font = fonte(b=True)
+        ws.cell(linha, col).fill = PatternFill("solid", fgColor=COR["secao"])
+        ws.cell(linha, col).font = fonte(BRANCO, b=True)
+    ws.row_dimensions[linha].height = 18
     ws.cell(linha, 2, titulo)
 
 
@@ -193,8 +194,9 @@ def texto(ws: Worksheet, linha: int, s: str, negrito: bool = False, cor: str = P
 
 
 def pele(wb: Any, pular: tuple[str, ...] = ()) -> None:
-    """Uniformiza a pasta inteira no padrão do modelo-exemplo: fonte Aptos Display, faixas de seção cinza com 'x',
-    sem linhas de grade. Usado também nas abas que o usuário editou (só formato; valores e fórmulas intactos)."""
+    """Uniformiza a pasta inteira no padrão do modelo-exemplo: fonte Aptos Display, seções na cor de
+    destaque com 'x', sem linhas de grade. Usado também nas abas que o usuário editou (só formato; valores e
+    fórmulas intactos)."""
     escuro = COR["escuro"].upper()
     for ws in wb.worksheets:
         if ws.title in pular:
@@ -211,8 +213,8 @@ def pele(wb: Any, pular: tuple[str, ...] = ()) -> None:
                     f = c.font
                     c.font = Font(name=FONTE, size=f.sz, bold=f.b, italic=f.i, underline=f.u, color=f.color)
                 if secao_ and c.fill is not None and c.fill.fill_type == "solid":
-                    c.fill = PatternFill("solid", fgColor=CINZA)
-                    c.font = fonte(b=True)
+                    c.fill = PatternFill("solid", fgColor=COR["secao"])
+                    c.font = fonte(BRANCO, b=True)
 
 
 def copiar_aba(origem: Worksheet, wb: Workbook, posicao: int | None = None) -> Worksheet:

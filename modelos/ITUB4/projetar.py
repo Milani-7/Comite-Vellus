@@ -178,6 +178,11 @@ def aba_macro(wb, d: dict) -> dict:
     F = Folha(ws, E.CORES_ABA["build"], "Itaú Unibanco (ITUB4) — Premissas macro (Itaú BBA)",
               f"Números do Itaú BBA (Brazil long-term forecasts, aba Brasil), sem cenários. Depois de {BBA_ULTIMO} repete "
               f"{BBA_ULTIMO}. Para atualizar: cole os números novos do BBA nas linhas azuis.")
+    ws["B3"], ws["B2"] = ws["B2"].value, "Cenário macro usado no modelo"
+    ws["B3"].font = E.fonte("595959", i=True)
+    ws["B2"].font = E.fonte(b=True)
+    ws["B2"].alignment = E.Alignment(horizontal="right", indent=1)
+    ws["B4"] = "Indicador"
     ws["C2"] = "FONTE"
     ws["C2"].font = E.fonte(b=True)
     ws["C2"].border = E.Border(left=E.FINA, top=E.FINA, bottom=E.FINA)
@@ -199,8 +204,9 @@ def aba_macro(wb, d: dict) -> dict:
                 E.PCT, INPUT, INPUT, nota=f"{nota}; depois de {BBA_ULTIMO} repete {BBA_ULTIMO}", negrito=True)
     rn = F.r
     F.linha("pibn_nivel", "PIB nominal (R$ bilhões)", lambda a: bba["pibn_nivel"][a],
-            lambda a: bba["pibn_nivel"][a] if a <= BBA_ULTIMO else f"={prev(a)}{rn}*(1+{col(a)}{rn + 3})",
+            lambda a: bba["pibn_nivel"][a] if a <= BBA_ULTIMO else f"={prev(a)}{rn}*(1+{col(a)}{rn + 4})",
             E.NUM, INPUT, INPUT, nota=f"Itaú BBA, 'PIB nominal – Bilhões de reais'; depois de {BBA_ULTIMO} cresce como {BBA_ULTIMO}")
+    F.pula()
     F.secao("Derivados")
     F.pula()
     F.linha("pibn", "PIB nominal (crescimento)",
@@ -221,6 +227,23 @@ def aba_macro(wb, d: dict) -> dict:
 
 
 # ============================================================================================ Correlações
+def cab_tabela(ws, r: int, c0: int, textos: list, altura: float = 30) -> None:
+    """Cabeçalho de tabela: laranja da empresa, branco em negrito, quebra de linha e centralizado."""
+    for j, t in enumerate(textos):
+        c = ws.cell(r, c0 + j)
+        if t:
+            c.value = t
+        c.font = E.fonte(E.BRANCO, b=True, sz=10)
+        c.fill = E.PatternFill("solid", fgColor=E.COR["escuro"])
+        c.alignment = E.Alignment(wrap_text=True, horizontal="left" if j == 0 else "center", vertical="center")
+    ws.row_dimensions[r].height = altura
+
+
+def fecha_tabela(ws, r: int, c0: int, c1: int) -> None:
+    for col in range(c0, c1 + 1):
+        ws.cell(r, col).border = E.BAIXO
+
+
 def aba_correlacoes(wb, d: dict) -> None:
     ws = wb.create_sheet("Correlações")
     E.preparar(ws, E.CORES_ABA["build"], {"A": 3.7, "B": 44, "C": 13, "D": 13, "E": 13, "F": 13, "G": 13, "H": 13,
@@ -232,17 +255,13 @@ def aba_correlacoes(wb, d: dict) -> None:
     A = d["anual"]
     # ---- bloco 1: crédito do SFN × PIB nominal (anual)
     E.secao(ws, 5, "1. Crédito do sistema (SFN) × PIB nominal — anual 2008–2025", 10)
-    for j, t in enumerate(["Estatística", "Valor"]):
-        ws.cell(7, 2 + 2 * j if j else 2, t).font = E.fonte(b=True)
+    cab_tabela(ws, 7, 2, ["Crédito (a/a) = intercepto + elasticidade × PIB (a/a)", "", "Valor"], 20)
     anos = list(range(2008, 2026))
     r0 = 15
-    for j, t in enumerate(["Ano", "Crédito SFN (a/a)", "PIB nominal (a/a)"]):
-        c = ws.cell(r0 - 1, 2 + j, t)
-        c.font = E.fonte(E.BRANCO, b=True)
-        c.fill = E.PatternFill("solid", fgColor=E.COR["escuro"])
+    cab_tabela(ws, r0 - 1, 2, ["Ano", "Crédito SFN (a/a)", "PIB nominal (a/a)"])
     for i, a in enumerate(anos):
         r = r0 + i
-        ws.cell(r, 2, a).font = E.fonte()
+        ws.cell(r, 2, str(a)).font = E.fonte()
         E.celula(ws, f"C{r}", round(A["credito"][a] / A["credito"][a - 1] - 1, 5), INPUT, E.PCT)
         E.celula(ws, f"D{r}", round(A["pib_nom"][a] / A["pib_nom"][a - 1] - 1, 5), INPUT, E.PCT)
     rf = r0 + len(anos) - 1
@@ -251,6 +270,8 @@ def aba_correlacoes(wb, d: dict) -> None:
                             (10, "R²", f"=RSQ(C{r0}:C{rf},D{r0}:D{rf})", E.NUM2)]:
         E.rotulo(ws, r, nome)
         E.celula(ws, f"D{r}", f, FORMULA, fmt, True)
+    fecha_tabela(ws, 10, 2, 4)
+    fecha_tabela(ws, rf, 2, 4)
     E.nota(ws, 9, 10, "Leitura: cada 1 p.p. a mais de PIB nominal → ~1,2 p.p. a mais de crédito. Usado em Macro › Crédito do sistema.")
     E.nota(ws, 10, 10, "R² ≈ 0,5: o PIB explica metade; o resto é ciclo de crédito (2008–14 boom, 2016–17 crise). Fontes: SGS 20539 e 4382.")
     # ---- bloco 2: trimestral (RI aba NIM) × CDI × desemprego
@@ -261,10 +282,8 @@ def aba_correlacoes(wb, d: dict) -> None:
     stats = q0 + 2
     t0 = stats + 12
     cab = ["Trimestre", "CDI (a.a.)", "Desemprego", "Taxa cap. de giro", "Taxa sensível a spread", "Custo do crédito ÷ saldo"]
-    for j, t in enumerate(cab):
-        c = ws.cell(t0 - 1, 2 + j, t)
-        c.font = E.fonte(E.BRANCO, b=True)
-        c.fill = E.PatternFill("solid", fgColor=E.COR["escuro"])
+    cab_tabela(ws, t0 - 1, 2, cab, 44)
+    cab_tabela(ws, stats - 1, 2, ["Regressões trimestrais (y contra x)", "", "Valor"], 20)
     for i, t in enumerate(tris):
         r = t0 + i
         x = n[t]
@@ -275,6 +294,7 @@ def aba_correlacoes(wb, d: dict) -> None:
         E.celula(ws, f"F{r}", round(x["tx_sens"], 5), INPUT, E.PCT)
         E.celula(ws, f"G{r}", round(-x["cc"] * 4 / x["saldo_sens"], 5), INPUT, E.PCT)
     tf = t0 + len(tris) - 1
+    fecha_tabela(ws, tf, 2, 7)
     rng = lambda c: f"{c}{t0}:{c}{tf}"
     linhas = [
         ("Capital de giro: intercepto", f"=INTERCEPT({rng('E')},{rng('C')})", E.PCT, "cgp_a"),
@@ -301,6 +321,7 @@ def aba_correlacoes(wb, d: dict) -> None:
         E.rotulo(ws, r, nome)
         E.celula(ws, f"D{r}", f, FORMULA, fmt, True)
         E.nota(ws, r, 10, notas[i])
+    fecha_tabela(ws, stats + len(linhas) - 1, 2, 4)
     ws["J" + str(stats - 1)] = "Fonte: RI Itaú (aba NIM, planilhas 2016–2024 e 2024–2026), BCB/SGS 4391 e 24369"
     ws["J" + str(stats - 1)].font = E.fonte("595959", i=True, sz=10)
     # ---- bloco 3: elasticidade de serviços
@@ -314,9 +335,109 @@ def aba_correlacoes(wb, d: dict) -> None:
     E.celula(ws, f"D{s0 + 4}", f"=D{s0 + 2}/D{s0 + 3}", SOMA, E.NUM2)
     E.nota(ws, s0 + 4, 10, "Serviços crescem bem menos que a economia: Pix e contas digitais derrubam tarifas. "
            "→ usado em Build Up › Serviços = ano anterior × (1 + elasticidade × PIB nominal).")
+    rob = robustez_correlacoes(ws, s0 + 7, A, anos, n, cdi, des, tris)
     ws.sheet_properties.tabColor = E.CORES_ABA["build"]
     return {"cgp_a": f"Correlações!$D${stats}", "cgp_b": f"Correlações!$D${stats + 1}", "elas_serv": f"Correlações!$D${s0 + 4}",
-            "_fix": s0 + 3}
+            "_fix": s0 + 3, "_rob": rob, "_cel": {"cred": "D8", "cgp": f"D{stats}"}}
+
+
+def robustez_correlacoes(ws, r0: int, A: dict, anos: list, n: dict, cdi: dict, des: dict, tris: list) -> dict:
+    """Bloco 4: as regressões acima são confiáveis? (calculado em Python na geração do modelo)."""
+    from vellus.modelagem.estatistica import robustez
+
+    cred = [round(A["credito"][a] / A["credito"][a - 1] - 1, 5) for a in anos]
+    pibn = [round(A["pib_nom"][a] / A["pib_nom"][a - 1] - 1, 5) for a in anos]
+    xc = [round(cdi[t], 5) for t in tris]
+    xd = [round(des[t], 5) for t in tris]
+    cgp = [round(n[t]["tx_cgp"], 5) for t in tris]
+    sen = [round(n[t]["tx_sens"], 5) for t in tris]
+    cc = [round(-n[t]["cc"] * 4 / n[t]["saldo_sens"], 5) for t in tris]
+    regs = {
+        "cred": ("Crédito SFN × PIB nominal", robustez(cred, pibn, [str(a) for a in anos], em_nivel=False),
+                 "USADA em Macro › Crédito do sistema. O IC é largo e a elasticidade caiu de uma metade para a outra: "
+                 "por isso o impacto dela no preço-alvo está na aba Revisão."),
+        "cgp": ("Capital de giro × CDI", robustez(cgp, xc, tris),
+                "USADA em Build Up › Taxa do capital de giro. Passa em todos os testes: é por aqui que a Selic entra no lucro."),
+        "spr": ("Spread × CDI", robustez(sen, xc, tris),
+                "NÃO usada: o spread é projetado pelo mix de produtos. O teste confirma que o CDI não explica o spread."),
+        "cus": ("Custo do crédito × desemprego", robustez(cc, xd, tris),
+                "NÃO usada direto: o custo = perda estrutural do mix + choque de ciclo (premissa de sensibilidade no Build Up)."),
+    }
+    E.secao(ws, r0, "4. Dá para confiar nessas regressões? Testes de robustez (calculados na geração do modelo)", 10)
+    ws.cell(r0 + 1, 2, "Correlação alta engana: séries que só sobem juntas, um ano atípico ou erro autocorrelacionado "
+            "fazem a regressão parecer melhor do que é. Cada linha abaixo é um teste; a coluna J explica.").font = \
+        E.fonte("595959", i=True)
+    h = r0 + 3
+    cab_tabela(ws, h, 2, ["Teste"] + [v[0] for v in regs.values()], 44)
+    P3 = "0.000"
+    linhas = [
+        ("Inclinação (o número que vira premissa)", lambda r: r.base.b, E.NUM2,
+         "Quanto y muda para cada 1 de x. Ex.: 0,55 = taxa do capital de giro sobe 0,55 p.p. a cada 1 p.p. de CDI."),
+        ("IC 95% robusto: de", lambda r: r.base.ic()[0], E.NUM2,
+         "Faixa onde a inclinação verdadeira deve estar (95%). Usa erro-padrão de Newey-West, que não se ilude com"
+         " erros que se repetem trimestre a trimestre."),
+        ("IC 95% robusto: até", lambda r: r.base.ic()[1], E.NUM2, "Se a faixa cruza zero, não dá para afirmar nem o sinal."),
+        ("p-valor robusto", lambda r: r.base.p_hac, P3,
+         "Chance de achar uma inclinação assim só por acaso, se a relação fosse zero. Abaixo de 0,05 = confiável."),
+        ("R²", lambda r: r.base.r2, E.NUM2, "Quanto de y o x explica. Sozinho, engana: duas séries com tendência dão R² alto"
+         " sem ter nada a ver uma com a outra."),
+        ("Durbin-Watson", lambda r: r.base.dw, E.NUM2,
+         "≈ 2 = erros independentes. Perto de 0 = o erro de um trimestre se repete no seguinte, e o p-valor comum fica"
+         " otimista demais (por isso usamos o robusto)."),
+        ("Em variações: inclinação", lambda r: r.dif.b, E.NUM2,
+         "Refaz a regressão com a variação de y contra a variação de x. Se a relação some aqui, era só tendência em comum"
+         " (correlação espúria). Crédito × PIB já é em taxas de crescimento: o teste não se aplica."),
+        ("Em variações: p-valor", lambda r: r.dif.p_hac, P3, "Abaixo de 0,10 = a relação sobrevive em variações."),
+        ("Observação mais influente", lambda r: r.sem_rotulo, None,
+         "O ponto que mais puxa a reta (distância de Cook). Costuma ser um ano ou trimestre atípico (pandemia, choque)."),
+        ("Sem ela: inclinação", lambda r: r.sem.b, E.NUM2, "Se mudar muito ou perder significância, o resultado dependia de um ponto só."),
+        ("Sem ela: p-valor", lambda r: r.sem.p_hac, P3, ""),
+        ("Tirando 1 ponto por vez: menor inclinação", lambda r: r.loo_min, E.NUM2,
+         "Refaz a regressão tirando cada observação, uma de cada vez. Faixa estreita = resultado estável."),
+        ("Tirando 1 ponto por vez: maior inclinação", lambda r: r.loo_max, E.NUM2, ""),
+        ("1ª metade da amostra: inclinação", lambda r: r.metade1.b, E.NUM2,
+         "A relação de hoje é a mesma de antes? Compara a 1ª metade do período com a 2ª."),
+        ("2ª metade da amostra: inclinação", lambda r: r.metade2.b, E.NUM2, ""),
+        ("Diferença entre metades (desvios-padrão)", lambda r: r.z_metades, E.NUM2,
+         "Acima de 2 = a relação mudou de tamanho; a média do período inteiro pode não valer para frente."),
+    ]
+    r = h + 1
+    for nome, f, fmt, nt in linhas:
+        E.rotulo(ws, r, nome)
+        for j, (_n, rb, _u) in enumerate(regs.values()):
+            v = f(rb)
+            c = ws.cell(r, 3 + j, v if isinstance(v, str) else round(float(v), 4))
+            c.font = E.fonte(b=r == h + 1)
+            c.alignment = E.Alignment(horizontal="center")
+            if fmt:
+                c.number_format = fmt
+        if nt:
+            E.nota(ws, r, 10, nt)
+        if (r - h) % 2 == 0:  # linhas alternadas levemente sombreadas, para o olho seguir a linha
+            for col in range(2, 7):
+                ws.cell(r, col).fill = E.PatternFill("solid", fgColor="F2F2F2")
+        r += 1
+    fecha_tabela(ws, r - 1, 2, 6)
+    ws.cell(r, 2, "Períodos das metades: " + " | ".join(f"{nm}: {rb.rotulos[0]} vs {rb.rotulos[1]}"
+                                                     for nm, rb, _u in regs.values())).font = E.fonte("595959", i=True, sz=9)
+    r += 2
+    cab_tabela(ws, r, 2, ["Regressão", "Veredito", "", "", "", ""], 20)
+    ws.cell(r, 10, "Como o modelo usa").font = E.fonte(E.COR["escuro"], b=True)
+    r += 1
+    for nome, rb, uso in regs.values():
+        v = rb.veredito
+        cor, fundo = (("375623", "E2EFDA") if v == "Robusta" else ("9C0006", "FFC7CE") if v.startswith("Sem")
+                      else ("7F6000", "FFEB9C"))
+        ws.cell(r, 2, nome).font = E.fonte(b=True)
+        for col in range(3, 7):
+            ws.cell(r, col).fill = E.PatternFill("solid", fgColor=fundo)
+        ws.cell(r, 3, v).font = E.fonte(cor, b=True)
+        for col in range(2, 7):
+            ws.cell(r, col).border = E.Border(bottom=E.FIO)
+        E.nota(ws, r, 10, uso)
+        ws.row_dimensions[r].height = 18
+        r += 1
+    return {k: v[1] for k, v in regs.items()}
 
 
 # ============================================================================================ Build Up
@@ -953,7 +1074,7 @@ def aba_revisao(wb, M: dict, B: dict, FR: dict, V: dict, analise: dict | None) -
     """Uma aba só para revisar: (1) as premissas que mais mexem no preço-alvo, medidas recalculando a planilha;
     (2) o roteiro na ordem em que o modelo é calculado (cada passo só usa os anteriores), com checklist."""
     ws = wb.create_sheet("Revisão", 1)
-    E.preparar(ws, E.CORES_ABA["texto"], {"A": 1.7, "B": 5, "C": 16, "D": 30, "E": 52, "F": 62, "G": 16, "H": 12, "I": 45})
+    E.preparar(ws, E.CORES_ABA["texto"], {"A": 1.7, "B": 5, "C": 16, "D": 52, "E": 52, "F": 62, "G": 16, "H": 12, "I": 45})
     ws["B1"] = "Revisão do modelo — o que mais mexe no preço e o passo a passo"
     ws["B1"].font = E.fonte(b=True, sz=14)
     ws["B2"] = ("Comece pelas premissas do topo da tabela 1 (confiança baixa = mais incerta). Depois siga o roteiro 2: clique em 'Onde', "
@@ -1124,7 +1245,12 @@ def organizacao(wb) -> None:
 def premissas_testadas(B: dict, V: dict) -> list:
     anos = [col(a) for a in range(2027, ANO_FIM + 1)]
     bu = "Build Up"
-    return [
+    ic = B.get("_ic", {})
+    reg = [("Crédito do SFN × PIB (regressão, IC 95%)", [("Correlações", B["_cel"]["cred"])], ic["cred"],
+            f"±{ic['cred'] * 100:.1f}".replace(".", ",") + " p.p./ano", "🔴", "Correlações · bloco 1 e 4"),
+           ("Capital de giro × CDI (regressão, IC 95%)", [("Correlações", B["_cel"]["cgp"])], ic["cgp"],
+            f"±{ic['cgp'] * 100:.2f}".replace(".", ",") + " p.p.", "🟢", "Correlações · bloco 2 e 4")] if ic else []
+    return reg + [
         ("Prêmio de risco (Ke)", [("Valuation", f"C{V['erp']}")], 0.01, "±1 p.p.", "🔴", "Valuation · Custo de capital"),
         ("ROE de longo prazo", [("Valuation", f"C{V['roelp']}")], 0.02, "±2 p.p.", "🔴", "Valuation · ROE LP"),
         ("Ajuste de spread (todos os anos)", [(bu, f"{c}{B['tx_aj']}") for c in anos], 0.002, "±20 bps", "🔴",
@@ -1167,6 +1293,11 @@ def analisar(caminho: Path, B: dict, V: dict) -> dict:
     for _ in range(80):
         mid = (lo + hi) / 2
         lo, hi = (mid, hi) if justo(mid) > preco else (lo, mid)
+    # incerteza das regressões no ponto em que o modelo as usa (média 2027–fim do PIB nominal e do CDI projetados)
+    mc, M = base_wb["Macro"], B["_macro"]
+    x0 = lambda k: sum(float(mc[f"{c}{M[k]}"].value) for c in cols) / len(cols)
+    B["_ic"] = {"cred": B["_rob"]["cred"].base.meia_ic_previsao(x0("pibn")),
+                "cgp": B["_rob"]["cgp"].base.meia_ic_previsao(x0("cdi"))}
     testes = []
     for nome, cel, d, rot, conf, onde in premissas_testadas(B, V):
         mais, menos = perturbar(caminho, cel, d, alvo), perturbar(caminho, cel, -d, alvo)
@@ -1189,7 +1320,9 @@ def montar(base: Path, d: dict, mercado: dict, saida: Path, analise: dict | None
     fix = CR.pop("_fix")
     wc = wb["Correlações"]
     wc[f"D{fix}"] = wc[f"D{fix}"].value.replace("{pibn}", str(M["pibn"]))
+    rob, cel = CR.pop("_rob"), CR.pop("_cel")
     B = aba_build(wb, d, M, CR)
+    B["_rob"], B["_cel"], B["_macro"] = rob, cel, M
     FR = aba_fsm(wb, B)
     for row in wb["Build Up"].iter_rows():
         for c in row:

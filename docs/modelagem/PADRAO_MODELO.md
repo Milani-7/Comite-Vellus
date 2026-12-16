@@ -44,6 +44,11 @@ Todo modelo gerado pelo Comitê Vellus segue este padrão. Mudanças pedidas pel
   redundante). Na `Summary`, "Ke implícito" fica logo abaixo de "Ke (CAPM)".
 - **Sem emojis no Excel** (🟢🟡🔴⚠️ viram bolinhas coloridas). Confiança da premissa por extenso na nota:
   "Confiança alta/média/baixa: …".
+- **Conferir a estética com print antes de entregar** (LibreOffice → PDF → PNG de cada aba): texto legível sobre o fundo
+  (faixa escura = letra branca), cabeçalhos sem corte, tabelas alinhadas. Nada de cinza com letra preta.
+- **Regressão que vira premissa passa por robustez** (`vellus/modelagem/estatistica.py`): IC 95% robusto (Newey-West),
+  teste em variações, sem a observação mais influente e 1ª × 2ª metade; veredito na aba Correlações e o IC levado ao
+  preço-alvo na Revisão. R² alto sozinho não prova nada.
 - **Macro = Itaú BBA, sem contestar e sem cenários** (o mercado inteiro usa). Cenário macro só se o BBA publicar
   cenários. Os números do BBA entram direto na aba `Macro` (inputs azuis); anos depois do último do BBA repetem o último.
 - **Horizonte explícito conforme a maturidade**: empresa madura (ex.: Itaú) ~5 anos, até o retorno estabilizar e a
@@ -76,7 +81,7 @@ Todo modelo gerado pelo Comitê Vellus segue este padrão. Mudanças pedidas pel
 
 ## 3. Cabeçalhos e seções
 - Linha 3 = anos. Histórico: cor escura da empresa, texto branco negrito. Projeção: tom claro da empresa (formato `General"e"` → 2026e).
-- Coluna A estreita com `x` marcando início de bloco; seção = faixa **cinza** (tema lt2 −25%, `AEAEAE`) com título em negrito preto, e as linhas da seção **agrupadas** (+/−) para recolher.
+- Coluna A estreita com `x` marcando início de bloco; seção = faixa na **cor de destaque da empresa** (no Itaú, azul-marinho) com título **branco em negrito** (nunca faixa cinza com letra preta: fica ilegível), e as linhas da seção **agrupadas** (+/−) para recolher.
 - Cada bloco termina com uma **linha grossa** embaixo da última linha (separa os blocos da DRE).
 - Premissa: fonte azul, fundo `FFFFCC`, **caixinha de fio fino** (hair) nos quatro lados.
 - Valuation e Summary em **caixas**: título centralizado na faixa escura da empresa, contorno fino, linhas de total em negrito entre fios; sensibilidades em caixa com o caso-base em amarelo. Nada de tabela solta na grade.

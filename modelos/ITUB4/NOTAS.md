@@ -142,3 +142,14 @@ produtividade das despesas. Pendências: RWA/CET1 calibrados por fator (densidad
 - Abas: BBA entrou na Macro (números do BBA como inputs azuis); Como ler + Information + O que revisar + Roteiro viraram `Organization` (legenda + mapa + avisos) e `Revisão` (premissas por impacto + roteiro com checklist). 15 → 11 abas.
 - (16/12, revisão do usuário) Ke implícito = uma célula só (`Valuation!C47`, nome `Ke.Impl`, na caixa de checagens), sem "preço com Ke implícito", "diferença" nem "prêmio implícito" (redundante; o modelo da T&F não tem). Recalcular com a macro `Ke_Seek` (`docs/modelagem/macros/Ke_Seek.bas`, instalada na Pasta Pessoal de Macros; o modelo fica .xlsx).
 - Sem emojis em nenhuma célula (viravam bolinhas no Excel): confiança por extenso; `estilo.sem_emoji` limpa a pasta inteira.
+
+## Robustez estatística das regressões e estética (16/12/2026)
+- Correlações, bloco 4: cada regressão passa por testes simples (módulo `vellus/modelagem/estatistica.py`, só numpy):
+  erro-padrão robusto (Newey-West) e IC 95%, regressão em variações (correlação espúria), sem a observação mais influente
+  (distância de Cook), tirando um ponto por vez e 1ª × 2ª metade.
+- Resultado: capital de giro × CDI é robusta (usada); crédito SFN × PIB é frágil (elasticidade 1,8 em 2008–16 e 0,6 em
+  2017–25; IC 0,19 a 2,30); spread × CDI e custo × desemprego não têm relação confiável e o modelo já não as usa.
+- A incerteza das duas regressões usadas entra na Revisão (impacto no preço-alvo): crédito do SFN ±5 p.p./ano →
+  ±R$ 1,72; capital de giro ±0,44 p.p. → ±R$ 0,45. O IC é o da reta no ponto em que o modelo a usa (média 2027–30).
+- Estética: faixas de seção agora azul-marinho com letra branca (nada de cinza com preto); tabelas com cabeçalho laranja.
+  Conferir com print antes de entregar.

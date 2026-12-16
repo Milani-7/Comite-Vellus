@@ -46,9 +46,9 @@ Todo modelo gerado pelo Comitê Vellus segue este padrão. Mudanças pedidas pel
   "Confiança alta/média/baixa: …".
 - **Conferir a estética com print antes de entregar** (LibreOffice → PDF → PNG de cada aba): texto legível sobre o fundo
   (faixa escura = letra branca), cabeçalhos sem corte, tabelas alinhadas. Nada de cinza com letra preta. Título de seção sem número ("3. Receita…" não; só "Receita…").
-- **Regressão que vira premissa passa por robustez** (`vellus/modelagem/estatistica.py`): IC 95% robusto (Newey-West),
-  teste em variações, sem a observação mais influente e 1ª × 2ª metade; veredito na aba Correlações e o IC levado ao
-  preço-alvo na Revisão. R² alto sozinho não prova nada.
+- **Correlações simples e legíveis**: para cada relação, só r (CORREL), R², p-valor, n e conclusão
+  ("Significativa" se p < 0,05), tudo em fórmula viva. Nada de intercepto/inclinação à mostra nem bateria de testes:
+  a projeção usa PREVISÃO (FORECAST) direto sobre os dados. Só vira premissa a correlação significativa.
 - **Macro = Itaú BBA, sem contestar e sem cenários** (o mercado inteiro usa). Cenário macro só se o BBA publicar
   cenários. Os números do BBA entram direto na aba `Macro` (inputs azuis); anos depois do último do BBA repetem o último.
 - **Horizonte explícito conforme a maturidade**: empresa madura (ex.: Itaú) ~5 anos, até o retorno estabilizar e a

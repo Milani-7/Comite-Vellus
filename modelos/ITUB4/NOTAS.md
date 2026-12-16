@@ -153,3 +153,11 @@ produtividade das despesas. Pendências: RWA/CET1 calibrados por fator (densidad
   ±R$ 1,72; capital de giro ±0,44 p.p. → ±R$ 0,45. O IC é o da reta no ponto em que o modelo a usa (média 2027–30).
 - Estética: faixas de seção no laranja do modelo com letra branca (nada de cinza com preto); tabelas com cabeçalho laranja.
   Conferir com print antes de entregar.
+
+## Arquivo do usuário é a versão mestre (16/12/2026)
+- O usuário editou o modelo à mão (ordem das abas, títulos, aba VERIFICAR, Summary nova). Daqui em diante, mudanças
+  são feitas **no arquivo dele**, nunca regerando do zero com `projetar.py` (que apagaria as edições). Pendência:
+  trazer o gerador para o formato do arquivo dele, se ele quiser regerar no futuro.
+- Correlações simplificada a pedido dele: só r, R², p-valor, n e conclusão. Macro (crédito do sistema) e Build Up
+  (capital de giro) usam PREVISÃO/FORECAST sobre os dados — mesmo número de antes, sem intercepto à mostra.
+  O bloco de robustez (Newey-West etc.) saiu; o módulo `vellus/modelagem/estatistica.py` continua no repositório.

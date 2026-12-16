@@ -124,3 +124,9 @@ produtividade das despesas. Pendências: RWA/CET1 calibrados por fator (densidad
 - Efeito: preço-alvo caiu de R$ 37,0 para **R$ 32,4** (Upside 38,8 / Downside 24,9). Motivos: desemprego do BBA sobe a 7,3%
   em 2029 e fica lá para sempre (custo do risco ~3,1% na perpetuidade, ROE LP 19,6%); IPCA LP 4,0% sobe o Ke para 15,3%.
 - Aba `Roteiro`: 26 passos de revisão na ordem do cálculo, com link, valor de 2027e ao vivo e colunas para o usuário marcar.
+
+## Horizonte explícito: 2026–2030 (decisão do usuário, 16/12/2026)
+- O Itaú é maduro: o ROE estabiliza em ~20% em 2029–30 e a macro do BBA acaba em 2029 (depois repete). Projetar até 2035 só repetia o mesmo ano.
+- Projeção explícita até 2030 (`ANO_FIM` em `projetar.py`), perpetuidade a partir de 2031 com ROE de 2030 e g = (1 + IPCA) × (1 + PIB) − 1.
+- Verificação contra a versão de 10 anos (preço-alvo, R$): Base 32,37 → 31,77; Upside 38,83 → 37,01; Downside 24,86 → 25,51. Ke implícito 12,9% → 12,7%.
+- A diferença vinha de 2031–35 com PL/carteira crescendo ~7,5% a.a. (crédito 1,25 × PIB nominal) contra g de 5,3% da perpetuidade, ou seja, crédito/PIB subindo sem parar. Cortar remove essa premissa otimista; a conclusão (alvo abaixo da cotação em todos os cenários) não muda.

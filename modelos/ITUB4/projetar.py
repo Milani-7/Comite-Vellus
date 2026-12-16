@@ -1,5 +1,5 @@
 # ruff: noqa: E501, E731
-"""ITUB4 — fase 2: projeção 2026–2035 e valuation (lucro residual), sobre o modelo histórico revisado pelo usuário.
+"""ITUB4 — fase 2: projeção 2026–2030 e valuation (lucro residual), sobre o modelo histórico revisado pelo usuário.
 
 Uso:
     uv run python modelos/ITUB4/projetar.py <modelo_base.xlsx> <ri_antiga.xlsx> <ri_nova.xlsx> <pasta_macro> <pasta_saida> <bba.xlsx>
@@ -37,17 +37,20 @@ from vellus.modelagem import estilo as E  # noqa: E402
 
 FORMULA, SOMA, INPUT, PREMISSA, CHECK, LINK, PCT_LINHA = E.FORMULA, E.SOMA, E.INPUT, E.PREMISSA, E.CHECK, E.LINK, E.PCT_LINHA
 ANOS_H = list(range(2021, 2026))
-ANOS_P = list(range(2026, 2036))
+ANO_FIM = 2030  # último ano explícito: o Itaú é maduro e o ROE estabiliza em ~2030 (ver NOTAS.md)
+ANOS_P = list(range(2026, ANO_FIM + 1))
 ANOS = ANOS_H + ANOS_P
-C = {a: L(3 + a - 2021) for a in ANOS}          # 2021 = C … 2035 = Q
-NOTA = 19                                       # coluna S
+C = {a: L(3 + a - 2021) for a in ANOS}          # 2021 = C … 2030 = L
+NC = 3 + ANO_FIM - 2021                         # índice da última coluna de ano
+UC = L(NC)                                      # letra da última coluna de ano
+NOTA = NC + 2                                   # coluna da nota (uma coluna estreita de folga antes)
 PASTA = Path(__file__).resolve().parent
 H, OP = "Histórico", "Dados operacionais"
 HR = {"mcli": 7, "mmerc": 10, "serv": 15, "seg": 18, "pb": 24, "cc": 38, "sin": 42, "dnj": 45, "trib": 49,
       "com": 52, "ebt": 58, "ir": 62, "part": 65, "min": 68, "ll": 70, "pl": 93, "ativo": 83}
 OR = {"cartao": 7, "pessoal": 9, "consig": 11, "veic": 13, "imob": 15, "mpme": 20, "grandes": 22, "latam": 27,
       "total": 29, "colab": 100, "div": 137, "acoes": 140, "basileia": 135, "npl": 44}
-PRODUTOS = [  # chave, nome, índice de spread, perda esperada estrutural, diferencial 2027…2035 vs SFN, nota
+PRODUTOS = [  # chave, nome, índice de spread, perda esperada estrutural, diferencial 2027…2030 vs SFN, nota
     ("cartao", "Cartão de crédito", 2.2, 0.050, [-0.01, -0.01, 0, 0, 0, 0, 0, 0, 0],
      "Call 3T26: cresce só em média/alta renda (+16%); total +7,9% a/a. Após 2028 acompanha o mercado."),
     ("pessoal", "Crédito pessoal", 2.6, 0.065, [-0.04, -0.03, -0.02, -0.01, 0, 0, 0, 0, 0],
@@ -81,7 +84,7 @@ class Folha:
         self.ws, self.R, self.r = ws, {}, 6
         self.grupo: int | None = None
         self.ult: int | None = None
-        E.preparar(ws, cor, {"A": 1.7, "B": 52, **{L(c): 11.5 for c in range(3, 18)}, "R": 2, "S": 100}, "C5")
+        E.preparar(ws, cor, {"A": 1.7, "B": 52, **{L(c): 11.5 for c in range(3, NC + 1)}, L(NC + 1): 2, L(NOTA): 100}, "C5")
         ws["B1"] = titulo
         ws["B1"].font = E.fonte(b=True, sz=14)
         ws["B2"] = sub
@@ -98,7 +101,7 @@ class Folha:
     def fim(self) -> None:
         """Fecha a seção aberta: linha grossa sob a última linha com conteúdo e agrupamento (+/−) das linhas."""
         if self.ult and self.grupo and self.ult >= self.grupo:
-            E.fecha_bloco(self.ws, self.ult, 2, 17)
+            E.fecha_bloco(self.ws, self.ult, 2, NC)
             E.agrupar(self.ws, self.grupo, self.ult)
         self.grupo = self.ult = None
 
@@ -138,7 +141,7 @@ class Folha:
         return self.linha(k + "_pct", rot, f, f, E.PCT, FORMULA, PCT_LINHA, recuo=1)
 
     def premissas(self, k: str, nome: str, hist, vals: list, fmt=E.PCT, nota="", de: int = 2026) -> int:
-        anos = list(range(de, 2036))
+        anos = list(range(de, ANO_FIM + 1))
         return self.linha(k, nome, hist, lambda a: vals[anos.index(a)] if a in anos else None, fmt, FORMULA,
                           PREMISSA, nota, recuo=1)
 
@@ -378,7 +381,7 @@ def aba_correlacoes(wb, d: dict) -> None:
 def aba_build(wb, d: dict, M: dict, CR: dict) -> dict:
     ws = wb.create_sheet("Build Up")
     F = Folha(ws, E.CORES_ABA["build"], "Itaú Unibanco (ITUB4) — Build Up (motores da projeção)",
-              "Azul com fundo amarelo = premissa (mude aqui). Cada premissa tem a lógica na coluna S.")
+              "Azul com fundo amarelo = premissa (mude aqui). Cada premissa tem a lógica na coluna de nota, à direita dos anos.")
     mac = lambda k, a: f"Macro!{col(a)}${M[k]}"
     nim = d["nim"]
 
@@ -684,7 +687,7 @@ def aba_fsm(wb, B: dict) -> dict:
             nota="Real: 12,3% dez/25, 12,7% set/26 (antes do dividendo adicional anual)")
     F.linha("cet1_chk", "Check: CET1 acima do apetite de 11,5%", None,
             lambda a: f'=IF({col(a)}{F.R["cet1"]}>=0.115-0.0001,"Ok","Error")', None, tp=CHECK)
-    E.checks_condicionais(ws, f"H{F.R['cet1_chk']}:Q{F.R['cet1_chk']}")
+    E.checks_condicionais(ws, f"H{F.R['cet1_chk']}:{UC}{F.R['cet1_chk']}")
     F.pula()
     F.secao("Retorno e dados por ação")
     F.pula()
@@ -761,9 +764,9 @@ def _tabela_sens(ws, r0: int, c0: int, titulo: str, eixo: str, eixo_vals: list[s
 def aba_valuation(wb, FR: dict, preco: float, data_preco: str, ntnb: tuple, beta: float) -> dict:
     ws = wb.create_sheet("Valuation")
     F = Folha(ws, E.CORES_ABA["valuation"], "Itaú Unibanco (ITUB4) — Valuation por lucro residual",
-              "Valor = PL de 2026 + valor presente do lucro acima do custo de capital (2027–2035) + perpetuidade.")
+              f"Valor = PL de 2026 + valor presente do lucro acima do custo de capital (2027–{ANO_FIM}) + perpetuidade.")
     V = F.R
-    PJ = range(2027, 2036)
+    PJ = range(2027, ANO_FIM + 1)
     F.secao("Lucro residual (o que o banco ganha acima do custo do capital)")
     F.pula()
     V["pli"] = F.linha("pli", "PL no início do ano", None, lambda a: f"=FSM!{col(a)}{FR['pl_ini']}", tp=LINK, anos_p=PJ)
@@ -784,7 +787,7 @@ def aba_valuation(wb, FR: dict, preco: float, data_preco: str, ntnb: tuple, beta
     ws.cell(r0, 1, "x")
     cap = E.caixa(ws, r0, 2, "Custo de capital (CAPM)", [
         ("ntnb", "NTN-B 2035 (juro real)", ntnb[0], INPUT, E.PCT, False),
-        ("ipca", "(×) Inflação de longo prazo", "=Macro!Q{ipca}", LINK, E.PCT, False),
+        ("ipca", "(×) Inflação de longo prazo", f"=Macro!{UC}{{ipca}}", LINK, E.PCT, False),
         ("rf", "(=) Taxa livre de risco nominal", None, FORMULA, E.PCT, False),
         ("beta_m", "Beta medido (2 anos, semanal)", round(beta, 2), INPUT, E.NUM2, False),
         ("beta", "Beta ajustado (Blume)", None, PREMISSA, E.NUM2, False),
@@ -796,7 +799,7 @@ def aba_valuation(wb, FR: dict, preco: float, data_preco: str, ntnb: tuple, beta
     E.celula(ws, f"C{V['rf']}", f"=(1+C{V['ntnb']})*(1+C{V['ipca']})-1", FORMULA, E.PCT)
     E.celula(ws, f"C{V['beta']}", f"=2/3*C{V['beta_m']}+1/3", PREMISSA, E.NUM2)
     E.celula(ws, f"C{V['ke']}", f"=C{V['rf']}+C{V['beta']}*C{V['erp']}", SOMA, E.PCT, True)
-    for k, t in [("ntnb", f"🟢 Tesouro Direto, taxa de compra de {ntnb[1]}"), ("ipca", "Macro, 2035 (cenário em uso)"),
+    for k, t in [("ntnb", f"🟢 Tesouro Direto, taxa de compra de {ntnb[1]}"), ("ipca", f"Macro, {ANO_FIM} (cenário em uso)"),
                  ("beta_m", "🟢 Cotações da B3 no armazém, contra o Ibovespa"),
                  ("beta", "🟡 Ajuste de Blume: 2/3 × medido + 1/3 × 1 (betas tendem a voltar para 1)"),
                  ("erp", "🔴 A NTN-B já embute o risco-Brasil: prêmio de 3% (faixa usual 3–5%). Mesmo critério do BPAC11"),
@@ -807,10 +810,10 @@ def aba_valuation(wb, FR: dict, preco: float, data_preco: str, ntnb: tuple, beta
     r1 = V["ke_itau"] + 3
     ws.cell(r1, 1, "x")
     val = E.caixa(ws, r1, 2, "Lucro residual → preço-alvo", [
-        ("g", "Crescimento na perpetuidade (g)", "=(1+Macro!Q{ipca})*(1+Macro!Q{pib})-1", LINK, E.PCT, False),
-        ("roelp", "ROE de longo prazo", f"=FSM!Q{FR['roe']}", PREMISSA, E.PCT, False),
+        ("g", "Crescimento na perpetuidade (g)", f"=(1+Macro!{UC}{{ipca}})*(1+Macro!{UC}{{pib}})-1", LINK, E.PCT, False),
+        ("roelp", "ROE de longo prazo", f"=FSM!{UC}{FR['roe']}", PREMISSA, E.PCT, False),
         ("pl26", "PL em 31/12/2026e", f"=FSM!H{FR['pl']}", LINK, E.NUM, False),
-        ("svp", "(+) VP lucros residuais 2027–35", None, FORMULA, E.NUM, False),
+        ("svp", f"(+) VP lucros residuais 2027–{ANO_FIM % 100}", None, FORMULA, E.NUM, False),
         ("tv", "(+) VP da perpetuidade", None, FORMULA, E.NUM, False),
         ("eq", "(=) Valor do equity", None, SOMA, E.NUM, True),
         ("un", "Ações (milhões)", f"=FSM!H{FR['acoes']}", LINK, E.NUM1, False),
@@ -820,15 +823,15 @@ def aba_valuation(wb, FR: dict, preco: float, data_preco: str, ntnb: tuple, beta
         ("up", "Upside", "=T.Price/C.Price-1", FORMULA, E.PCT, True),
     ])
     V.update(val)
-    E.celula(ws, f"C{V['svp']}", f"=SUM(I{V['vp']}:Q{V['vp']})", FORMULA, E.NUM)
-    E.celula(ws, f"C{V['tv']}", f"=FSM!Q{FR['pl']}*(C{V['roelp']}-Ke)/(Ke-C{V['g']})/(1+Ke)^Q{V['per']}", FORMULA, E.NUM)
+    E.celula(ws, f"C{V['svp']}", f"=SUM(I{V['vp']}:{UC}{V['vp']})", FORMULA, E.NUM)
+    E.celula(ws, f"C{V['tv']}", f"=FSM!{UC}{FR['pl']}*(C{V['roelp']}-Ke)/(Ke-C{V['g']})/(1+Ke)^{UC}{V['per']}", FORMULA, E.NUM)
     E.celula(ws, f"C{V['eq']}", f"=SUM(C{V['pl26']}:C{V['tv']})", SOMA, E.NUM, True)
     E.celula(ws, f"C{V['justo']}", f"=C{V['eq']}/C{V['un']}", SOMA, E.NUM2)
     E.celula(ws, f"C{V['alvo']}", f"=C{V['justo']}*(1+Ke)-FSM!I{FR['dpa']}", SOMA, E.NUM2, True)
-    for k, t in [("g", "(1 + IPCA LP) × (1 + PIB LP) − 1: o lucro residual cresce com a economia nominal depois de 2035"),
-                 ("roelp", "🔴 Padrão = ROE projetado de 2035 (sai dos motores). Pode digitar um número. Crédito rende ~15% e "
+    for k, t in [("g", f"(1 + IPCA LP) × (1 + PIB LP) − 1: o lucro residual cresce com a economia nominal depois de {ANO_FIM}"),
+                 ("roelp", f"🔴 Padrão = ROE projetado de {ANO_FIM} (sai dos motores). Pode digitar um número. Crédito rende ~15% e "
                            "serviços/seguros ~48% (call 3T26)"),
-                 ("tv", "Lucro residual de 2036 = PL 2035 × (ROE LP − Ke), crescendo a g para sempre"),
+                 ("tv", f"Lucro residual de {ANO_FIM + 1} = PL {ANO_FIM} × (ROE LP − Ke), crescendo a g para sempre"),
                  ("alvo", "Preço justo corrigido pelo Ke por um ano, menos os dividendos pagos em 2027"),
                  ("preco", "🟢 B3, último fechamento no armazém do Comitê")]:
         _comentar(ws, f"C{V[k]}", t)
@@ -849,19 +852,19 @@ def aba_valuation(wb, FR: dict, preco: float, data_preco: str, ntnb: tuple, beta
 
     # ---- lado direito: sensibilidades e múltiplos
     def rim(ref_ke: str, ref_g: str, ref_roe: str) -> str:
-        return (f"=($C${V['pl26']}+SUMPRODUCT(($I${V['ll']}:$Q${V['ll']}-{ref_ke}*$I${V['pli']}:$Q${V['pli']})"
-                f"/(1+{ref_ke})^$I${V['per']}:$Q${V['per']})+FSM!$Q${FR['pl']}*({ref_roe}-{ref_ke})/({ref_ke}-{ref_g})"
-                f"/(1+{ref_ke})^$Q${V['per']})/$C${V['un']}")
+        return (f"=($C${V['pl26']}+SUMPRODUCT(($I${V['ll']}:${UC}${V['ll']}-{ref_ke}*$I${V['pli']}:${UC}${V['pli']})"
+                f"/(1+{ref_ke})^$I${V['per']}:${UC}${V['per']})+FSM!${UC}${FR['pl']}*({ref_roe}-{ref_ke})/({ref_ke}-{ref_g})"
+                f"/(1+{ref_ke})^${UC}${V['per']})/$C${V['un']}")
 
     kes = [f"=Ke+({d})" for d in (-0.02, -0.01, 0, 0.01, 0.02)]
     fim_s1 = _tabela_sens(ws, r0, 6, "Sensibilidade — preço justo (R$): Ke × g", "g",
                           [f"=$C${V['g']}+({d})" for d in (-0.01, -0.005, 0, 0.005, 0.01)], kes,
                           lambda k, e: rim(k, e, f"$C${V['roelp']}"))
-    _tabela_sens(ws, fim_s1 + 2, 6, "Sensibilidade — preço justo (R$): Ke × ROE de longo prazo", "ROE LP",
+    fim_s2 = _tabela_sens(ws, fim_s1 + 2, 6, "Sensibilidade — preço justo (R$): Ke × ROE de longo prazo", "ROE LP",
                  [f"=$C${V['roelp']}+({d})" for d in (-0.04, -0.02, 0, 0.02, 0.04)], kes,
                  lambda k, e: rim(k, f"$C${V['g']}", e))
-    # múltiplos (preço atual) em caixa
-    m0, c0 = r0, 13
+    # múltiplos (preço atual) em caixa, abaixo das sensibilidades
+    m0, c0 = fim_s2 + 2, 6
     cab = ["Múltiplos", "2026e", "2027e", "2028e"]
     for j, t in enumerate(cab):
         c = ws.cell(m0, c0 + j, t)
@@ -926,7 +929,7 @@ def aba_summary(wb, FR: dict, V: dict, B: dict, hoje: str) -> None:
     r += 7
     E.caixa(ws, r, 2, "Valuation (R$ mi)", [
         ("pl26", "PL 2026e", f"=Valuation!C{V['pl26']}", LINK, E.NUM, False),
-        ("svp", "(+) VP lucro residual 2027–35", f"=Valuation!C{V['svp']}", LINK, E.NUM, False),
+        ("svp", f"(+) VP lucro residual 2027–{ANO_FIM % 100}", f"=Valuation!C{V['svp']}", LINK, E.NUM, False),
         ("tv", "(+) VP perpetuidade", f"=Valuation!C{V['tv']}", LINK, E.NUM, False),
         ("eq", "(=) Valor do equity", f"=Valuation!C{V['eq']}", LINK, E.NUM, True),
     ])
@@ -1041,7 +1044,7 @@ def aba_roteiro(wb, M: dict, B: dict, FR: dict, V: dict) -> None:
         ("Valuation", ("Valuation", V["ke"]), "Ke = (1 + NTN-B) × (1 + IPCA LP) − 1 + beta × prêmio.",
          "Comparar com o custo de capital do próprio Itaú (15,25%). Prêmio de 3% é a premissa 🔴.", f"=Valuation!C{V['ke']}", E.PCT),
         ("Valuation", ("Valuation", V["roelp"]), "Perpetuidade: ROE de longo prazo e g (IPCA e PIB do BBA de 2029).",
-         "O ROE LP = ROE de 2035 do modelo; pode digitar outro. g = (1 + IPCA) × (1 + PIB) − 1.",
+         f"O ROE LP = ROE de {ANO_FIM} do modelo; pode digitar outro. g = (1 + IPCA) × (1 + PIB) − 1.",
          f"=Valuation!C{V['roelp']}", E.PCT),
         ("Valuation", ("Valuation", V["alvo"]), "Preço-alvo = preço justo × (1 + Ke) − dividendo de 2027.",
          "Perpetuidade pesa quanto do valor? Ver as tabelas de sensibilidade ao lado.", f"=Valuation!C{V['alvo']}", E.NUM2),
@@ -1102,14 +1105,14 @@ def textos(wb) -> None:
         "serviços = PIB nominal × elasticidade; despesas = IPCA + volume − produtividade; dividendos = excesso sobre CET1 12%.",
         "• FSM: DRE, PL, CET1, ROE, LPA e DPA, histórico e projeção, com checks.",
         "• Valuation: lucro residual com Ke pelo CAPM, sensibilidades Ke × g e Ke × ROE.",
-        "• Só mexa nas células azuis com fundo amarelo. A coluna S diz a lógica e a confiança (🟢 🟡 🔴).",
+        "• Só mexa nas células azuis com fundo amarelo. A coluna de nota (à direita dos anos) diz a lógica e a confiança (🟢 🟡 🔴).",
     ]:
         r = E.texto(ws, r, s)
 
 
 # ============================================================================================ análise
 def premissas_testadas(B: dict, V: dict) -> list:
-    anos = [col(a) for a in range(2027, 2036)]
+    anos = [col(a) for a in range(2027, ANO_FIM + 1)]
     bu = "Build Up"
     return [
         ("Prêmio de risco (Ke)", [("Valuation", f"C{V['erp']}")], 0.01, "±1 p.p.", "🔴", "Valuation · Custo de capital"),
@@ -1139,16 +1142,16 @@ def analisar(caminho: Path, B: dict, V: dict) -> dict:
     alvo = lambda wb: float(wb["Valuation"][f"C{V['alvo']}"].value)
     base_wb = recalcular(caminho)
     v = base_wb["Valuation"]
-    cols = [col(a) for a in range(2027, 2036)]
+    cols = [col(a) for a in range(2027, ANO_FIM + 1)]
     ll = [float(v[f"{c}{V['ll']}"].value) for c in cols]
     pli = [float(v[f"{c}{V['pli']}"].value) for c in cols]
     pl26, un = float(v[f"C{V['pl26']}"].value), float(v[f"C{V['un']}"].value)
-    pl35 = float(base_wb["FSM"]["Q" + str(B["_fsm_pl"])].value)
+    pl35 = float(base_wb["FSM"][UC + str(B["_fsm_pl"])].value)
     roe, g, preco = float(v[f"C{V['roelp']}"].value), float(v[f"C{V['g']}"].value), float(v[f"C{V['preco']}"].value)
 
     def justo(k: float) -> float:
         s = sum((x - k * y) / (1 + k) ** (i + 1) for i, (x, y) in enumerate(zip(ll, pli, strict=True)))
-        return (pl26 + s + pl35 * (roe - k) / (k - g) / (1 + k) ** 9) / un
+        return (pl26 + s + pl35 * (roe - k) / (k - g) / (1 + k) ** len(cols)) / un
 
     lo, hi = g + 0.005, 0.40
     for _ in range(80):

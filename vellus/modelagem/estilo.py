@@ -158,7 +158,7 @@ def cabecalho(ws: Worksheet, linha: int, titulo: str, anos: list[int | str], n_h
 
 
 def nota(ws: Worksheet, linha: int, col: int, texto: str) -> None:
-    c = ws.cell(linha, col, texto if texto[:1] in "→🟢🟡🔴" else "→ " + texto)
+    c = ws.cell(linha, col, texto if texto[:1] == "→" else "→ " + texto)
     c.font = fonte("404040", sz=10)
     c.alignment = Alignment(wrap_text=False)
 
@@ -264,3 +264,16 @@ def copiar_aba(origem: Worksheet, wb: Workbook, posicao: int | None = None) -> W
     ws.sheet_view.zoomScale = origem.sheet_view.zoomScale
     ws.freeze_panes = origem.freeze_panes
     return ws
+
+
+def sem_emoji(wb: Workbook) -> None:
+    """Tira emojis (🟢 🟡 🔴 ⚠️ …) de todas as células: no Excel eles viram bolinhas coloridas sem sentido.
+    Confiança de premissa se escreve por extenso ("Confiança alta: …")."""
+    import re
+
+    emo = re.compile("[\U0001F000-\U0001FFFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F]\\s?")
+    for ws in wb.worksheets:
+        for linha in ws.iter_rows():
+            for c in linha:
+                if isinstance(c.value, str) and emo.search(c.value):
+                    c.value = emo.sub("", c.value).rstrip()

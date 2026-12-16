@@ -34,14 +34,13 @@ Todo modelo gerado pelo Comitê Vellus segue este padrão. Mudanças pedidas pel
   - Blocos de apoio (ex.: Balanço gerencial e retorno) ficam agrupados/recolhidos (outline) para a DRE caber na tela.
 - **Ke pelo CAPM é o principal**: o preço-alvo usa sempre Ke = Rf (NTN-B + IPCA) + β × prêmio de risco. O Ke/TIR
   implícito no preço de mercado é só checagem de referência, nunca a base do valuation.
-- **Ke implícito (TIR implícita): sempre na metodologia do modelo da T&F (TFCO4) do usuário.** Uma célula digitada
-  (azul, nome definido `Ke.Impl`) achada por **Atingir Meta**: o Ke que faz o valuation dar exatamente o preço de
-  hoje (na T&F, a macro `Ke_Seek` faz `Range("T.Price").GoalSeek Goal:=Range("C.Price"), ChangingCell:=Range("Ke")`).
-  Na caixa do Ke implícito: Ke implícito (input) → preço justo recalculado com ele (mesma conta do valuation) →
-  preço atual → diferença (meta = 0) → Ke pelo CAPM → prêmio de risco implícito ((Ke impl. − Rf) ÷ β) → check
-  (Error = refazer o Atingir Meta). O gerador resolve o valor na hora de montar; o comentário da célula diz como
-  refazer (Dados → Teste de Hipóteses → Atingir Meta). Nada de tabela de iterações nem fórmula fechada.
-  Na `Summary`, "Ke implícito" fica logo abaixo de "Ke (CAPM)".
+- **Ke implícito (TIR implícita): sempre na metodologia do modelo da T&F (TFCO4) do usuário.** Uma única célula
+  digitada (azul, nome definido `Ke.Impl`), achada por **Atingir Meta** para o valuation dar exatamente o preço de
+  hoje (na T&F: `Range("T.Price").GoalSeek Goal:=Range("C.Price"), ChangingCell:=Range("Ke")`), recalculada por uma
+  macro `Ke_Seek`. Sem linhas extras (nada de "preço com o Ke implícito", "diferença" ou "prêmio implícito" — é
+  redundante). Na `Summary`, "Ke implícito" fica logo abaixo de "Ke (CAPM)".
+- **Sem emojis no Excel** (🟢🟡🔴⚠️ viram bolinhas coloridas). Confiança da premissa por extenso na nota:
+  "Confiança alta/média/baixa: …".
 - **Macro = Itaú BBA, sem contestar e sem cenários** (o mercado inteiro usa). Cenário macro só se o BBA publicar
   cenários. Os números do BBA entram direto na aba `Macro` (inputs azuis); anos depois do último do BBA repetem o último.
 - **Horizonte explícito conforme a maturidade**: empresa madura (ex.: Itaú) ~5 anos, até o retorno estabilizar e a
@@ -108,7 +107,7 @@ Todo modelo gerado pelo Comitê Vellus segue este padrão. Mudanças pedidas pel
 7. Abas de apoio quando necessárias (ex.: receita por segmento, base de lojas).
 
 ## 7. O que o Comitê Vellus acrescenta (sem mudar o estilo)
-- **Coluna "Fonte / nota"** logo à direita da última projeção em `Build Up`, `FSM` e `Histórico`: documento, trimestre e página de onde veio o número ou a justificativa da premissa, com grau de confiança 🟢 guidance/contrato · 🟡 tendência histórica · 🔴 julgamento.
+- **Coluna "Fonte / nota"** logo à direita da última projeção em `Build Up`, `FSM` e `Histórico`: documento, trimestre e página de onde veio o número ou a justificativa da premissa, com grau de confiança por extenso, sem emoji: "Confiança alta" (guidance/contrato), "média" (tendência com base), "baixa" (julgamento).
 - **Aba `Como ler`** (antes de `Organization`): explicação em português simples do modelo e do setor.
 - **Aba `O que revisar`**: premissas ordenadas pelo impacto no preço-alvo (só as 5–10 que importam).
 - Comentários nas células-chave explicando o conceito (ex.: o que é RAP, custo de crédito).

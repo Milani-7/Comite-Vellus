@@ -18,7 +18,7 @@ Argumento: ticker (ex.: `ITUB4`) e, opcionalmente, o que fazer (novo modelo, rev
 ## Modelo
 5. Histórico (uma aba `Histórico`) + FSM (histórico + projeção; ~5 anos para empresa madura, 10 só se ainda muda de patamar) + Build Up (ou `Contratos` em transmissão) + valuation do setor.
 6. Cores = identidade visual da empresa (`estilo.usar_cores`). Cenários Base/Upside/Downside só nas premissas que, testadas uma a uma, mudam o preço-alvo em mais de ~5%; as demais são premissa única.
-7. Toda premissa em azul/amarelo com fonte e confiança 🟢/🟡/🔴 na coluna "Fonte / nota". Fórmulas vivas, checks fechando.
+7. Toda premissa em azul/amarelo com fonte e confiança por extenso (alta/média/baixa, sem emoji) na coluna "Fonte / nota". Fórmulas vivas, checks fechando.
 7b. **Regras fixas do usuário (seção 0 do PADRAO_MODELO.md)**: toda linha com histórico e variações ao lado da projeção; nenhuma premissa por média/variação histórica — cada uma com motor econômico e nível maduro justificado na nota; aba `Summary` primeiro, no formato da Ascenty, com indicadores do setor. Layout do Histórico conforme a revisão do usuário no ITUB4 (seção 0, "Layout do Histórico"): Organization primeiro, 5 anos + UDM, linha de análise + linha em branco, DRE montada pelos drivers, inputs reportados no fim com check.
 8. Abas de texto só `Organization` (legenda + mapa das abas) e `Revisão` (premissas por impacto no preço-alvo + roteiro com checklist). Ke implícito sempre por Atingir Meta, no método da T&F (seção 0 do PADRAO_MODELO.md); macro = Itaú BBA sem cenários.
 9. Checagens: balanço fecha, caixa fecha, ROE/TIR coerentes com o histórico e com a NTN-B, comparação com consenso quando houver.

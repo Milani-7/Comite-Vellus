@@ -151,5 +151,5 @@ produtividade das despesas. Pendências: RWA/CET1 calibrados por fator (densidad
   2017–25; IC 0,19 a 2,30); spread × CDI e custo × desemprego não têm relação confiável e o modelo já não as usa.
 - A incerteza das duas regressões usadas entra na Revisão (impacto no preço-alvo): crédito do SFN ±5 p.p./ano →
   ±R$ 1,72; capital de giro ±0,44 p.p. → ±R$ 0,45. O IC é o da reta no ponto em que o modelo a usa (média 2027–30).
-- Estética: faixas de seção agora azul-marinho com letra branca (nada de cinza com preto); tabelas com cabeçalho laranja.
+- Estética: faixas de seção no laranja do modelo com letra branca (nada de cinza com preto); tabelas com cabeçalho laranja.
   Conferir com print antes de entregar.

@@ -81,7 +81,7 @@ Todo modelo gerado pelo Comitê Vellus segue este padrão. Mudanças pedidas pel
 
 ## 3. Cabeçalhos e seções
 - Linha 3 = anos. Histórico: cor escura da empresa, texto branco negrito. Projeção: tom claro da empresa (formato `General"e"` → 2026e).
-- Coluna A estreita com `x` marcando início de bloco; seção = faixa na **cor de destaque da empresa** (no Itaú, azul-marinho) com título **branco em negrito** (nunca faixa cinza com letra preta: fica ilegível), e as linhas da seção **agrupadas** (+/−) para recolher.
+- Coluna A estreita com `x` marcando início de bloco; seção = faixa na **cor principal da empresa, o mesmo tom dos cabeçalhos** (no Itaú, o laranja) com título **branco em negrito** (nunca faixa cinza com letra preta: fica ilegível), e as linhas da seção **agrupadas** (+/−) para recolher.
 - Cada bloco termina com uma **linha grossa** embaixo da última linha (separa os blocos da DRE).
 - Premissa: fonte azul, fundo `FFFFCC`, **caixinha de fio fino** (hair) nos quatro lados.
 - Valuation e Summary em **caixas**: título centralizado na faixa escura da empresa, contorno fino, linhas de total em negrito entre fios; sensibilidades em caixa com o caso-base em amarelo. Nada de tabela solta na grade.

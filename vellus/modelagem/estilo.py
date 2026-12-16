@@ -40,7 +40,7 @@ CORES_ABA = {"organizacao": "1F2937", "build": "6B7280", "valuation": "1F2937", 
 
 def usar_cores(escuro: str, claro: str, destaque: str | None = None) -> None:
     """Aplica a identidade visual da empresa: escuro = histórico/seções, claro = anos projetados."""
-    COR.update(escuro=escuro, claro=claro, secao=destaque or escuro)
+    COR.update(escuro=escuro, claro=claro, secao=escuro)
     CORES_ABA.update(organizacao=escuro, texto=escuro, demonstracoes=escuro, valuation=destaque or claro,
                      build=claro)
 
@@ -78,7 +78,7 @@ def rotulo(ws: Worksheet, linha: int, texto: str, negrito: bool = False, italico
 
 
 def secao(ws: Worksheet, linha: int, titulo: str, ate_col: int = 17) -> None:
-    """Faixa de seção na cor de destaque da empresa, texto branco, com 'x' na coluna A
+    """Faixa de seção na cor principal da empresa (mesmo tom dos cabeçalhos), texto branco, com 'x' na coluna A
     (as linhas de baixo podem ser agrupadas com agrupar())."""
     ws.cell(linha, 1, "x").font = fonte()
     for col in range(2, ate_col + 1):
@@ -194,8 +194,8 @@ def texto(ws: Worksheet, linha: int, s: str, negrito: bool = False, cor: str = P
 
 
 def pele(wb: Any, pular: tuple[str, ...] = ()) -> None:
-    """Uniformiza a pasta inteira no padrão do modelo-exemplo: fonte Aptos Display, seções na cor de
-    destaque com 'x', sem linhas de grade. Usado também nas abas que o usuário editou (só formato; valores e
+    """Uniformiza a pasta inteira no padrão do modelo-exemplo: fonte Aptos Display, seções na cor
+    principal com 'x', sem linhas de grade. Usado também nas abas que o usuário editou (só formato; valores e
     fórmulas intactos)."""
     escuro = COR["escuro"].upper()
     for ws in wb.worksheets:

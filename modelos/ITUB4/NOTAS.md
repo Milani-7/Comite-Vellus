@@ -115,3 +115,12 @@ R$ 37,0 (Upside R$ 39,7 / Downside R$ 33,4) vs R$ 40,81; Ke implícito no preço
 
 **Premissas que mais pesam:** prêmio de risco, sensibilidade do custo ao desemprego, ROE de longo prazo, ajuste de spread,
 produtividade das despesas. Pendências: RWA/CET1 calibrados por fator (densidade 0,95, capital/PL 0,85) — trocar pelo Pilar 3.
+
+## Macro do Itaú BBA (16/12/2026) — regra do usuário
+
+- **Toda premissa macro vem da planilha "Brazil long-term forecasts" do Itaú BBA** (enviada pelo usuário, não versionada;
+  6º argumento do `projetar.py`). Anos depois do último ano do BBA (2029) **repetem o último ano**.
+- Aba `BBA` no modelo com a cópia dos números; `Macro` linka nela. Upside/Downside = BBA ± desvios (amarelo, a partir de 2027).
+- Efeito: preço-alvo caiu de R$ 37,0 para **R$ 32,4** (Upside 38,8 / Downside 24,9). Motivos: desemprego do BBA sobe a 7,3%
+  em 2029 e fica lá para sempre (custo do risco ~3,1% na perpetuidade, ROE LP 19,6%); IPCA LP 4,0% sobe o Ke para 15,3%.
+- Aba `Roteiro`: 26 passos de revisão na ordem do cálculo, com link, valor de 2027e ao vivo e colunas para o usuário marcar.

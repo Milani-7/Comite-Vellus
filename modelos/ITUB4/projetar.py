@@ -2,14 +2,14 @@
 """ITUB4 — fase 2: projeção 2026–2035 e valuation (lucro residual), sobre o modelo histórico revisado pelo usuário.
 
 Uso:
-    uv run python modelos/ITUB4/projetar.py <modelo_base.xlsx> <ri_antiga.xlsx> <ri_nova.xlsx> [pasta_macro] [pasta_saida]
+    uv run python modelos/ITUB4/projetar.py <modelo_base.xlsx> <ri_antiga.xlsx> <ri_nova.xlsx> <pasta_macro> <pasta_saida> <bba.xlsx>
 
 O modelo base é o arquivo do usuário (abas Histórico, Dados operacionais, Trimestral no layout dele). O script
 acrescenta Summary, Macro, Correlações, Build Up, FSM, Valuation e O que revisar, sem tocar no histórico.
 Nada é versionado além deste script: as planilhas do RI e o modelo do usuário ficam fora do repositório.
 
 Lógica (docs/modelagem/BANCOS.md + seção 0 do PADRAO_MODELO.md):
-- Macro (Focus) com cenários Base/Upside/Downside: é o único lugar com cenário; tudo o mais reage a ele.
+- Macro (Itaú BBA; depois de 2029 repete 2029) com cenários Base/Upside/Downside: é o único lugar com cenário; tudo o mais reage a ele.
 - Carteira por produto = mercado (crédito do SFN, que se move com o PIB nominal — regressão 2008–2025)
   + diferencial do Itaú por produto (estratégia dita na call do 3T26).
 - Margem com clientes em duas partes, como o RI divulga:
@@ -143,8 +143,66 @@ class Folha:
                           PREMISSA, nota, recuo=1)
 
 
+# ============================================================================================ BBA
+BBA_LINHAS = {  # chave: rótulo na planilha do BBA (aba Brasil, coluna C)
+    "pibn_nivel": "PIB nominal – Bilhões de reais", "pib": "Crescimento real do PIB",
+    "des": "Taxa de desemprego - média do ano", "ipca": "IPCA", "selic_fim": "Selic – final do ano",
+    "selic_med": "Selic – média do ano", "cdi": "CDI - acumulado no ano", "cdi_fim": "CDI - final do ano (anualizado)",
+    "tjlp": "TJLP (Taxa nominal) – fim de período", "cambio": "BRL / USD – média do ano",
+}
+BBA_ULTIMO = 2029  # último ano com projeção na planilha do BBA; depois disso o modelo repete este ano
+
+
+def ler_bba(caminho: Path) -> dict[str, dict[int, float]]:
+    """Lê a aba Brasil da planilha 'Brazil long-term forecasts' do Itaú BBA (anos na linha 2, rótulos na coluna C)."""
+    ws = openpyxl.load_workbook(caminho, data_only=True)["Brasil"]
+    anos = {}
+    for c in ws[2]:
+        v = str(c.value or "").rstrip("P")
+        if v.isdigit() and 2021 <= int(v) <= BBA_ULTIMO:
+            anos[int(v)] = c.column
+    rotulos = {str(ws.cell(r, 3).value or "").strip(): r for r in range(1, ws.max_row + 1)}
+    out: dict[str, dict[int, float]] = {}
+    for k, rot in BBA_LINHAS.items():
+        r = rotulos[rot]
+        out[k] = {a: float(ws.cell(r, c).value) for a, c in anos.items()}
+    return out
+
+
+def aba_bba(wb, bba: dict) -> dict:
+    """Cópia dos números do BBA usados no modelo (mesmas colunas de ano das outras abas: C = 2021 … K = 2029)."""
+    ws = wb.create_sheet("BBA")
+    anos = list(range(2021, BBA_ULTIMO + 1))
+    E.preparar(ws, E.CORES_ABA["build"], {"A": 1.7, "B": 44, **{L(c): 11.5 for c in range(3, 12)}, "L": 2, "M": 70}, "C5")
+    ws["B1"] = "Itaú BBA — Brazil long-term forecasts (fonte de toda a macro do modelo)"
+    ws["B1"].font = E.fonte(b=True, sz=14)
+    ws["B2"] = (f"Copiado da planilha do BBA (aba Brasil). Anos depois de {BBA_ULTIMO} repetem {BBA_ULTIMO}. "
+                "Para atualizar: cole os números novos aqui (azul).")
+    ws["B2"].font = E.fonte("595959", i=True)
+    E.cabecalho(ws, 4, "Brasil", anos, n_hist=5)
+    nomes = {"pibn_nivel": ("PIB nominal (R$ bilhões)", E.NUM), "pib": ("Crescimento real do PIB", E.PCT),
+             "des": ("Taxa de desemprego — média do ano", E.PCT), "ipca": ("IPCA", E.PCT),
+             "selic_fim": ("Selic — fim do ano", E.PCT), "selic_med": ("Selic — média do ano", E.PCT),
+             "cdi": ("CDI — acumulado no ano", E.PCT), "cdi_fim": ("CDI — fim do ano", E.PCT),
+             "tjlp": ("TJLP — fim do ano", E.PCT), "cambio": ("R$/US$ — média do ano", E.NUM2)}
+    R = {}
+    r = 6
+    for k, (nome, fmt) in nomes.items():
+        R[k] = r
+        E.rotulo(ws, r, nome)
+        for a in anos:
+            E.celula(ws, f"{col(a)}{r}", bba[k][a], INPUT, fmt)
+        r += 1
+    E.fecha_bloco(ws, r - 1, 2, 11)
+    E.nota(ws, R["cdi"], 13, "Usado como 'CDI médio do ano' (taxa que remunera o capital do banco no ano)")
+    E.nota(ws, R["pibn_nivel"], 13, "Crescimento do PIB nominal = nível do ano ÷ nível do ano anterior − 1")
+    return R
+
+
 # ============================================================================================ Macro
 def aba_macro(wb, d: dict) -> dict:
+    bba = d["bba"]
+    RB = aba_bba(wb, bba)
     ws = wb.create_sheet("Macro")
     F = Folha(ws, E.CORES_ABA["build"], "Itaú Unibanco (ITUB4) — Cenário macro",
               "Único lugar com cenários. Troque o cenário na célula D2; o modelo inteiro recalcula.")
@@ -158,59 +216,58 @@ def aba_macro(wb, d: dict) -> dict:
     dv = DataValidation(type="list", formula1='"Base Case,Upside Case,Downside Case"', allow_blank=False)
     ws.add_data_validation(dv)
     dv.add("D2")
-    A = d["anual"]
-    cdi26 = (1 + A["cdi"][2026]) * 1.0108 - 1  # dezembro/26 estimado com a Selic de 13,75%
+    U = col(BBA_ULTIMO)
+    # (nome, desvio Upside, desvio Downside a partir de 2027, nota)
     cen = {
-        "cdi": ("CDI médio do ano", A["cdi"], [cdi26, .133, .121, .110, .105, .1025, .1025, .1025, .1025, .1025],
-                [cdi26, .123, .105, .095, .090, .090, .090, .090, .090, .090],
-                [cdi26, .148, .136, .123, .115, .110, .110, .110, .110, .110],
-                "🟢 Base = média entre Selic de fim de ano do Focus (13,75 → 13,0 → 11,25 → 10,75 → 10,25). Upside: "
-                "inflação cede e o BC corta antes. Downside: Selic presa (cenário que o CEO citou na call: 13–14% por mais tempo)."),
-        "ipca": ("IPCA", A["ipca"], [.0517, .0519, .040, .040, .039, .0375, .0375, .0375, .0375, .0375],
-                 [.0517, .045, .0375, .035, .035, .035, .035, .035, .035, .035],
-                 [.0517, .065, .050, .045, .042, .040, .040, .040, .040, .040],
-                 "🟢 Focus 27/11/2026 (5,2% em 2026 e 2027). Longo prazo 3,75%: entre a meta (3%) e a inflação implícita."),
-        "pib": ("PIB real", A["pib_real"], [.017, .009, .017, .020, .020, .020, .020, .020, .020, .020],
-                [.017, .020, .025, .025, .022, .020, .020, .020, .020, .020],
-                [.017, -.008, .005, .015, .020, .020, .020, .020, .020, .020],
-                "🟢 Focus 2026–2030. Downside = recessão leve em 2027 (CEO: 'tem gente falando em zero')."),
-        "des": ("Taxa de desemprego (média do ano)", A["desemprego"],
-                [.056, .063, .068, .067, .065, .065, .065, .065, .065, .065],
-                [.056, .058, .060, .060, .060, .060, .060, .060, .060, .060],
-                [.056, .075, .085, .080, .072, .070, .070, .070, .070, .070],
-                "🟡 PNAD (IBGE/SGS 24369). Sem Focus: o modelo assume alta com o PIB fraco (CEO: 'aumento do desemprego "
-                "na ponta'); longo prazo 6,5%, acima da mínima de 2025–26 porque ela é cíclica."),
+        "cdi": ("CDI médio do ano", -0.01, 0.015,
+                "🟢 Base = Itaú BBA (CDI acumulado no ano). Upside: BC corta 1 p.p. mais rápido. Downside: Selic presa "
+                "(CEO na call: 13–14% por mais tempo) → +1,5 p.p."),
+        "ipca": ("IPCA", -0.007, 0.01, "🟢 Base = Itaú BBA. Upside −0,7 p.p.; Downside +1 p.p. (desancoragem)."),
+        "pib": ("PIB real", 0.01, -0.012, "🟢 Base = Itaú BBA. Upside +1 p.p.; Downside −1,2 p.p. (recessão leve em 2027)."),
+        "des": ("Taxa de desemprego (média do ano)", -0.005, 0.01,
+                "🟢 Base = Itaú BBA (média do ano). Upside −0,5 p.p.; Downside +1 p.p."),
     }
-    F.secao("Premissas macro por cenário (a linha em negrito é a que o modelo usa)")
+    F.secao(f"Premissas macro por cenário — Base = Itaú BBA até {BBA_ULTIMO}; depois repete {BBA_ULTIMO}")
     F.pula()
-    for k, (nome, hist, base, up, down, nota) in cen.items():
+    for k, (nome, du, dd, nota) in cen.items():
         r = F.r
         F.ult = r + 3
         F.R[k] = r
         E.rotulo(ws, r, nome, negrito=True)
         for a in ANOS_H:
-            if a in hist:
-                E.celula(ws, f"{col(a)}{r}", round(hist[a], 5), INPUT, E.PCT)
-        for j, (cn, vals) in enumerate([("Base Case", base), ("Upside Case", up), ("Downside Case", down)]):
-            rr = r + 1 + j
-            E.rotulo(ws, rr, cn, recuo=2)
-            for a, v in zip(ANOS_P, vals, strict=True):
-                E.celula(ws, f"{col(a)}{rr}", v, PREMISSA, E.PCT)
+            E.celula(ws, f"{col(a)}{r}", f"=BBA!{col(a)}{RB[k]}", LINK, E.PCT)
+        E.rotulo(ws, r + 1, "Base Case (Itaú BBA)", recuo=2)
+        E.rotulo(ws, r + 2, "Upside Case", recuo=2)
+        E.rotulo(ws, r + 3, "Downside Case", recuo=2)
         for a in ANOS_P:
             c = col(a)
-            E.celula(ws, f"{c}{r}", f"=INDEX({c}{r + 1}:{c}{r + 3},MATCH($D$2,$B{r + 1}:$B{r + 3},0))", FORMULA, E.PCT, True)
+            E.celula(ws, f"{c}{r + 1}", f"=BBA!{c}{RB[k]}" if a <= BBA_ULTIMO else f"=${U}{r + 1}",
+                     LINK if a <= BBA_ULTIMO else FORMULA, E.PCT)
+            for j, dlt in ((2, du), (3, dd)):
+                E.celula(ws, f"{c}{r + j}", f"={c}{r + 1}" if a == 2026 else f"={c}{r + 1}{dlt:+.3f}", PREMISSA, E.PCT)
+            # MATCH com "*": o rótulo do Base é "Base Case (Itaú BBA)", então compara pelo começo
+            E.celula(ws, f"{c}{r}", f'=INDEX({c}{r + 1}:{c}{r + 3},MATCH($D$2&"*",$B{r + 1}:$B{r + 3},0))',
+                     FORMULA, E.PCT, True)
         E.nota(ws, r, NOTA, nota)
         F.r += 5
     F.secao("Derivados")
     F.pula()
-    pn = {a: A["pib_nom"][a] / A["pib_nom"][a - 1] - 1 for a in ANOS_H}
-    F.linha("pibn", "PIB nominal (crescimento)", lambda a: round(pn[a], 5),
-            lambda a: f"=(1+{col(a)}{F.R['pib']})*(1+{col(a)}{F.R['ipca']})-1", E.PCT, INPUT,
-            nota="Histórico: PIB acumulado 12 meses em dezembro (SGS 4382). Projeção: (1 + PIB real) × (1 + IPCA) − 1")
+    rn = RB["pibn_nivel"]
+    F.linha("pibn_bba", "PIB nominal — Itaú BBA, cenário base (crescimento)",
+            lambda a: (f"=BBA!{col(a)}{rn}/BBA!{prev(a)}{rn}-1" if a > 2021 else None),
+            lambda a: f"=BBA!{col(a)}{rn}/BBA!{prev(a)}{rn}-1" if a <= BBA_ULTIMO else f"=${U}{F.r}",
+            E.PCT, LINK, FORMULA, nota=f"Nível do PIB nominal do BBA; depois de {BBA_ULTIMO} repete {BBA_ULTIMO}")
+    pb, pi = F.R["pib"], F.R["ipca"]
+    F.linha("pibn", "PIB nominal no cenário em uso (crescimento)", lambda a: f"={col(a)}{F.R['pibn_bba']}" if a > 2021 else None,
+            lambda a: (f"=(1+{col(a)}{F.R['pibn_bba']})*(1+{col(a)}{pb})/(1+{col(a)}{pb + 1})"
+                       f"*(1+{col(a)}{pi})/(1+{col(a)}{pi + 1})-1"),
+            E.PCT, FORMULA, FORMULA, negrito=True,
+            nota="= PIB nominal do BBA ajustado pela diferença de PIB real e IPCA do cenário escolhido (no Base é igual ao BBA)")
+    A = d["anual"]
     cg = {a: A["credito"][a] / A["credito"][a - 1] - 1 for a in ANOS_H}
     F.linha("sfn", "Crédito do sistema financeiro (crescimento)", lambda a: round(cg[a], 5),
             lambda a: f"=Correlações!$D$8+Correlações!$D$9*{col(a)}{F.R['pibn']}", E.PCT, INPUT,
-            nota="Histórico: saldo total do SFN em dezembro (SGS 20539). Projeção: regressão 2008–2025 com o PIB nominal (aba Correlações)")
+            nota="Histórico: saldo total do SFN em dezembro (BCB/SGS 20539). Projeção: regressão 2008–2025 com o PIB nominal (aba Correlações)")
     F.linha("cdi_real", "Juro real (CDI ÷ IPCA)", lambda a: f"=(1+{col(a)}{F.R['cdi']})/(1+{col(a)}{F.R['ipca']})-1",
             lambda a: f"=(1+{col(a)}{F.R['cdi']})/(1+{col(a)}{F.R['ipca']})-1", E.PCT, FORMULA, PCT_LINHA,
             nota="Checagem de coerência: juro real neutro no Brasil é estimado em 5–6%")
@@ -914,6 +971,119 @@ def aba_summary(wb, FR: dict, V: dict, B: dict, hoje: str) -> None:
         r += 1
 
 
+# ============================================================================================ Roteiro
+def aba_roteiro(wb, M: dict, B: dict, FR: dict, V: dict) -> None:
+    """Passo a passo para o usuário revisar o modelo na ordem em que ele é calculado (cada passo só usa os anteriores)."""
+    ws = wb.create_sheet("Roteiro")
+    E.preparar(ws, E.CORES_ABA["texto"], {"A": 1.7, "B": 5, "C": 16, "D": 30, "E": 52, "F": 62, "G": 16, "H": 12, "I": 45},
+               "A5")
+    ws["B1"] = "Roteiro de revisão — siga na ordem (cada passo só depende dos anteriores)"
+    ws["B1"].font = E.fonte(b=True, sz=14)
+    ws["B2"] = ("Clique em 'Onde' para ir à linha. Confira a conta de 2027e com a calculadora, marque 'S' em Conferido e anote o "
+                "que quer mudar. Atalho útil: Ctrl+[ mostra de onde vem a fórmula.")
+    ws["B2"].font = E.fonte("595959", i=True)
+    C27 = col(2027)
+    bu = lambda k: ("Build Up", B[k])
+    passos = [
+        ("Macro", ("BBA", 6), "Números do Itaú BBA (PIB, IPCA, CDI, desemprego…). Fonte de toda a macro.",
+         "Bater 2 ou 3 números com a planilha original do BBA. Depois de 2029 o modelo repete 2029.", None, E.PCT),
+        ("Macro", ("Macro", M["cdi"]), "Cenários: Base = BBA; Upside/Downside = BBA ± desvio (células amarelas).",
+         "Trocar D2 para Downside e ver as linhas negritas mudarem. Desvios: CDI −1/+1,5 p.p.; IPCA −0,7/+1; PIB +1/−1,2; "
+         "desemprego −0,5/+1.", f"=Macro!{C27}{M['cdi']}", E.PCT),
+        ("Macro", ("Macro", M["des"]), "Desemprego — é o que mais mexe no preço (via custo do crédito).",
+         "BBA vai a 7,3% em 2029 e o modelo repete 7,3% para sempre. Pergunta: é um pico de ciclo ou o novo normal?",
+         f"=Macro!{C27}{M['des']}", E.PCT),
+        ("Macro", ("Macro", M["sfn"]), "Crescimento do crédito do sistema = 0,89% + 1,25 × PIB nominal.",
+         "PIB nominal 2027 (linha acima) × 1,2466 + 0,0089.", f"=Macro!{C27}{M['sfn']}", E.PCT),
+        ("Correlações", ("Correlações", 8), "Regressões que viram premissas (crédito × PIB, capital de giro × CDI, serviços).",
+         "Olhar os dados de cada regressão: algum ano atípico distorce? R² baixo = premissa fraca.", "=Correlações!D9", E.NUM2),
+        ("Carteira", bu("cartao"), "Cada produto = ano anterior × (1 + crédito do sistema + diferencial do Itaú).",
+         "Consignado 2027: crédito do sistema + 8 p.p. Diferenciais batem com a call? Zeram com o tempo?",
+         f"='Build Up'!{C27}{B['consig_g']}", E.PCT),
+        ("Carteira", bu("cart"), "Carteira total e carteira média (base da margem e do custo).",
+         "Check 'Ok' em 2021–25. Carteira média = média de dez do ano anterior e dez do ano.", f"='Build Up'!{C27}{B['cart_yoy']}", E.PCT),
+        ("Carteira", bu("mix_s"), "Índices de spread e de perda por produto (tabela acima) → média ponderada pelo mix.",
+         "A ordem dos produtos faz sentido? O índice deve cair devagar (mix mais garantido).", f"='Build Up'!{C27}{B['mix_s']}", E.NUM2),
+        ("Margem", bu("tx_s"), "Taxa das operações sensíveis a spread (não depende da Selic).",
+         "Taxa 2026 × (índice do mix 2027 ÷ índice 2026) + ajuste de spread (linha de baixo).", f"='Build Up'!{C27}{B['tx_s']}", E.PCT),
+        ("Margem", bu("tx_c"), "Taxa do capital de giro próprio = 2,84% + 0,555 × CDI (onde a Selic entra).",
+         "0,0284 + 0,5554 × CDI 2027 (Macro). Cai quando a Selic cai.", f"='Build Up'!{C27}{B['tx_c']}", E.PCT),
+        ("Margem", bu("mcli"), "Margem com clientes = saldo × taxa das duas partes.",
+         "2026e dentro do guidance (+5% a +9%)? NIM (linhas abaixo) estável ou caindo devagar?", f"='Build Up'!{C27}{B['mcli_yoy']}", E.PCT),
+        ("Crédito", bu("cr"), "Custo do risco = perda do mix × calibração + choque de desemprego.",
+         "Perda do mix 2027 × calibração (2026) + 0,25 × (desemprego 2027 − desemprego 2026). 2026e no guidance (R$ 38,5–43,5 bi)?",
+         f"='Build Up'!{C27}{B['cr']}", E.PCT),
+        ("Crédito", bu("sens"), "🔴 Sensibilidade do custo ao desemprego (0,25). Premissa nº 1 em impacto.",
+         "Sem regressão boa: 0,25 vem de 2015–16 (desemprego +4 p.p. → custo +1 p.p.). Testar 0,15 e 0,35.",
+         f"='Build Up'!{C27}{B['sens']}", E.NUM2),
+        ("Receitas", bu("mmerc"), "Tesouraria = 1,7% do PL do início do ano.", "2026e entre R$ 2,5 e 5,5 bi (guidance)?",
+         f"='Build Up'!{C27}{B['mmerc']}", E.NUM),
+        ("Receitas", bu("serv_g"), "Serviços crescem 0,30 × PIB nominal (Pix e tarifas zeradas).",
+         "0,30 × PIB nominal 2027. Pode ser ainda menor?", f"='Build Up'!{C27}{B['serv_g']}", E.PCT),
+        ("Receitas", bu("seg_g"), "Seguros: +8% em 2026–27, depois PIB nominal + 1 p.p.; sinistralidade fixa.",
+         "Bancassurance ainda ganhando penetração?", f"='Build Up'!{C27}{B['seg_g']}", E.PCT),
+        ("Despesas", bu("dnj"), "Despesas = ano anterior × (1 + IPCA) × (1 + 0,3 × crescimento real da carteira) × (1 − produtividade).",
+         "Refazer a conta de 2027. 2026e entre +1,5% e +5,5% (guidance)? Eficiência caindo devagar (FSM)?",
+         f"='Build Up'!{C27}{B['dnj_yoy']}", E.PCT),
+        ("Despesas", bu("aliq"), "Tributárias (% do produto bancário), IR (28,5% em 2026, 30% depois) e minoritários.",
+         "IR 2026 entre 28% e 29% (guidance).", f"='Build Up'!{C27}{B['aliq']}", E.PCT),
+        ("Capital", bu("dens"), "RWA ÷ carteira (0,95), capital ÷ PL (0,85), CET1 de 12% e payout mínimo.",
+         "⚠️ Ponto fraco: fatores fixos calibrados no CET1 de 12,7% de set/26. Trocar pelo Pilar 3 se tiver.",
+         f"='Build Up'!{C27}{B['dens']}", E.NUM2),
+        ("DRE", ("FSM", FR["ll"]), "DRE: só soma o que veio da Build Up (nada para mexer aqui).",
+         "Checks 'Ok' no histórico. O lucro de 2027 faz sentido para você?", f"=FSM!{C27}{FR['ll']}", E.NUM),
+        ("DRE", ("FSM", FR["div"]), "Dividendos = tudo o que passa do CET1 de 12% (mínimo 25% do lucro).",
+         "PL inicial + lucro − 12% × RWA ÷ 0,85. CET1 fica em 12% e o check 'Ok'?", f"=FSM!{C27}{FR['div']}", E.NUM),
+        ("DRE", ("FSM", FR["roe"]), "ROE, payout, LPA, DPA e crescimento sustentável.",
+         "ROE converge para onde? Crescimento sustentável ≈ crescimento da carteira?", f"=FSM!{C27}{FR['roe']}", E.PCT),
+        ("Valuation", ("Valuation", V["lr"]), "Lucro residual = lucro − Ke × PL do início do ano.",
+         "Lucro 2027 − Ke × PL inicial. ROE (linha abaixo) sempre acima do Ke?", f"=Valuation!{C27}{V['lr']}", E.NUM),
+        ("Valuation", ("Valuation", V["ke"]), "Ke = (1 + NTN-B) × (1 + IPCA LP) − 1 + beta × prêmio.",
+         "Comparar com o custo de capital do próprio Itaú (15,25%). Prêmio de 3% é a premissa 🔴.", f"=Valuation!C{V['ke']}", E.PCT),
+        ("Valuation", ("Valuation", V["roelp"]), "Perpetuidade: ROE de longo prazo e g (IPCA e PIB do BBA de 2029).",
+         "O ROE LP = ROE de 2035 do modelo; pode digitar outro. g = (1 + IPCA) × (1 + PIB) − 1.",
+         f"=Valuation!C{V['roelp']}", E.PCT),
+        ("Valuation", ("Valuation", V["alvo"]), "Preço-alvo = preço justo × (1 + Ke) − dividendo de 2027.",
+         "Perpetuidade pesa quanto do valor? Ver as tabelas de sensibilidade ao lado.", f"=Valuation!C{V['alvo']}", E.NUM2),
+    ]
+    cab = ["Nº", "Bloco", "Onde (clique)", "O que é", "Como conferir", "2027e (ao vivo)", "Conferido?", "Minhas observações"]
+    for j, t in enumerate(cab):
+        c = ws.cell(4, 2 + j, t)
+        c.font = E.fonte(E.BRANCO, b=True)
+        c.fill = E.PatternFill("solid", fgColor=E.COR["escuro"])
+    from openpyxl.worksheet.datavalidation import DataValidation as DV
+
+    dv = DV(type="list", formula1='"S,N"', allow_blank=True)
+    ws.add_data_validation(dv)
+    bloco_ant = None
+    for i, (bloco, (aba, linha), oque, como, val, fmt) in enumerate(passos):
+        r = 5 + i
+        if bloco != bloco_ant and bloco_ant is not None:
+            E.fecha_bloco(ws, r - 1, 2, 9)
+        bloco_ant = bloco
+        ws.cell(r, 2, i + 1).font = E.fonte(b=True)
+        ws.cell(r, 3, bloco).font = E.fonte(b=True)
+        c = ws.cell(r, 4, f'=HYPERLINK("#\'{aba}\'!B{linha}","{aba} › linha {linha}")')
+        c.font = E.Font(name=E.FONTE, size=11, color="0563C1", underline="single")
+        for cc, t in ((5, oque), (6, como)):
+            x = ws.cell(r, cc, t)
+            x.font = E.fonte()
+            x.alignment = E.Alignment(wrap_text=True, vertical="top")
+        if val:
+            E.celula(ws, f"G{r}", val, LINK, fmt)
+        E.celula(ws, f"H{r}", None, PREMISSA, None)
+        dv.add(f"H{r}")
+        E.celula(ws, f"I{r}", None, PREMISSA, None)
+        ws[f"I{r}"].alignment = E.Alignment(wrap_text=True, vertical="top")
+        for cc in (2, 3, 4, 7, 8):
+            ws.cell(r, cc).alignment = E.Alignment(vertical="top", horizontal=ws.cell(r, cc).alignment.horizontal)
+        ws.row_dimensions[r].height = 46
+    fim = 5 + len(passos)
+    E.fecha_bloco(ws, fim - 1, 2, 9)
+    ws.cell(fim + 1, 2, "Feitos:").font = E.fonte(b=True)
+    E.celula(ws, f"D{fim + 1}", f'=COUNTIF(H5:H{fim - 1},"S")&" de {len(passos)}"', FORMULA, None, True)
+
+
 # ============================================================================================ textos
 def textos(wb) -> None:
     ws = wb["Como ler"]
@@ -922,7 +1092,9 @@ def textos(wb) -> None:
     for s in [
         "• Summary: preço-alvo, upside e as tabelas por ano (tudo link). Comece por aqui.",
         "• O que revisar: as premissas que mais mexem no preço-alvo, medidas recalculando a planilha.",
-        "• Macro: o ÚNICO lugar com cenários (célula D2: Base / Upside / Downside). Selic, IPCA, PIB e desemprego do Focus.",
+        "• Roteiro: o passo a passo para revisar o modelo na ordem do cálculo, com link para cada linha e coluna para marcar o que já conferiu.",
+        "• BBA: a projeção macro do Itaú BBA (PIB, IPCA, CDI, desemprego). Depois de 2029 o modelo repete 2029.",
+        "• Macro: o ÚNICO lugar com cenários (célula D2). Base = BBA; Upside/Downside = BBA ± desvios (amarelo).",
         "• Correlações: as regressões que viram premissas (crédito × PIB; taxa do capital de giro × CDI; spread × CDI; "
         "custo do crédito × desemprego). Fórmulas vivas.",
         "• Build Up: os motores. Carteira por produto = sistema + diferencial do Itaú; margem = saldo × taxa em duas partes "
@@ -1043,7 +1215,7 @@ def o_que_revisar(wb, a: dict) -> None:
 def montar(base: Path, d: dict, mercado: dict, saida: Path, analise: dict | None = None) -> tuple[Path, dict, dict]:
     E.usar_cores("EC7000", "F7A35C", "003A70")
     wb = openpyxl.load_workbook(base)
-    for nome in ("Summary", "Macro", "Correlações", "Build Up", "FSM", "Valuation", "O que revisar"):
+    for nome in ("Summary", "Roteiro", "BBA", "Macro", "Correlações", "Build Up", "FSM", "Valuation", "O que revisar"):
         if nome in wb.sheetnames:
             del wb[nome]
     M = aba_macro(wb, d)
@@ -1063,11 +1235,12 @@ def montar(base: Path, d: dict, mercado: dict, saida: Path, analise: dict | None
             if isinstance(c.value, str) and "{" in c.value:
                 c.value = c.value.replace("{ipca}", str(M["ipca"])).replace("{pib}", str(M["pib"]))
     aba_summary(wb, FR, V, B, mercado["hoje"])
+    aba_roteiro(wb, M, B, FR, V)
     textos(wb)
     if analise:
         E.celula(wb["Valuation"], f"C{V['ke_impl']}", round(analise["ke_impl"], 4), INPUT, E.PCT)
         o_que_revisar(wb, analise)
-    ordem = ["Summary", "O que revisar", "Organization", "Como ler", "Information", "Macro", "Correlações", "Build Up",
+    ordem = ["Summary", "O que revisar", "Roteiro", "Organization", "Como ler", "Information", "Macro", "BBA", "Correlações", "Build Up",
              "FSM", "Valuation", H, OP, "Trimestral"]
     wb._sheets = [wb[n] for n in ordem if n in wb.sheetnames] + [s for s in wb._sheets if s.title not in ordem]
     E.pele(wb)
@@ -1103,6 +1276,7 @@ if __name__ == "__main__":
     base, antiga, nova = (Path(x) for x in sys.argv[1:4])
     pasta = Path(sys.argv[4]) if len(sys.argv) > 4 else Path(tempfile.gettempdir()) / "itub_macro"
     d = D.carregar(antiga, nova, pasta)
+    d["bba"] = ler_bba(Path(sys.argv[6]))  # planilha macro do Itaú BBA (não versionada)
     m = mercado()
     rasc, B, V = montar(base, d, m, Path(tempfile.mkdtemp()) / "rascunho.xlsx")
     res = analisar(rasc, B, V)

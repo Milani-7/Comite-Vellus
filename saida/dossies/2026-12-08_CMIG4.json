@@ -1,0 +1,232 @@
+{
+ "schema": "vellus.dossie/1",
+ "data": "2026-12-08",
+ "ticker": "CMIG4",
+ "empresa": "CEMIG",
+ "setor": "transmissao",
+ "perfil": "misto",
+ "rank": 4,
+ "nota": 54.5,
+ "confianca": "alta",
+ "quadrante": "QUALIDADE",
+ "bate_cdi": false,
+ "retorno_implicito": 0.10504922048445528,
+ "pilares": {
+  "valor": {
+   "nota": 49.679945933145376,
+   "peso": 0.2857142857142857,
+   "porque": "Spread DY − NTN-B 10 anos -1,7% (vs pares 39/100; histórico z -1,2); EV/EBITDA 5,92x (vs pares 83/100)"
+  },
+  "qualidade": {
+   "nota": 50.87007892466666,
+   "peso": 0.14285714285714285,
+   "porque": "Custo da dívida 12,5% (vs pares 72/100; histórico z -0,8); Margem EBITDA IFRS 21,9% (vs pares 6/100; histórico z +0,5)"
+  },
+  "momento": {
+   "nota": 69.26587301587303,
+   "peso": 0.09523809523809523,
+   "porque": "EBITDA IFRS 12m (R$) (cresc. 12m) +34,0% (vs pares 83/100); Lucro 12 meses (R$) (cresc. 12m) +37,2% (vs pares 81/100)"
+  },
+  "dividendo": {
+   "nota": 55.47108405538571,
+   "peso": 0.23809523809523808,
+   "porque": "Cortes de dividendo (5 anos) 0,00 (vs pares 83/100); Dividend yield 12m (bruto) 5,7% (vs pares 39/100; histórico z -0,2)"
+  },
+  "risco": {
+   "nota": 60.10579316630998,
+   "peso": 0.19047619047619047,
+   "porque": "Volatilidade 1 ano 26,7% (vs pares 83/100); Dívida líquida / EBITDA 2,02x (vs pares 72/100; histórico z +0,2) | penalidade −5: controle estatal"
+  },
+  "eventos": {
+   "nota": 38.007562590205296,
+   "peso": 0.047619047619047616,
+   "porque": ""
+  }
+ },
+ "numeros_chave": [
+  {
+   "indicador": "ev_ebitda",
+   "nome": "EV/EBITDA",
+   "valor": 5.917063858832412,
+   "formato": "x",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.2222222222222222
+  },
+  {
+   "indicador": "dl_ebitda",
+   "nome": "Dívida líquida / EBITDA",
+   "valor": 2.0195587061709874,
+   "formato": "x",
+   "delta_ano": 0.2138021715432732,
+   "z_hist": 0.16617518152837568,
+   "percentil_pares": 0.3333333333333333
+  },
+  {
+   "indicador": "dy_12m",
+   "nome": "Dividend yield 12m (bruto)",
+   "valor": 0.05691881239061117,
+   "formato": "pct",
+   "delta_ano": -0.02328140900224597,
+   "z_hist": -0.2195777384855634,
+   "percentil_pares": 0.4444444444444444
+  },
+  {
+   "indicador": "spread_dy_ntnb",
+   "nome": "Spread DY − NTN-B 10 anos",
+   "valor": -0.016781187609388834,
+   "formato": "pct",
+   "delta_ano": -0.02358140900224598,
+   "z_hist": -1.1506277580297537,
+   "percentil_pares": 0.4444444444444444
+  },
+  {
+   "indicador": "margem_ebitda",
+   "nome": "Margem EBITDA IFRS",
+   "valor": 0.21941385568815375,
+   "formato": "pct",
+   "delta_ano": 0.04849860388614699,
+   "z_hist": 0.48871655474896947,
+   "percentil_pares": 0.1111111111111111
+  },
+  {
+   "indicador": "payout_caixa",
+   "nome": "Payout (caixa)",
+   "valor": 0.6543379146113408,
+   "formato": "pct",
+   "delta_ano": -0.11518293726283857,
+   "z_hist": 0.6331623730323339,
+   "percentil_pares": 0.5
+  },
+  {
+   "indicador": "custo_divida",
+   "nome": "Custo da dívida",
+   "valor": 0.1248886791318698,
+   "formato": "pct",
+   "delta_ano": -0.024064287296839765,
+   "z_hist": -0.809592303301566,
+   "percentil_pares": 0.3333333333333333
+  },
+  {
+   "indicador": "retorno_implicito",
+   "nome": "Retorno implícito",
+   "valor": 0.10504922048445528,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.4444444444444444
+  },
+  {
+   "indicador": "pct_transmissao",
+   "nome": "% transmissão (estimado)",
+   "valor": 0.25256131513142704,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.4444444444444444
+  },
+  {
+   "indicador": "momentum_12_1",
+   "nome": "Momentum 12−1",
+   "valor": -0.06579957977661155,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.3333333333333333
+  }
+ ],
+ "o_que_mudou": [],
+ "riscos": [
+  "Volatilidade 1 ano 26,7% (vs pares 83/100)",
+  "Dívida líquida / EBITDA 2,02x (vs pares 72/100",
+  "histórico z +0,2) | penalidade −5: controle estatal"
+ ],
+ "eventos_recentes": [
+  {
+   "data": "2026-12-08",
+   "fonte": "Google News",
+   "resumo": "Cemig estima faturar até R$ 4 milhões com venda de créditos de carbono (Diário do Comércio)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1EVW1sWlcwdk84Vnc3b3dhaXJrVjFBenVnWkZCczN4N0dMMjYyNmNpZkljRW1uNGJmMERfRC1sTDh5RlJOX2lIVFkxSThzcVVoQjRINUtmUEE4OGJyN2tXcXF2SWdIZXhUT1diY3V4VDM?oc=5"
+  },
+  {
+   "data": "2026-12-07",
+   "fonte": "Google News",
+   "resumo": "Cemig firma contrato para venda de 870 mil créditos de carbono (boca.com.br)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9sZklMOWJNNzlYYUdWZEtwdHdqU21MX1ZrNXI5RnRTY3dybE9JVUZaZ1ZQbzRrQXFwS05SUUZzU1FIT08wcWxIUlgwSVMzUG5PMklPZUk4eVlPLWtXWkY4aXVaUGFEMGRqTUppMDRzRkh2Q0tzUk1DLUpabU4?oc=5"
+  },
+  {
+   "data": "2026-12-07",
+   "fonte": "Google News",
+   "resumo": "Vale aposta bilhões no cobre, Suzano anuncia R$ 1,1 bilhão em proventos e Cemig entra no radar dos investidores (O Petróleo)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNc2w4blB5QWtJLXlld0tXS2F2NEFaVHd4cTBzakRUTXZnMEhJU0t6eEg2MXEzTE5RejVNWi1YNmxxbWhkQVRUR0hXYy1BcW5pSnhLN2ozWUxaQk5JY2lvOFZkdEtfaXRVbUNKVVdMdkxTRnk1TEFLR2lYXzFCejJzdDMzVEZDTUxJMk1FWVdPa01Xcl9kQnlVR1VLZXJBakZ4Nk41dUhnZ1Q2QUhSazd3SVU2YjB5bERGNU5oT0I5cjh6VnpMODBKUHA2elE0elk?oc=5"
+  },
+  {
+   "data": "2026-12-07",
+   "fonte": "Google News",
+   "resumo": "Cemig entra no mercado de carbono com 870 mil créditos para comercialização (MegaWhat)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQQUlwNjZRMzFYY3RqSXppanJ5bHV5LTlXME1RY3VYM3dVTV9fNUpXdVVkbmhzWlpYUUlyczR6c3FiNG5pTXdvMHB1dW94aWdVbUI4bmNHc3JmbE1aZnhEUG9NMXItN3Jfd29OdTBEU21seVNtVVBVRHQtaTBFUTNoVHhyeUxHRjEyZ0xPTjJLWnR4d1dSSXpPdEp5NW9zRTFSZGI4cEh2VF9tc2dDd2xzSGlMMmJZaEhPWkluRVNZSUpISVA4NGhpVG11dnlvZw?oc=5"
+  },
+  {
+   "data": "2026-12-07",
+   "fonte": "Google News",
+   "resumo": "Cleitinho exige cortes na Cemig e na Gasmig: ‘Você tem carro? Não consegue vir com o seu?’ (Estadão)",
+   "materialidade": 3,
+   "direcao": -1,
+   "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNZlNEdjJ1My01TFlfTEVBVTQ2WlVNeHRSUzFhWVhXX1ZncGhVeHB5WktlczhqLUswWEkwbkREaEJhVnlmSlUwZ1dQeEt3bVc3dEk3ODExa0U4bVBJQTFKVlVteVVFMzZxaWZpZFFWZ3Jibm9QQ21udjl1eEdJQ244dU9SR1d2QWpvdEU1LTVuU2V4NFppaUZyMHNvaWVvdTc4YlRWVVZQbjlia2w4X0w4NFV5Z2twcUdkOEFJRzd3ZUdPM1daMDR5dWNfdzl6Q3o1R1p2NnZrVjU1RDA?oc=5"
+  },
+  {
+   "data": "2026-12-05",
+   "fonte": "Google News",
+   "resumo": "Mercado Central de BH ganha iluminação especial de Natal em parceria com a Cemig (MAUÁ AGORA!)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPamE5OElUdUlGZmRjaGZwTk14QkVCenFsR3RUMWJkazBPTGNzVHRUdC1CREQ5R2hQY3hTX0p4QVpfcFJ6SXNoLUc0VnF4WG1wZEpWWmxYa0dRdkpEcmRJQ2hHODVLMTNybk53cWVvMHBGTk94clZ0emRBZGdvODdhbldqdWxUOS1ERjFWSHRTbkxxS3UwY1dHMVQ0ZTVWcDI5b1YtamdpYTY1N0R0WW5IOFA3ZHA3aHRs0gHAAUFVX3lxTE9XUUJvVUlaYVB1d0lDdTY5MlEzb2F1MkhOSktFWFpzMjJ5bWpMRFJtNmVSeGhQclJaMlRMUm85bjUxNDFTZ0ZjeXhiaVVOcXhmRFVCYmJzUC1SbjBxdktZTkpCRzQycGt2Wm5faEJJMlRscFU5SU12STRnVzdMUXJwei1EREFFOVZHWENZSHYtUFdCbDV5cUFTeGVHZlRfV0RyNmRqT2pYdlM3WEFjLXNyVzJSWmplNDl3amUtRWYycQ?oc=5"
+  },
+  {
+   "data": "2026-12-04",
+   "fonte": "Google News",
+   "resumo": "Moradores de Santana dos Montes, Monjolo e Joselândia denunciam 4 dias sem energia elétrica e cobram respostas da Cemig e da Prefeitura (Correio de Minas)",
+   "materialidade": 3,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMihwJBVV95cUxOWlJnQ2pWb1hOUDAwaWJ4bTFza0d0VkptSy13UTE1aURnS05ncEpSQmRxY0JXWk96THdldjJtT2JzWVBHQmFsTnlIWlY2emZSSjdyTDdhYS05MnMzMlZhOVhlMmlDQ2hYUHBmLVpCNVlYV0o5SjhEQWZOME55RXJPcUV1anRRTEs4OFJNVVVwVWVFVjMyOUhuTUNmd3JEVGFvTE0xWUd3ZVpHZFB3cE82UF9yM2tHT3pTZ2J2RWRKTmNWMzNJV0RITDNXaGlLSlRYWnJ6NmNNemlxMVYwMlZaeThScEl4TGV1QUQ5MFl4TGVmbmtTdmt4MGpLSkNXQ1F4akZBZWdRRQ?oc=5"
+  },
+  {
+   "data": "2026-12-04",
+   "fonte": "Google News",
+   "resumo": "Cemig programa desligamento de energia em ruas do Centro de Itabira neste domingo (Plantão Santamariense)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQQk5yUGU3bzc1eDlhMmV0b3hEX3VodW1qb0hYVVVLUzNlU2tEV2IzcDRzZ0FleE5iUUNmRlhWVjFfZ29XeVd3aVpiZEtRaGhuMjdKX244VWc4emZzcmZ4enN3bkVDZFc2cDM3ZDAxVFRNbTVQeW5SMFJ0ZDhfX3U3YkRBeVFES2hRa1R2dWNfV1JadWpPVUdiYVJWdldvdUt6OV9PX21ndXhOSzZpUXRjU2M5NFlmSTVnTWpzTHFLT2xUVkdZejNqYzV4WQ?oc=5"
+  },
+  {
+   "data": "2026-12-04",
+   "fonte": "Google News",
+   "resumo": "Cemig alerta para cuidados na instalação de enfeites de Natal para evitar acidentes (G1)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxNTUJBQjJlaXRxaUl0M2ctNHhGYkZDXzN6NVBqYnRidDNmUTB4aDdQbkpzQ2FneGVTNi1qSkhIbWdZMlg3a3o5dFN5OU12MjBfM1YycmllNTRNMnZCMVhYNmlQRk5CTDNZX3NGZlc5SGFueTdHQ2xIYjRHd0R2ckdnaklBamxzZlVMWWUwMVBVTHBCZkluT3lXbF9lVUtZS0NYSjRKVkRPSTJiWm80SFVOeGV2bnQya2hJM205TTZzT1NzRzhXeWpvTWZiV0N4Q0VNMHBwTURqd0NVZE1MTkZZQmxOUGU2ZnZHZEphb25qbXFGb05VNDJOQ0dFVWFVUnkyYTUw0gGDAkFVX3lxTE1NQkFCMmVpdHFpSXQzZy00eEZiRkNfM3o1UGpidGJ0M2ZRMHhoN1BuSnNDYWd4ZVM2LWpKSEhtZ1kyWDdrejl0U3k5TXYyMF8zVjJyaWU1NE0ydkIxWFg2aVBGTkJMM1lfc0ZmVzlIYW55N0dDbEhiNEd3RHZyR2dqSUFqbHNmVUxZZTAxUFVMcEJmSW5PeVdsX2VVS1lLQ1hKNEpWRE9JMmJabzRIVU54ZXZudDJraEkzbTlNNnNPU3NHOFd5am9NZmJXQ3hDRU0wcHBNRGp3Q1VkTUxORllCbE5QZTZmdkdkSmFvbmptcUZvTlU0Mk5DR0VVYVVSeTJhNTA?oc=5"
+  },
+  {
+   "data": "2026-12-03",
+   "fonte": "CVM IPE",
+   "resumo": "Comunicado ao Mercado: Cemig mantém a classificação \"A List\" no CDP",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1596576&numSequencia=1121282&numVersao=1"
+  }
+ ],
+ "perguntas": [
+  "Algum projeto em construção está atrasado ou acima do orçamento? (o atraso é estrutural?)",
+  "Quais concessões vencem nos próximos 10 anos e qual a chance de renovação/relicitação?",
+  "Há risco de uso político (crédito direcionado, dividendos, troca de gestão) no próximo ciclo?",
+  "O que precisaria acontecer para esta ação ser uma armadilha de valor daqui a um ano?"
+ ]
+}

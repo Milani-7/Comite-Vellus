@@ -1,0 +1,107 @@
+{
+ "quando": "2026-12-19T03:08:36",
+ "etapas": [
+  {
+   "etapa": "B3 · cotações (COTAHIST)",
+   "ok": true,
+   "detalhe": "+585 linhas; total 1,730,012 (2564 tickers) de 04/01/2016 a 18/12/2026",
+   "s": 158.7
+  },
+  {
+   "etapa": "CVM · cadastro",
+   "ok": true,
+   "detalhe": "2535 companhias; 0 mudanças registradas",
+   "s": 0.1
+  },
+  {
+   "etapa": "Universo automático",
+   "ok": true,
+   "detalhe": "27 empresas no universo: bancos/grande de varejo: 4; bancos/médio/nicho: 5; bancos/público/estadual: 6; holding_banco/holding de banco: 3; transmissao/misto: 6; transmissao/pure play: 3",
+   "s": 50.5
+  },
+  {
+   "etapa": "CVM · ITR/DFP",
+   "ok": true,
+   "detalhe": "+0 linhas contábeis; 40 empresas desde 2016; 0 documentos novos no índice (4259 reapresentações no total, todas as empresas)",
+   "s": 84.9
+  },
+  {
+   "etapa": "CVM · ações emitidas (composição do capital)",
+   "ok": true,
+   "detalhe": "+0 registros de quantidade de ações",
+   "s": 0.4
+  },
+  {
+   "etapa": "CVM · histórico de tickers (FCA)",
+   "ok": true,
+   "detalhe": "+0 (histórico de códigos de negociação por empresa)",
+   "s": 5.3
+  },
+  {
+   "etapa": "CVM · pareceres de auditoria",
+   "ok": true,
+   "detalhe": "+0; relatórios do auditor: Sem Ressalva: 357, Com Ressalva: 9",
+   "s": 1.7
+  },
+  {
+   "etapa": "CVM · IPE (histórico)",
+   "ok": true,
+   "detalhe": "+0 documentos IPE do universo",
+   "s": 6.5
+  },
+  {
+   "etapa": "BCB · IF.data",
+   "ok": true,
+   "detalhe": "+0 linhas; 17 bancos, data-base 201612 a 202609",
+   "s": 69.6
+  },
+  {
+   "etapa": "Universo · subgrupos e gravação",
+   "ok": true,
+   "detalhe": "87 linhas gravadas",
+   "s": 0.0
+  },
+  {
+   "etapa": "BCB SGS/Focus + Tesouro NTN-B",
+   "ok": true,
+   "detalhe": "SGS +3; Focus +0; Tesouro +0",
+   "s": 448.6
+  },
+  {
+   "etapa": "B3 · proventos",
+   "ok": true,
+   "detalhe": "+0 proventos",
+   "s": 22.5
+  },
+  {
+   "etapa": "B3 · desdobramentos e grupamentos",
+   "ok": true,
+   "detalhe": "+0 desdobramentos/grupamentos/bonificações",
+   "s": 64.8
+  },
+  {
+   "etapa": "B3 · quantidade de ações",
+   "ok": true,
+   "detalhe": "+0 (quantidade atual de ações pela B3)",
+   "s": 9.5
+  },
+  {
+   "etapa": "CVM · acionistas (FRE)",
+   "ok": true,
+   "detalhe": "+0 posições acionárias (FRE)",
+   "s": 2.9
+  },
+  {
+   "etapa": "Índices (Ibovespa)",
+   "ok": true,
+   "detalhe": "+1 dias do Ibovespa (Yahoo; índices setoriais são montados com as ações do universo)",
+   "s": 0.2
+  },
+  {
+   "etapa": "ONS · linhas de transmissão",
+   "ok": true,
+   "detalhe": "+1 linhas de transmissão",
+   "s": 0.3
+  }
+ ]
+}

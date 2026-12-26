@@ -1,0 +1,270 @@
+{
+ "schema": "vellus.dossie/1",
+ "data": "2026-12-26",
+ "ticker": "ABCB4",
+ "empresa": "ABC BRASIL",
+ "setor": "bancos",
+ "perfil": "médio/nicho",
+ "rank": 4,
+ "nota": 60.3,
+ "confianca": "alta",
+ "quadrante": "QUALIDADE",
+ "bate_cdi": true,
+ "retorno_implicito": 0.15642412766075603,
+ "pilares": {
+  "valor": {
+   "nota": 49.74734698530503,
+   "peso": 0.2,
+   "porque": "P/VP 0,84x (vs pares 54/100; histórico z +0,4); Desconto para o P/VP justo -18,3% (vs pares 54/100)"
+  },
+  "qualidade": {
+   "nota": 58.655824408746284,
+   "peso": 0.35,
+   "porque": "Inadimplência (E–H até 2024; ativos problemáticos 2025+) 4,6% (vs pares 90/100); Custo do risco 1,2% (vs pares 97/100)"
+  },
+  "momento": {
+   "nota": 70.43333333333334,
+   "peso": 0.1,
+   "porque": "Inadimplência (E–H até 2024; ativos problemáticos 2025+) (Δ12m) -0,1% (vs pares 90/100); Índice de eficiência (Δ12m) -39,8% (vs pares 97/100)"
+  },
+  "dividendo": {
+   "nota": 73.71380407776647,
+   "peso": 0.2,
+   "porque": "Dividend yield 12m (bruto) 11,4% (vs pares 90/100; histórico z +2,8); Cortes de dividendo (5 anos) 0,00 (vs pares 70/100)"
+  },
+  "risco": {
+   "nota": 53.3874372707798,
+   "peso": 0.15,
+   "porque": "Crédito / depósitos 2,70x (vs pares 10/100; histórico z +0,9); Razão de alavancagem 9,5% (vs pares 90/100; histórico z +0,8) | penalidade −5: concentração: PJ · Financiamento de Infraestrutura/Desenvolvimento/Projeto e Outros Créditos crescendo rápido"
+  },
+  "eventos": {
+   "nota": null,
+   "peso": 0.0,
+   "porque": ""
+  }
+ },
+ "numeros_chave": [
+  {
+   "indicador": "roe_12m",
+   "nome": "ROE 12 meses",
+   "valor": 0.1490494525068717,
+   "formato": "pct",
+   "delta_ano": -0.0043721252830286605,
+   "z_hist": 0.42807232521523225,
+   "percentil_pares": 0.3333333333333333
+  },
+  {
+   "indicador": "pvp",
+   "nome": "P/VP",
+   "valor": 0.8378270054066744,
+   "formato": "x",
+   "delta_ano": -0.011632558047868224,
+   "z_hist": 0.449779607197479,
+   "percentil_pares": 0.5333333333333333
+  },
+  {
+   "indicador": "pvp_justo",
+   "nome": "P/VP justo (Gordon)",
+   "valor": 0.6844689295267601,
+   "formato": "x",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.3333333333333333
+  },
+  {
+   "indicador": "retorno_implicito",
+   "nome": "Retorno implícito",
+   "valor": 0.15642412766075603,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.5714285714285714
+  },
+  {
+   "indicador": "npl",
+   "nome": "Inadimplência (E–H até 2024; ativos problemáticos 2025+)",
+   "valor": 0.045764780683398655,
+   "formato": "pct",
+   "delta_ano": -0.001356656775265891,
+   "z_hist": null,
+   "percentil_pares": 0.13333333333333333
+  },
+  {
+   "indicador": "cobertura",
+   "nome": "Cobertura",
+   "valor": 0.3090970492815261,
+   "formato": "x",
+   "delta_ano": -0.08177735346337933,
+   "z_hist": null,
+   "percentil_pares": 0.06666666666666667
+  },
+  {
+   "indicador": "formacao_npl_12m",
+   "nome": "Formação de inadimplência 12m (estimada)",
+   "valor": 0.020022564302950064,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.07142857142857142
+  },
+  {
+   "indicador": "custo_do_risco",
+   "nome": "Custo do risco",
+   "valor": 0.011740728284234378,
+   "formato": "pct",
+   "delta_ano": 0.0006166446395568827,
+   "z_hist": null,
+   "percentil_pares": 0.06666666666666667
+  },
+  {
+   "indicador": "eficiencia",
+   "nome": "Índice de eficiência",
+   "valor": 0.46345178925887226,
+   "formato": "pct",
+   "delta_ano": -0.39788897927726125,
+   "z_hist": null,
+   "percentil_pares": 0.6
+  },
+  {
+   "indicador": "basileia",
+   "nome": "Índice de Basileia",
+   "valor": 0.161796402088591,
+   "formato": "pct",
+   "delta_ano": -0.011156333195456003,
+   "z_hist": 0.04332868836595023,
+   "percentil_pares": 0.8666666666666667
+  },
+  {
+   "indicador": "cet1",
+   "nome": "Capital principal (CET1)",
+   "valor": 0.11869642396742,
+   "formato": "pct",
+   "delta_ano": 0.000687699431235006,
+   "z_hist": -0.20969726973203695,
+   "percentil_pares": 0.4666666666666667
+  },
+  {
+   "indicador": "credito_cresc_12m",
+   "nome": "Crescimento da carteira 12m",
+   "valor": 0.06952635204364843,
+   "formato": "pct",
+   "delta_ano": 0.15202333741935803,
+   "z_hist": null,
+   "percentil_pares": 0.4666666666666667
+  },
+  {
+   "indicador": "dy_12m",
+   "nome": "Dividend yield 12m (bruto)",
+   "valor": 0.11435832274459976,
+   "formato": "pct",
+   "delta_ano": 0.0038941877235026956,
+   "z_hist": 2.811474704574898,
+   "percentil_pares": 0.9333333333333333
+  },
+  {
+   "indicador": "momentum_12_1",
+   "nome": "Momentum 12−1",
+   "valor": 0.051649386769296424,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.6
+  }
+ ],
+ "o_que_mudou": [],
+ "riscos": [
+  "Crédito / depósitos 2,70x (vs pares 10/100",
+  "histórico z +0,9)",
+  "Razão de alavancagem 9,5% (vs pares 90/100",
+  "histórico z +0,8) | penalidade −5: concentração: PJ · Financiamento de Infraestrutura/Desenvolvimento/Projeto e Outros Créditos crescendo rápido"
+ ],
+ "eventos_recentes": [
+  {
+   "data": "2026-12-23",
+   "fonte": "Google News",
+   "resumo": "Banco ABC Brasil (ABCB4) aprova R$ 312,1 milhões em JCP (Investidor10)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNNXZXZEJSNTZJSnR0UzJpUGNGdWpobUJtSGlwLTBmTl9HQ2xQVDhhUmo1VUVNRnpaWWpURXhGWGU4M2llUGEyMkhDaVg0anRfelAwYlJ4RENGZURLQnB1dC1GdUNLUjY3VUtzN1psM2VITXNoRXdJekh4am9ubUgxYlBobVpPb001TVpiWHNVTnhqVUxxSzZJaXlPNHVqZ9IBowFBVV95cUxNanR4M1BtZ0RKbDRQOENncG93bTNoeGFIeUdCbkY2c2FqWkF4ejlhY3lqeUd1bFk2djNTM0s0RHN3amtNNDl4akIycmJvdHQ1Qm4tMVBCbWhZZW5KQW1RS1E3SGdoa0VtdUJmbDNQR2daZjZtc0NKTUdLb0tjcHFkWk92anJNWG1walVzYWZpZGxuTnBpWTQ5UDdWeW9TUEFGR2lR?oc=5"
+  },
+  {
+   "data": "2026-12-23",
+   "fonte": "Google News",
+   "resumo": "Momento B3: Axia Energia, Petrobras, ABC Brasil, Wiz e os principais destaque desta quaarta-feira (23) (ADVFN)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNNFE2RDI3VllTRTRVV2N3YjB2V1gyY19LWU1MXzBEdzZDNDVBT2V4YXI0aElCSWJ2QWNEQU1LbHVZTVYta3lFVVNqNWpCQ3FVT2xnWjl6aGszbWx2ZXJvblJFS1RUSDlzTHZfS0tVVm9zSFZkdV9sZHBTWWZqNnF3SzRfc2pDeVR2Q3dXMFVkU2RvUzBNR0VmTkY0aVRfVmQyWTR5WElpeFBxaFFsVlV3Y19nQ2ZheEF1YXlHQWhMa2xMRjVyOU5IZEN0RTI?oc=5"
+  },
+  {
+   "data": "2026-12-22",
+   "fonte": "Google News",
+   "resumo": "Banco ABC Brasil vai pagar juros sobre o capital no valor de R$ 312,1 milhões (Finance News)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPanRuZFdacW5zVzFxbDJKMUdiNS1mNGdyaTVPUnRUbHVVbTdiUlhPSHY5cHloYnVPbUYtRzFqUms0OHA4YW5ZUmtDdnRXT2FlOVozLVB5ZEQ2WDhFUVVOVmxsVGdJdmIwVUQxdWQ0bklneEhaMTV1U0xLcnYwa0dGY0h6dFNwcnJkc2dzM25lY2FtUGllMmJRRG1qTDFmQWlQdDd2Z0czNjkxNDJLX3Rvaw?oc=5"
+  },
+  {
+   "data": "2026-12-22",
+   "fonte": "Google News",
+   "resumo": "Fato relevante Banco ABC Brasil (ABCB4): o que muda no bolso do acionista (ativovirtual.com.br)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPVkFnX2x3enB1WmgtUV9QS0FNdGpndG84dGF0eElzNUZ4Tlh4QmpBeldYYzF6N0t0SE1xWm9zX0I1NlMyTUJuZHFXTmtwWWhQVlN4amVSdlp2QTg4SUVZM29xcFAydTd6dHhLM0VoVGxZWFB5bnZrRUVWc216SDllM09fVzRYNzFZaXNTVTJqX3NzQy1fNTBBQS00bW5zV2VqaGFqQWdTaGdZY1BfZmd5MmcyaDZzU0FC?oc=5"
+  },
+  {
+   "data": "2026-12-22",
+   "fonte": "Google News",
+   "resumo": "Banco ABC Brasil (ABCB4) aprova aumento de capital de até R$ 164,3 mi (Visno Invest)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOQVhMd1hiMUlwUll1bzdNa25pd3BJaXpXbjJUdHh6Tklic0F5eWtBOWVJa0ZQZmtlUU5Ld2dLSlg5cWhfU1pyMGZWUUlRMWVVR1pEVVRXa1Rja0ZsWWVXRy1WMWxXNFVSLVlaWURka3hsR1E2MzEtRzhzR1ItbUhNVlc5VFllMEY3d3hXZ1U3cV9TOFJQR2NNRFptbGpSRTlkbG9BOFFB?oc=5"
+  },
+  {
+   "data": "2026-12-18",
+   "fonte": "Google News",
+   "resumo": "ABC Brasil (ABCB4) (TradeMap)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFB1eWM2OV9kSXhWSGxnenp2eXVRQ1BUZ3RKbk1PTC1lcnNoQVZjQnFCZ3FyZjBOMXBiZlJHdkNXMk14NTZEMDRSRGR1SnQ?oc=5"
+  },
+  {
+   "data": "2026-12-17",
+   "fonte": "Google News",
+   "resumo": "BlackRock reduz participação acionária no Banco ABC Brasil (SpaceMoney)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQdm1rdzhRUTVoTi1OTVVYaEdLQlZQa3pLWWwwZjY2aVg1UGpNNUhZbkpyaUQ4eGlIVWtFeGl0UUY5bC1KRnZlSFBqdDRFb2hyQUk4X0ZKMDBSR2NvMEFjSTR5S3B6OVNMV1pYLWRCQmlENHpsNnhicFppMGFxakUtbEFkYmFDeXdQQWZ3ZUFaZmRLR24tcG5qQU4zME9ULURvNVdXekh2YjhrQQ?oc=5"
+  },
+  {
+   "data": "2026-12-14",
+   "fonte": "Google News",
+   "resumo": "Banco ABC (ABCB4): Indica novo diretor de Relações com Investidores (Acionista.com.br)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNT09sRE85clEyNUQwUXMwcG5tNUw4TEJxaVM0STYzUllFbVJPWVlzMWg2MkR0dWIwUFYtQVZuUzc5RVhXc3Noa2JVaUpnUkNFbTZ0RkdINFVRMUhzX1hfcU9kTzZzcENpQUlfTEhWM2s0QTdHSTBFcjF0ZWNhXzVPQkdheUsyX0x6VlBOUUNTOVY2VTZT?oc=5"
+  },
+  {
+   "data": "2026-12-11",
+   "fonte": "Google News",
+   "resumo": "Banco ABC Brasil (ABCB4) indica CFO Sergio Borejo para ser o novo DRI (Visno Invest)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOeklBQjZOVmtseHFlb2l2WVJPeGFvQjV4TTFQa3ZtTUVoR3FtOE9LQk9oVVg0bmkyaWw2elFsM04wQnFyVnY2NFFpVmtSRXYxTXRrVTNCRmhzVmVxaTFFdmN6bGxLQTF3MUQtc2lOdzJMbkQ1eEtyakRfMlJOQXBOMTFvVHBxdElUN2FDT193OFFyVkJrR0djU3d1a2NaZEs4V2VRRU1zenk?oc=5"
+  },
+  {
+   "data": "2026-12-11",
+   "fonte": "CVM IPE",
+   "resumo": "Comunicado ao Mercado: Novo Diretor de Relação com Investidores",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1600101&numSequencia=1124807&numVersao=1"
+  }
+ ],
+ "perguntas": [
+  "O crescimento em PJ · Financiamento de Infraestrutura/Desenvolvimento/Projeto e Outros Créditos é sustentável ou é apetite de risco fora do ciclo?",
+  "A cobertura está baixa: o banco precisará reforçar provisão (e cortar lucro) nos próximos tri?",
+  "Concentração: True — qual o plano para esse segmento?",
+  "Há risco de uso político (crédito direcionado, dividendos, troca de gestão) no próximo ciclo?",
+  "O que precisaria acontecer para esta ação ser uma armadilha de valor daqui a um ano?"
+ ]
+}

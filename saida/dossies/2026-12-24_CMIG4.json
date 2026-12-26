@@ -1,0 +1,232 @@
+{
+ "schema": "vellus.dossie/1",
+ "data": "2026-12-24",
+ "ticker": "CMIG4",
+ "empresa": "CEMIG",
+ "setor": "transmissao",
+ "perfil": "misto",
+ "rank": 5,
+ "nota": 49.5,
+ "confianca": "alta",
+ "quadrante": "QUALIDADE",
+ "bate_cdi": false,
+ "retorno_implicito": 0.0849805794802668,
+ "pilares": {
+  "valor": {
+   "nota": 44.46488580934487,
+   "peso": 0.25,
+   "porque": "Spread DY − NTN-B 10 anos -3,8% (vs pares 28/100; histórico z -2,6); EV/EBITDA 5,83x (vs pares 83/100)"
+  },
+  "qualidade": {
+   "nota": 50.87007892466666,
+   "peso": 0.15,
+   "porque": "Custo da dívida 12,5% (vs pares 72/100; histórico z -0,8); Margem EBITDA IFRS 21,9% (vs pares 6/100; histórico z +0,5)"
+  },
+  "momento": {
+   "nota": 69.26587301587303,
+   "peso": 0.1,
+   "porque": "EBITDA IFRS 12m (R$) (cresc. 12m) +34,0% (vs pares 83/100); Lucro 12 meses (R$) (cresc. 12m) +37,2% (vs pares 81/100)"
+  },
+  "dividendo": {
+   "nota": 47.30120720447843,
+   "peso": 0.25,
+   "porque": "Dividend yield 12m (bruto) 3,5% (vs pares 28/100; histórico z -1,1); Cortes de dividendo (5 anos) 0,00 (vs pares 83/100)"
+  },
+  "risco": {
+   "nota": 60.10579316630998,
+   "peso": 0.2,
+   "porque": "Volatilidade 1 ano 26,6% (vs pares 83/100); Dívida líquida / EBITDA 2,02x (vs pares 72/100; histórico z +0,2) | penalidade −5: controle estatal"
+  },
+  "eventos": {
+   "nota": 0.0,
+   "peso": 0.05,
+   "porque": ""
+  }
+ },
+ "numeros_chave": [
+  {
+   "indicador": "ev_ebitda",
+   "nome": "EV/EBITDA",
+   "valor": 5.831804200306741,
+   "formato": "x",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.2222222222222222
+  },
+  {
+   "indicador": "dl_ebitda",
+   "nome": "Dívida líquida / EBITDA",
+   "valor": 2.0195587061709874,
+   "formato": "x",
+   "delta_ano": 0.2138021715432732,
+   "z_hist": 0.16617518152837568,
+   "percentil_pares": 0.3333333333333333
+  },
+  {
+   "indicador": "dy_12m",
+   "nome": "Dividend yield 12m (bruto)",
+   "valor": 0.03480563423643055,
+   "formato": "pct",
+   "delta_ano": -0.04539458715642659,
+   "z_hist": -1.124391656279928,
+   "percentil_pares": 0.3333333333333333
+  },
+  {
+   "indicador": "spread_dy_ntnb",
+   "nome": "Spread DY − NTN-B 10 anos",
+   "valor": -0.03839436576356945,
+   "formato": "pct",
+   "delta_ano": -0.045194587156426595,
+   "z_hist": -2.576250105780549,
+   "percentil_pares": 0.3333333333333333
+  },
+  {
+   "indicador": "margem_ebitda",
+   "nome": "Margem EBITDA IFRS",
+   "valor": 0.21941385568815375,
+   "formato": "pct",
+   "delta_ano": 0.04849860388614699,
+   "z_hist": 0.48871655474896947,
+   "percentil_pares": 0.1111111111111111
+  },
+  {
+   "indicador": "payout_caixa",
+   "nome": "Payout (caixa)",
+   "valor": 0.6543379146113408,
+   "formato": "pct",
+   "delta_ano": -0.11518293726283857,
+   "z_hist": 0.6331623730323339,
+   "percentil_pares": 0.5
+  },
+  {
+   "indicador": "custo_divida",
+   "nome": "Custo da dívida",
+   "valor": 0.1248886791318698,
+   "formato": "pct",
+   "delta_ano": -0.024064287296839765,
+   "z_hist": -0.809592303301566,
+   "percentil_pares": 0.3333333333333333
+  },
+  {
+   "indicador": "retorno_implicito",
+   "nome": "Retorno implícito",
+   "valor": 0.0849805794802668,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.3333333333333333
+  },
+  {
+   "indicador": "pct_transmissao",
+   "nome": "% transmissão (estimado)",
+   "valor": 0.25256131513142704,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.4444444444444444
+  },
+  {
+   "indicador": "momentum_12_1",
+   "nome": "Momentum 12−1",
+   "valor": 0.04105520308723998,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.6666666666666666
+  }
+ ],
+ "o_que_mudou": [],
+ "riscos": [
+  "Volatilidade 1 ano 26,6% (vs pares 83/100)",
+  "Dívida líquida / EBITDA 2,02x (vs pares 72/100",
+  "histórico z +0,2) | penalidade −5: controle estatal"
+ ],
+ "eventos_recentes": [
+  {
+   "data": "2026-12-23",
+   "fonte": "Google News",
+   "resumo": "AGORA É LEI – Copasa e Cemig deverão oferecer opção de pagamento por cartão antes do corte de água e energia dos consumidores em Congonhas (Correio de Minas)",
+   "materialidade": 3,
+   "direcao": -1,
+   "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxPLS01SHI4Z3l6VnhzZGNOZmZzblVHZG10T1p5d3ZHMFZIbnl0ZkNRRjJMYWVidXhRUzRQZ1MzSjJaaFZJTTBJSUFBZXNJWUNmVEljaEROeGtSUjNaUjdhQzlKMjlGbTBtbXAzbUh3STZDeGdDRmpKemotVVJiUzBZWFZhTUVDZkxvU2k3SHlGaFJvc3Y4dWt6M2dFMlhyQk9rVHlpeUh3NmhpOFZhbng3WGdiWjJPLVVCYWpya05xamFSQjJZTVlSbHF4aDl0TjE3M240cGtwUC05V1hDLUl0NU4xN1RCU2JUNXZCd3N2YjlJZW9hM01PdXBWOW44TkdGR3hRMV9TY3RFUQ?oc=5"
+  },
+  {
+   "data": "2026-12-23",
+   "fonte": "Google News",
+   "resumo": "Cemig implanta sistema automático para garantir segurança no fornecimento de energia (RCWTV)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxObTFVeGt5VXdYZkVfcjRUNFJQYnh5a01vdG8wSzdPZElvWVBucTJjNHNiXzlxZlJYT1piSElFREFobEgwRG5Db2w5ZUxxN1VPU1VNUm8welVaWDh1UjFBUXVxQXg5VUFNT0R5LVlGZFVGVFczbFN2QThJT1c1bElJWmxsZ3JYMFdpQ3ZleThZWnhkUHN3VzFaQVdnZ0pMMFl6LXJrTG9FSkVrMXFpRThBU2ktcDVyREUz?oc=5"
+  },
+  {
+   "data": "2026-12-23",
+   "fonte": "Google News",
+   "resumo": "Cemig mantém duas hidrelétricas por mais 30 anos sem precisar ser privatizada (Moon BH)",
+   "materialidade": 3,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNalVrQjl6dEktakdzSGZVRnRLVU9DM3p5U0l1Y0VNVVZ5VzAyeTZndWh6cl9MTkZJWFhkd1NOS2tIbjRGZVpyVmhwVWJiWUVnT3llMWdyTEFDTWwyUzJEWnBDd1RSblQ3aW8zOGNTeXVDeHNDWFBBci1pWTNuSXdxWG9fbVZKTGZmTGRaU2RsaXpONmRzRF9qbDQ1TDdtNnBUOG1WOURtWEk?oc=5"
+  },
+  {
+   "data": "2026-12-23",
+   "fonte": "Google News",
+   "resumo": "Preço-alvo da Cemig elevado para R$ 14 pelo BofA após renovação de hidrelétricas (Investing.com Brasil - Finanças, Câmbio e Investimentos)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPb3NyQ214X2NfajhGc04zV09vWU90UEFLMGVHOWZSbkt5X3V0Q2hKM2pkWGN1ejEwSVNlRmF0TzU1dllMTUZkeFA5OEM3dnVEVkUyT3FKQnRWRVZPb2RmcWdZOHFvTXYtVUJmUFFrczQyZG53QnVOVklzS0VkTGtnX0NjUGFOVS01UlhOcllIa0ZldnRJbEdta2V5aWtFckNvTi00cGRtMmpEay0xaFdmZEJpdEJ5S3VzekN5UUVkY1VhaWlOblluMkFRNTNjMEh4U2hB?oc=5"
+  },
+  {
+   "data": "2026-12-23",
+   "fonte": "Google News",
+   "resumo": "Dmae homologa contrato de R$ 35,07 milhões com a Cemig (Regionalzão)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOREM1NUpjU3I0MWdzVHhiaFZKN3pIWlA1SGE5RTlZWXlIOTJoa3JfaXRIaU9ZUy03bmF3d2xBQnAxdExxZ2VUY3FkSmlyMVE4RGd5cktlRlM3UjZGblk4a0Q3WGJHaEZJeUQ2a3owd0FXR29iN3V1STVTWWVtRmxoSnR4LThnbFdua0dlS3ZndHRCYnlYY0pveUItUDk2andG?oc=5"
+  },
+  {
+   "data": "2026-12-23",
+   "fonte": "Google News",
+   "resumo": "Cemig segue deixando a zona rural de Dores de Campos sem luz (Portal Dores de Campos)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQS01aV2RWajllMzI2Z1MwUlB5c2I3c0YxQ3F0ZTVqQWdRak9ZaW82X1ViOXhFekRfT3ROZ2l6MzVLZlpGLVdodmZUVEpPdk1HZjZNLUN4QzRhMmNyY1dBVTlxbVpFckF3Rl9GTTBNTENCMTBBUlltT2ZNXzM2UjVjeW5nZGxUWlVWS1JEdXJMZC1fWHdlU1VYNHU0NDE?oc=5"
+  },
+  {
+   "data": "2026-12-23",
+   "fonte": "Google News",
+   "resumo": "Usina de Emborcação, que leva o nome de Theodomiro Santiago, segue com a Cemig por mais 30 anos (Engenharia é)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPZ284Q2VzVU13WFU4OUNrZFdIZVRRbjVoTmxqSjNNYlZNb1RGRTBYN1hrN2xRY2U4OG5OU1htN0VFc2puTms3dGg5WXBmQXBPNjQ5TnNOYTJhTndSRnB1SjRzcjhsWnVUd0JZTklnd1NLeHdlbXBFTnRfUF9CeXltQXlra3p5ejBw?oc=5"
+  },
+  {
+   "data": "2026-12-22",
+   "fonte": "Google News",
+   "resumo": "CEMIG ALERTA O PRAZO PARA REGULARIZAR CADASTROS E EVITAR PERDA DO DESCONTO NA CONTA DE LUZ (Rádio Difusora Ouro Fino)",
+   "materialidade": 2,
+   "direcao": -1,
+   "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNM3BlajNHdy1pSWhKSzdoc3dYUGxaYlpGcWl3WGdSbDA4dWRrSDlCMnMwWlFqYlJQRy1INVQ3aDZ0WV9lZHBUWTBPRzhSUFBhT3lJYTAwSm1lN0ltRzJhVl9aNng4cF94ZGIzWTFxYmdaUDRRT1NzQTRhVDBFak9PdGRQRFRoOGdDUzM3LVhFYmFaR3YzNXFKQUtRbG1velI3NUNFVksyaEhmZ0NJVHp4UHY0RVIzWTVkcXhNNUJvRUNwZE9LSlRac0xZb1hSaGo5ZXc?oc=5"
+  },
+  {
+   "data": "2026-12-22",
+   "fonte": "Google News",
+   "resumo": "Minas Gerais registrou 2,77 milhões de descargas atmosféricas entre janeiro e novembro de 2026, segundo levantamento da Cemig. O número representa um aumento de 97,1% em relação ao mesmo período do ano passado. Somente entre setembro e no (",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9rbnlmTkpEZkxtVjFjMkJfb1ptU3JIN0lsYnM3STBHeE15N0lwQzVvWFdKMUl4d3FodE14Q2Q2YjJoQ2dFQm5aR01IcGpYeHMyNmc?oc=5"
+  },
+  {
+   "data": "2026-12-22",
+   "fonte": "Google News",
+   "resumo": "Manutenção da Cemig pode afetar abastecimento de água em bairro da região Sudeste de Juiz de Fora nesta... (Acessa.com)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNZUREY3c1SXN4QUhuWXhLOWV6UVFsdUE2MHFlZVJyUXczNDQ4ZEJ2b3Y5d09TQnVja2FiLS1RRnJ0Mk9qRDQwSUhrdm9jWUpkMUtSU1BTZ3k3Y0NLTzNBcFp4YnVubDJ5Nmd4MExJQ3VhZFFSTW5LTTdpSWtab0U0X1o2eWFJc3FsQVdZeVpGQ0tUbVloY29DQnJyWlg2NklWZVMxaU9hc1hoNXRXUFVSaVJhYV96c1NVaUlDUEM0ZGhROWd3X01ZUHNnTTQwTzVFbnp5MVFjUHpSNjU0dVY0d1lXUlFCRG15ZzRkQtIB8gFBVV95cUxOMWw2dlNXczlFTVlhT0J0QkFrOG03Ukg1WUNQZDlVQXJaU3ZUblg3UklpU3hxN3lXeUMzd0JnUWhhcXFFMGp4TVpnTFcxakNWOUF0V0diMDlsand0TWZWUE9EYmprOGExaTBSZlE2SEJ4RmJ6ZlhMSWdWQnhETXVVOHdveWFzYlhtd0dXWGU1eDJlT1NjR0RoRm53d0Z1WlpDZGlTMktlSV9wb09tN2VJcUNpdlNLY0trMHg0WnVyaldtRnVabzA2R0JPNjBhMGVvOXBpcUJJZmlIelNFYW1wZDhCa1Y5TTlQcHgwT1BYWERNUQ?oc=5"
+  }
+ ],
+ "perguntas": [
+  "Algum projeto em construção está atrasado ou acima do orçamento? (o atraso é estrutural?)",
+  "Quais concessões vencem nos próximos 10 anos e qual a chance de renovação/relicitação?",
+  "Há risco de uso político (crédito direcionado, dividendos, troca de gestão) no próximo ciclo?",
+  "O que precisaria acontecer para esta ação ser uma armadilha de valor daqui a um ano?"
+ ]
+}

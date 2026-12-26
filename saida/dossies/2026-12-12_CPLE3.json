@@ -1,0 +1,231 @@
+{
+ "schema": "vellus.dossie/1",
+ "data": "2026-12-12",
+ "ticker": "CPLE3",
+ "empresa": "COPEL",
+ "setor": "transmissao",
+ "perfil": "misto",
+ "rank": 4,
+ "nota": 49.5,
+ "confianca": "alta",
+ "quadrante": "OPORTUNIDADE",
+ "bate_cdi": false,
+ "retorno_implicito": 0.1354144492602763,
+ "pilares": {
+  "valor": {
+   "nota": 52.091179992951886,
+   "peso": 0.2857142857142857,
+   "porque": "Spread DY − NTN-B 10 anos 1,8% (vs pares 83/100; histórico z +0,4); EV/EBITDA 8,40x (vs pares 28/100)"
+  },
+  "qualidade": {
+   "nota": 40.57186385388771,
+   "peso": 0.14285714285714285,
+   "porque": "% transmissão (estimado) 21,7% (vs pares 28/100); Margem EBITDA IFRS 27,3% (vs pares 17/100; histórico z +0,7)"
+  },
+  "momento": {
+   "nota": 71.76587301587303,
+   "peso": 0.09523809523809523,
+   "porque": "Lucro 12 meses (R$) (cresc. 12m) +55,6% (vs pares 94/100); ROE 12 meses (Δ12m) +4,9% (vs pares 83/100)"
+  },
+  "dividendo": {
+   "nota": 59.640785196126224,
+   "peso": 0.23809523809523808,
+   "porque": "Dividend yield 12m (bruto) 9,1% (vs pares 83/100; histórico z +0,6); Payout (caixa) 86,5% (vs pares 19/100; histórico z +1,5)"
+  },
+  "risco": {
+   "nota": 40.92662862519698,
+   "peso": 0.19047619047619047,
+   "porque": "Queda desde a máxima de 52 semanas -16,2% (vs pares 83/100); Beta 1 ano 0,99x (vs pares 17/100) | penalidade −5: controle estatal"
+  },
+  "eventos": {
+   "nota": 0.0,
+   "peso": 0.047619047619047616,
+   "porque": ""
+  }
+ },
+ "numeros_chave": [
+  {
+   "indicador": "ev_ebitda",
+   "nome": "EV/EBITDA",
+   "valor": 8.39698845616965,
+   "formato": "x",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.7777777777777778
+  },
+  {
+   "indicador": "dl_ebitda",
+   "nome": "Dívida líquida / EBITDA",
+   "valor": 2.6500432770212896,
+   "formato": "x",
+   "delta_ano": -0.18711245488673844,
+   "z_hist": 0.4506869972596657,
+   "percentil_pares": 0.5555555555555556
+  },
+  {
+   "indicador": "dy_12m",
+   "nome": "Dividend yield 12m (bruto)",
+   "valor": 0.09136481871091644,
+   "formato": "pct",
+   "delta_ano": -0.0021672380880132097,
+   "z_hist": 0.6197462309027222,
+   "percentil_pares": 0.8888888888888888
+  },
+  {
+   "indicador": "spread_dy_ntnb",
+   "nome": "Spread DY − NTN-B 10 anos",
+   "valor": 0.01786481871091644,
+   "formato": "pct",
+   "delta_ano": -0.0022672380880132126,
+   "z_hist": 0.3800612555026487,
+   "percentil_pares": 0.8888888888888888
+  },
+  {
+   "indicador": "margem_ebitda",
+   "nome": "Margem EBITDA IFRS",
+   "valor": 0.2727833036628909,
+   "formato": "pct",
+   "delta_ano": 0.03320420378944022,
+   "z_hist": 0.7252573676429295,
+   "percentil_pares": 0.2222222222222222
+  },
+  {
+   "indicador": "payout_caixa",
+   "nome": "Payout (caixa)",
+   "valor": 0.8647517026606227,
+   "formato": "pct",
+   "delta_ano": -0.15379993890766086,
+   "z_hist": 1.4596387218764724,
+   "percentil_pares": 0.875
+  },
+  {
+   "indicador": "custo_divida",
+   "nome": "Custo da dívida",
+   "valor": 0.14716360523094058,
+   "formato": "pct",
+   "delta_ano": -0.015438348126653179,
+   "z_hist": 0.06772374285223565,
+   "percentil_pares": 0.6666666666666666
+  },
+  {
+   "indicador": "retorno_implicito",
+   "nome": "Retorno implícito",
+   "valor": 0.1354144492602763,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.7777777777777778
+  },
+  {
+   "indicador": "pct_transmissao",
+   "nome": "% transmissão (estimado)",
+   "valor": 0.21722893255820655,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.3333333333333333
+  },
+  {
+   "indicador": "momentum_12_1",
+   "nome": "Momentum 12−1",
+   "valor": 0.18895989186866902,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 1.0
+  }
+ ],
+ "o_que_mudou": [],
+ "riscos": [
+  "Queda desde a máxima de 52 semanas -16,2% (vs pares 83/100)",
+  "Beta 1 ano 0,99x (vs pares 17/100) | penalidade −5: controle estatal"
+ ],
+ "eventos_recentes": [
+  {
+   "data": "2026-12-11",
+   "fonte": "Google News",
+   "resumo": "Copel anuncia R$ 92,2 milhões em investimentos e nova subestação para reforçar rede em União da Vitória (Cenário Energia)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxONEFjSTJ3Q2xYeFVrSEdEZHFNblhhN1REbmtJc1F6aFUxcHJxRUgzcGpMQ0h4WlZ3ZV8yblVaQmk3Y3FKUm53T2E1cW9Hby13ZUdBTjFzVmdGWkMzZmR4cWxZSFpfVG5VVmFKMGZmVnI2ZjBkcmg5MXZaZ1FGandqTTExQ1lxcDBCYzM3NHYybkNBSUU?oc=5"
+  },
+  {
+   "data": "2026-12-11",
+   "fonte": "Google News",
+   "resumo": "Subestação São Gabriel em União da Vitória: Copel anuncia investimento de R$ 60 milhões e obras a partir de 2027 (Folha de Curitiba)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQOWtjY09IXzNaa1JTNmFzbE1YeVRuclE2V0J0XzhjRHdEdEcydG11TURQVVdiZXhyMEZ0QmJyQ2dxNEVpTFhtR05QUW5IVDhfZXlSTkd6c1Z3dXp0eHV4YTUxM2FMenNiQVBoa1RyWUpxS1l5YzRwR0trM0RyOXdWNTgxMA?oc=5"
+  },
+  {
+   "data": "2026-12-11",
+   "fonte": "Google News",
+   "resumo": "Copel anuncia investimento de R$ 60 milhões em nova subestação no Paraná - aRede (aRede)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOb3lGWHd6OVd4UmZIajRoMFphOWZMdnJTOUVmRFZYMno2SVRyM2NHeENNVG4wV3pkTGhWQmFzd19ycUVSMkNtSTFpY0k5N2MzZHhNamRKU0tXU0JPTDRqMVFYd09tRVNoN28tUzlVRXVyUVpLdTlLTU9uYUpiZGtoNy1QNFpuR2ZIdF93eERNRG1HRjFvZWhQT3puX0tPWDAxNkFnelVzV3J4RzjSAbMBQVVfeXFMUDhHb0RzM2ljTjliNUdJanRpT3hqSlNVWUphRU5DVU1FeHZTaEJTeG9UQVpZY3FiU25BTXlCS0VvWVFFRk9jRDRLaXFCMDZNUHIzVkJ4SE1sVnc3ZUQ2NFFBRE5tc0ZOUWFoY0xiWGpfek1WcHFEeVRGWUJhWEVVQjJXOTE5eGdmal9UNVlZRUlrRHZ5SDBCSWRPQTZmc0lwc0JLZDlsT0QybnNmRGR2UUc0a1E?oc=5"
+  },
+  {
+   "data": "2026-12-11",
+   "fonte": "Google News",
+   "resumo": "Aneel visita Copel para conhecer rede de medição inteligente (Diário do Sudoeste)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNd1FoMnpOOW5YVzdiWUpxSzJMX01UdUptYTRjR2RrLTFwei1melZXU0FNbU5GX0hwV2lHeUN3WUVWT2plbWpZOGpfakl3aG9SMmhuSzcxSXpaYmVLZWgxRmpOdW8tV2p6M1NCcjdjZ2kzeUFST0RleDBoMTFNcXh6YXBTYTBxd0JCNGlYN05ONXpibUJMQndkbQ?oc=5"
+  },
+  {
+   "data": "2026-12-11",
+   "fonte": "Google News",
+   "resumo": "Copel e Sanepar reestabelecem serviços após temporal no Paraná (Tribuna do Paraná)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxONzkxbXNXeGpfaTViMVA2dEZrT0QtZ1BRV2JpUi0tY1BycUlBVGw4eEhMNnQ5MmxqdFJkZEpzNVlXaWgyTkdqZFh4Y2Vxa2xadlNzdUtfUGlTaml6ZHVvbGJTRjN3TFpULUlpT0xQM3RuVlg0S2I4bjc0RGRPQ2kwdWtvSnV3Zks4cVRLVUl1czdpdmt4MWlsYUFhVk1HZ9IBowFBVV95cUxObngteE8xby1qNzVZUEROM3BLYjZwY3JldzNGUnBUOTNQZGhuMHZPcUI1dmVyRzlPLW5JdXJmbUY4RGJsd1NlcDAxMW84MWl0bVIyTGtkdlhaVnBNaXZaUjJnUXBlU0hKMklCY0d5ZWVBQW9PakwtZzZxYWM1ZzRvMFB5V05wWmZuTURLZ3lTWkgtOXI3MkU4bVNKbkdpN2N6d3ln?oc=5"
+  },
+  {
+   "data": "2026-12-11",
+   "fonte": "Google News",
+   "resumo": "Araucária será a primeira cidade do Paraná a receber novos organizadores de cabos da Copel - aRede (aRede)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQeThMOVFLUENTWEQzMkJLNkZRcW1xTnA4bzJ0ay1HTUdiblh6RnB4elRzNFNuenBEd0Nqcm0wYkpRQlR6YzhzQXZtd0kxSTZZTWM2ZnRaRy1RRTlTNXBLNmVfSVlOX29sNUUxR3ZDbWlGcjVqc205OE9xTF9xSURHVkVnUy1JdWstYnZ6SlFqZ1Itb3AtX0o5SElXcHRaaWRRVWROMmg3RHJScGNFTVZGY0tfeDdxYTFWaUNLekhkTEZnbjk5bW5MRNIB0AFBVV95cUxOU01SVWYxcEV5MmdLUHVOcWVqakxHU1hkQjl1THZyS3BsbDc2QTB1cUxiT2s4Z2ZGZjg3dTR3QWhJT1k1LWNIMGM1UHUyVUlIeG9FbWhCaHV3SmZlMGxqZV9OVzRDQ1JYRlA5R25jcTV5Y2VUQVRHOGtoRXVTWEtTUEdsWjMzdDlyMW9aTjdwaUw5TjJJOUItZHBhUzlqRDhnaFJsbmdfODlXcVVjNENzLURTWkJOeDJEdVJ3SEVtcktNRWs3TnQ2ZWotVElWNVpF?oc=5"
+  },
+  {
+   "data": "2026-12-11",
+   "fonte": "Google News",
+   "resumo": "Com investimento de mais de R$ 8 milhões e reforço de equipes, Copel inicia a Operação Verão (Correio do Lago)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxORHZNaEVOZVZGeEE0TWJpNVlNbVExSFlvY1pJcDlWQm00RTBaQkwzUFl5amNWVlRHSzREajdSemd1MDMycVFKdEM0YXZNT3NzYjlXNl9CclJIVXJZNEdsNWNDR0VXanlLR1B3V0ltQVVtNDRsdTVmSlVPMlZSR0JxYVRvVURKTWx5Mjd4N1J2ZmVBd21uR1JUX1FqT1RQMlE1cXNnaDdDUWtqclBidUhQS2VWcFNiNjVZc1FheFlGTFRoVXhPWl9hVFdjV1ZONURpYzh0eHV3?oc=5"
+  },
+  {
+   "data": "2026-12-11",
+   "fonte": "Google News",
+   "resumo": "Procon de Beltrão e outros 50 cobram explicações da Copel (Diário do Sudoeste)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNWVdneWhkWHowVTl0MmQ4MExXNnYtWU1aNmFZN1pGMmt2T3RQelladE1Wc1dQejRvVVh4aG1SZ3NwMVgwbzhWVnNMTFJvUFh4S2xHMmQ3OVlIMUE1OVBBaEYteEpuRVVzcGoxZTludnVSeUZTY2JUUUJjLWJiYXZvZi1wQkJ0NG5mNGF4MHFkTDZvOTJz?oc=5"
+  },
+  {
+   "data": "2026-12-11",
+   "fonte": "Google News",
+   "resumo": "Em parceria com a Prefeitura de Araucária, Copel testará novo equipamento para organizar cabos de internet em postes da região central (O Popular do Paraná)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxObzFldFJCSDNJUEpkVkhRalh4eEVjTFMwd0V1R2JpbWJYS3QxYXI0ZldlLURDTm84RjVFR000bDEya0FVOTJWR1VDY2dvTmtkWmpIMVBtZzNQUVBOeEhyRnM3NDZEOWxRaGxEMkhKcnk1c3hXYzZ2TXJEbnB2YW41akh6dURLNERpSy1TLTZHUEpuRm1zM0NZWkFkelIwYlNuSHlyQWhFcjJHemZ1VHlIZEl4eUNGbWYzN3F3a1lVbXBLWHhHLU1Eb2QyQXJ0NEdYaURxdGx4dUdZZXI2clctRjg0eVZFbGxrX2wwbThnWVdRQQ?oc=5"
+  },
+  {
+   "data": "2026-12-11",
+   "fonte": "Google News",
+   "resumo": "Lucro da Copel cresce 79,7% no 3º trimestre, para R$ 688,4 milhões (CNN Brasil)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNOWZLSnQtdGVaRXA1dnRhVUlobFBfeGwta0ppd3luVjhoamZhRk9vY3g4dlpFNjdHcVl5eUNtcW1BRGcwdmRHS1VXbmpCWHItUERzYU5faExBQ3FQWjBSZmhNTDhndFFjR2VhekdhU2xTTEZtdnY5MEFtS01xVm51cjFaRlN1RE5TSTI1SXdOZ2xZNGpjM0xwcVJjSXpDQQ?oc=5"
+  }
+ ],
+ "perguntas": [
+  "Algum projeto em construção está atrasado ou acima do orçamento? (o atraso é estrutural?)",
+  "Quais concessões vencem nos próximos 10 anos e qual a chance de renovação/relicitação?",
+  "Há risco de uso político (crédito direcionado, dividendos, troca de gestão) no próximo ciclo?",
+  "O que precisaria acontecer para esta ação ser uma armadilha de valor daqui a um ano?"
+ ]
+}

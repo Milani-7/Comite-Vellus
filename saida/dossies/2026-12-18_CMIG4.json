@@ -1,0 +1,232 @@
+{
+ "schema": "vellus.dossie/1",
+ "data": "2026-12-18",
+ "ticker": "CMIG4",
+ "empresa": "CEMIG",
+ "setor": "transmissao",
+ "perfil": "misto",
+ "rank": 3,
+ "nota": 53.4,
+ "confianca": "alta",
+ "quadrante": "OPORTUNIDADE",
+ "bate_cdi": false,
+ "retorno_implicito": 0.1053544558565895,
+ "pilares": {
+  "valor": {
+   "nota": 50.83129629074317,
+   "peso": 0.25,
+   "porque": "Spread DY − NTN-B 10 anos -1,7% (vs pares 39/100; histórico z -1,1); EV/EBITDA 5,87x (vs pares 83/100)"
+  },
+  "qualidade": {
+   "nota": 50.87007892466666,
+   "peso": 0.15,
+   "porque": "Custo da dívida 12,5% (vs pares 72/100; histórico z -0,8); Margem EBITDA IFRS 21,9% (vs pares 6/100; histórico z +0,5)"
+  },
+  "momento": {
+   "nota": 69.26587301587303,
+   "peso": 0.1,
+   "porque": "EBITDA IFRS 12m (R$) (cresc. 12m) +34,0% (vs pares 83/100); Lucro 12 meses (R$) (cresc. 12m) +37,2% (vs pares 81/100)"
+  },
+  "dividendo": {
+   "nota": 55.55930981632574,
+   "peso": 0.25,
+   "porque": "Cortes de dividendo (5 anos) 0,00 (vs pares 83/100); Dividend yield 12m (bruto) 5,7% (vs pares 39/100; histórico z -0,2)"
+  },
+  "risco": {
+   "nota": 60.10579316630998,
+   "peso": 0.2,
+   "porque": "Volatilidade 1 ano 26,6% (vs pares 83/100); Dívida líquida / EBITDA 2,02x (vs pares 72/100; histórico z +0,2) | penalidade −5: controle estatal"
+  },
+  "eventos": {
+   "nota": 3.595311784364725,
+   "peso": 0.05,
+   "porque": ""
+  }
+ },
+ "numeros_chave": [
+  {
+   "indicador": "ev_ebitda",
+   "nome": "EV/EBITDA",
+   "valor": 5.871831850641672,
+   "formato": "x",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.2222222222222222
+  },
+  {
+   "indicador": "dl_ebitda",
+   "nome": "Dívida líquida / EBITDA",
+   "valor": 2.0195587061709874,
+   "formato": "x",
+   "delta_ano": 0.2138021715432732,
+   "z_hist": 0.16617518152837568,
+   "percentil_pares": 0.3333333333333333
+  },
+  {
+   "indicador": "dy_12m",
+   "nome": "Dividend yield 12m (bruto)",
+   "valor": 0.05722292002582369,
+   "formato": "pct",
+   "delta_ano": -0.02297730136703345,
+   "z_hist": -0.20713444250480004,
+   "percentil_pares": 0.4444444444444444
+  },
+  {
+   "indicador": "spread_dy_ntnb",
+   "nome": "Spread DY − NTN-B 10 anos",
+   "valor": -0.016677079974176306,
+   "formato": "pct",
+   "delta_ano": -0.02347730136703345,
+   "z_hist": -1.1437607359623971,
+   "percentil_pares": 0.4444444444444444
+  },
+  {
+   "indicador": "margem_ebitda",
+   "nome": "Margem EBITDA IFRS",
+   "valor": 0.21941385568815375,
+   "formato": "pct",
+   "delta_ano": 0.04849860388614699,
+   "z_hist": 0.48871655474896947,
+   "percentil_pares": 0.1111111111111111
+  },
+  {
+   "indicador": "payout_caixa",
+   "nome": "Payout (caixa)",
+   "valor": 0.6543379146113408,
+   "formato": "pct",
+   "delta_ano": -0.11518293726283857,
+   "z_hist": 0.6331623730323339,
+   "percentil_pares": 0.5
+  },
+  {
+   "indicador": "custo_divida",
+   "nome": "Custo da dívida",
+   "valor": 0.1248886791318698,
+   "formato": "pct",
+   "delta_ano": -0.024064287296839765,
+   "z_hist": -0.809592303301566,
+   "percentil_pares": 0.3333333333333333
+  },
+  {
+   "indicador": "retorno_implicito",
+   "nome": "Retorno implícito",
+   "valor": 0.1053544558565895,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.4444444444444444
+  },
+  {
+   "indicador": "pct_transmissao",
+   "nome": "% transmissão (estimado)",
+   "valor": 0.25256131513142704,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.4444444444444444
+  },
+  {
+   "indicador": "momentum_12_1",
+   "nome": "Momentum 12−1",
+   "valor": 0.04781650374098945,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.4444444444444444
+  }
+ ],
+ "o_que_mudou": [],
+ "riscos": [
+  "Volatilidade 1 ano 26,6% (vs pares 83/100)",
+  "Dívida líquida / EBITDA 2,02x (vs pares 72/100",
+  "histórico z +0,2) | penalidade −5: controle estatal"
+ ],
+ "eventos_recentes": [
+  {
+   "data": "2026-12-17",
+   "fonte": "Google News",
+   "resumo": "Em coletiva na diplomação, Cleitinho liga ao vivo para presidente da Cemig e pede corte de R$ 30 milhões; assista (Ivaipora Online)",
+   "materialidade": 3,
+   "direcao": -1,
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNdEtncWZQZGY3THh2QVNGVXRBbktlVmt3MXpwOC1qMWdDWldxODM0NWRXOFExN1FiT3BkdmxvMEpNNEpIc3ZXdU95RU1SRlV0bzhrTVpmeDAwcXAxNDZzUEhUeFJvOGFlSi1vbXEzR0RKQl91bkV2d003SEdlTjBhZjdGOUI3SnVDM1VzdDBMQlNXY0hVLUVz?oc=5"
+  },
+  {
+   "data": "2026-12-17",
+   "fonte": "Google News",
+   "resumo": "Contrato da Cemig com o Minascentro prevê R$ 12 milhões em cinco anos, e não R$ 30 milhões, como disse Cleitinho (O Fator)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxObWhRZFNwZEtRN3ZGdjFpSHI0UHBSUmZ3QVNsSHN1dUw3aVRzdW1KclloTXJmc3IxSTJ1M29MTHRnekhLM1dZRjdqNnpMS1dUdkJiSHp0MEp5UmNTREg1R3ZKbXVlaTRURDlURXppQkxUZVd3MWZhbmI0TXdJZG1FUWhQLVA2VjhhY1VQdnZEZVFzOFRkWjlLbVNReXVhNlVhVnFyTElQQVYtbG5xMDZ1NHBlUlIzWTdFMEhTWV9DMFU1eE1CU1dVNE9ydzNHSXNjUC1ZWnhzMA?oc=5"
+  },
+  {
+   "data": "2026-12-17",
+   "fonte": "Google News",
+   "resumo": "Cleitinho liga para presidente da Cemig em coletiva e manda cortar patrocínio do Minascentro (O Tempo)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQSk5iT0pmajdQdlkxUXBNZXlDQ0RSV0stVkVNSENHOWVEZ2ZzUXFGMVZjOEExSDZfVngyRnR1R0lWZ3BvRlAtVk1xVmVKQ2JzdlVreTM0WEZfaHVxdEVzMHo0UXA5dmxYM0NDTDlacWJ3NEpQMUtvNWlZR2Q4QnFUcEtaQ0tZRjlZZW9pTVlpQmVNOFR3bjU1OW51ejBzd2FJTGxkNVVHM2dNVFNHV3RSbW5DdWJnelVtR0pKTFc1aWxaWG43MEE4b05SYjVzY2Ixb3I2eQ?oc=5"
+  },
+  {
+   "data": "2026-12-17",
+   "fonte": "Google News",
+   "resumo": "Cemig continua restabelecimento de energia de 6 mil imóveis em BH (Estado de Minas)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPeFJBNU5wNzhSb1FnczZudUVLenR2N1NOdkhObUlVdnJpeHZrRWN1WXZGdjBKWjMyZ21tRDYxRXgwbjZfRm5fVlRyTzJWWFJZcTJ5UEktSE5xTkpFdHFQMzF0OHBFZVljWlRLNFdkWnJ6Ui11T1lPT2o1dzN6RHpDSHRrMmRfUGRDczI1NVN2Yk1tU0lVa3lSRDYtRW5CMlFsUzN1NXBPa01fMmMtTXBTR2J2ZV8xdw?oc=5"
+  },
+  {
+   "data": "2026-12-17",
+   "fonte": "Google News",
+   "resumo": "Cleitinho cancela patrocínio de R$ 30 milhões da Cemig ao Minascentro (Metrópoles)",
+   "materialidade": 2,
+   "direcao": -1,
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQQnFORWFGWXVxaVdKd1lCUlhNaThITHdSd21jQzNfallEcHNoWVVoYWhqTGc5b2JxUDhtM0dHMFhzN0tueFVqQWh5REQ0MWhXRGE4d1BpcHE4MV9qU0VGZXRYNks2ajZyT1JwNWR4aVI3RDUzdmtvUFJXX2YzVG9pbjJTRWpteXdBRDhiWFdRWml5aUIzeTNCak0xNUJyc25SSWZKcGtWUGMxSFNw?oc=5"
+  },
+  {
+   "data": "2026-12-17",
+   "fonte": "Google News",
+   "resumo": "Cleitinho pede fim de patrocínio de R$ 30 mi da Cemig (Rede 98)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNUU10a1g5aFBaN2lzRlNuWTRmRVdrVmdnWlN2bEhsaUpKb1Q0NzdKa3NjeThodkdJUzFEcmFBSGg3RHl3ZWxBei11NjByMlFnNFJyemdyeTdQRG5WNU9yUTRpSUR2TS1CdU1UbTY4VGZIblRMOFQwbklkYWdRbEJmdkx3NDhqakRHUG9Jcm5hRWwtb25wMUltUUt1aHBtWlMyMHNVMmJCdmVkaFRhUTl2N2xGZEE5OEpnMHVZbjdIYl9ZbGhycFhtbGJxTTRNUkJoSUtzSGJWMjVpUkxKbGhXQWtPdFBoYmUwbzRsRUhBNmFHMGdzVkx2eg?oc=5"
+  },
+  {
+   "data": "2026-12-17",
+   "fonte": "Google News",
+   "resumo": "CMIG4: acordo de R$ 329,5 mi é pago até 18/12 (ativovirtual.com.br)",
+   "materialidade": 2,
+   "direcao": 1,
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNZW9LS2g3UWhSWnR4Rl82dmlfTndTNk9hR0Zxckp6M1p1ZXdTb1hmcHVYalBXZktUcngydnNOZUtXOTZNNnZxTFNkdzRsOFBnQ3lHdGpqeWIyd0VSZnRheURwbmMzZkxDay1YSldBZkVUTEhXM00ya3lBOE9SOXRIbFZPY3lEam9tNFhkWEVDUk0tZw?oc=5"
+  },
+  {
+   "data": "2026-12-17",
+   "fonte": "Google News",
+   "resumo": "Carretinha com máquina Bobcat atinge poste e mobiliza Cemig no bairro Jusa Fonseca, em Divinópolis (BH 24 Horas)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOaDJXWEo1UWpHQlgtSXBaaVVTOVhmVjltRnJkdTV3dUpEVVNuMkUtSU1jWURQakhscWJCYnU0WlNUVHJBejhRemdPeUxnYjhZcUROMnlkTkJuNTR4TEdzcko3UXItMHFzQk9EZDBtcGFHNzY3SVhuVGp1U2VLNDUtdm00UE1Icl9pcENOOWZLcEdpcDlUNDRGWlBHUEtjQ3FFdjZlYmhBSm9pVGZwWXl2T3VMcDlpZ0dmaDhhUnVPY1lLakhTV3ZkUi1OVXdZdkNqOGZhZGt6OUVNRVMzbjhFS0d4VFluMDBV?oc=5"
+  },
+  {
+   "data": "2026-12-17",
+   "fonte": "Google News",
+   "resumo": "Cemig fará pagamento de R$ 329,5 milhões para encerrar disputas com governo mineiro (ADVFN)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPejJvQmNpbm14T055eXRWQzRMWDd6aTNVVnpXdVBvSzAxWXZpSHd1ZlpicnpoTnJzQ3NFbDV4WnNXNU9JeTdOVVh1b1YyX05SelhVOEQ5dGV3Zkwza3RBSXZTX2FUNUZYcmtLM1g3MkdVaWhnWVozOVJBaURkelJlbm9jVG5lWmExRGtkWHRqdzd4WmxJNzhFS0tKZ1NhUDIzb3pob09hYWtFMUJPOU5jZ0p5c3JiaVNjQ0E?oc=5"
+  },
+  {
+   "data": "2026-12-17",
+   "fonte": "Google News",
+   "resumo": "'Ataque de fúria' em loja e temor de funcionários marcam bastidores de possível indicada à Cemig SIM (O Tempo)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMipAJBVV95cUxNMUljUy1DNXNrSHVJYnk2bXJ4QlZ3VU4yQk5UOXUwS1BGLTVla0dRZUhXUUhXZlFtOHpsQl9VZWg4YnRBUzBCUHJVUmY4dDlBSjIxRDdWXzVMQ29rYXg3Sk9NWmxpb3lhdmFfYUtoZThYUFMxSHVWMWlpdG0xaEdhRTA2YXo5SnFQR2txVWlucVlLQklmQkVEbFpNSVUzVFM1NlRYeng2MFU5WndEalVsZzNkVHNtcWRfOVdPTmUxUGNuRTNPVDBBRWRUTEY4c0hfSHVoS1RtUjFZNWo5enpoLUZSbmhYLTZYOUQtcFh3bzRHeUpwenFrOGZuVjFYY21LT1R3dnlaMjRocTRKNlI2dHFlQkJSY2xaOHRpaDNsTVBnMWk5?oc=5"
+  }
+ ],
+ "perguntas": [
+  "Algum projeto em construção está atrasado ou acima do orçamento? (o atraso é estrutural?)",
+  "Quais concessões vencem nos próximos 10 anos e qual a chance de renovação/relicitação?",
+  "Há risco de uso político (crédito direcionado, dividendos, troca de gestão) no próximo ciclo?",
+  "O que precisaria acontecer para esta ação ser uma armadilha de valor daqui a um ano?"
+ ]
+}

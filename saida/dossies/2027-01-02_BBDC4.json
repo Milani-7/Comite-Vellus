@@ -1,0 +1,267 @@
+{
+ "schema": "vellus.dossie/1",
+ "data": "2027-01-02",
+ "ticker": "BBDC4",
+ "empresa": "BRADESCO",
+ "setor": "bancos",
+ "perfil": "grande de varejo",
+ "rank": 3,
+ "nota": 52.0,
+ "confianca": "alta",
+ "quadrante": "OPORTUNIDADE",
+ "bate_cdi": true,
+ "retorno_implicito": 0.14145346415065557,
+ "pilares": {
+  "valor": {
+   "nota": 57.90129424606936,
+   "peso": 0.19047619047619047,
+   "porque": "P/VP 0,72x (vs pares 61/100; histórico z -1,2); P/L 5,54x (vs pares 54/100; histórico z -1,8)"
+  },
+  "qualidade": {
+   "nota": 34.538666867347274,
+   "peso": 0.3333333333333333,
+   "porque": "Formação de inadimplência 12m (estimada) 6,7% (vs pares 25/100); ROE 12 meses 13,8% (vs pares 23/100; histórico z -0,0)"
+  },
+  "momento": {
+   "nota": 66.63333333333333,
+   "peso": 0.09523809523809523,
+   "porque": "Inadimplência (E–H até 2024; ativos problemáticos 2025+) (Δ12m) +0,4% (vs pares 77/100); Índice de eficiência (Δ12m) -4,9% (vs pares 83/100)"
+  },
+  "dividendo": {
+   "nota": 61.4969201872433,
+   "peso": 0.19047619047619047,
+   "porque": "Dividend yield 12m (bruto) 11,4% (vs pares 83/100; histórico z +1,5); Cortes de dividendo (5 anos) 2,00 (vs pares 10/100)"
+  },
+  "risco": {
+   "nota": 46.56889760206238,
+   "peso": 0.14285714285714285,
+   "porque": "Peso da maior modalidade 15,8% (vs pares 97/100); Folga sobre Basileia mínima 5,5% (vs pares 70/100; histórico z +0,5) | penalidade −5: faca caindo (queda forte recente)"
+  },
+  "eventos": {
+   "nota": 100.0,
+   "peso": 0.047619047619047616,
+   "porque": ""
+  }
+ },
+ "numeros_chave": [
+  {
+   "indicador": "roe_12m",
+   "nome": "ROE 12 meses",
+   "valor": 0.138424593994463,
+   "formato": "pct",
+   "delta_ano": 0.002037828108801626,
+   "z_hist": -0.021008860630520647,
+   "percentil_pares": 0.26666666666666666
+  },
+  {
+   "indicador": "pvp",
+   "nome": "P/VP",
+   "valor": 0.7185576700392009,
+   "formato": "x",
+   "delta_ano": -0.4889896112580321,
+   "z_hist": -1.201517298745998,
+   "percentil_pares": 0.4666666666666667
+  },
+  {
+   "indicador": "pvp_justo",
+   "nome": "P/VP justo (Gordon)",
+   "valor": 0.507548328724999,
+   "formato": "x",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.2
+  },
+  {
+   "indicador": "retorno_implicito",
+   "nome": "Retorno implícito",
+   "valor": 0.14145346415065557,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.5
+  },
+  {
+   "indicador": "npl",
+   "nome": "Inadimplência (E–H até 2024; ativos problemáticos 2025+)",
+   "valor": 0.08193865410334354,
+   "formato": "pct",
+   "delta_ano": 0.004124577535795412,
+   "z_hist": null,
+   "percentil_pares": 0.6
+  },
+  {
+   "indicador": "cobertura",
+   "nome": "Cobertura",
+   "valor": 0.736191164594761,
+   "formato": "x",
+   "delta_ano": -0.12131570485647702,
+   "z_hist": null,
+   "percentil_pares": 0.26666666666666666
+  },
+  {
+   "indicador": "formacao_npl_12m",
+   "nome": "Formação de inadimplência 12m (estimada)",
+   "valor": 0.06726677328902794,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.7857142857142857
+  },
+  {
+   "indicador": "custo_do_risco",
+   "nome": "Custo do risco",
+   "valor": 0.046154992092691124,
+   "formato": "pct",
+   "delta_ano": 0.002228317736833123,
+   "z_hist": null,
+   "percentil_pares": 0.7333333333333333
+  },
+  {
+   "indicador": "eficiencia",
+   "nome": "Índice de eficiência",
+   "valor": 0.49458517852060224,
+   "formato": "pct",
+   "delta_ano": -0.04852405565567364,
+   "z_hist": null,
+   "percentil_pares": 0.7333333333333333
+  },
+  {
+   "indicador": "basileia",
+   "nome": "Índice de Basileia",
+   "valor": 0.159658606272108,
+   "formato": "pct",
+   "delta_ano": 0.0011132278053460065,
+   "z_hist": 0.4679326130610299,
+   "percentil_pares": 0.7333333333333333
+  },
+  {
+   "indicador": "cet1",
+   "nome": "Capital principal (CET1)",
+   "valor": 0.121330821515182,
+   "formato": "pct",
+   "delta_ano": 0.007392263448720002,
+   "z_hist": 0.7306393214398547,
+   "percentil_pares": 0.5333333333333333
+  },
+  {
+   "indicador": "credito_cresc_12m",
+   "nome": "Crescimento da carteira 12m",
+   "valor": 0.11680063486159198,
+   "formato": "pct",
+   "delta_ano": -0.10716364191399697,
+   "z_hist": null,
+   "percentil_pares": 0.6666666666666666
+  },
+  {
+   "indicador": "dy_12m",
+   "nome": "Dividend yield 12m (bruto)",
+   "valor": 0.11378513476088507,
+   "formato": "pct",
+   "delta_ano": 0.04503732474464339,
+   "z_hist": 1.4776584974745508,
+   "percentil_pares": 0.8666666666666667
+  },
+  {
+   "indicador": "momentum_12_1",
+   "nome": "Momentum 12−1",
+   "valor": -0.05539872407468738,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.26666666666666666
+  }
+ ],
+ "o_que_mudou": [],
+ "riscos": [
+  "Peso da maior modalidade 15,8% (vs pares 97/100)",
+  "Folga sobre Basileia mínima 5,5% (vs pares 70/100",
+  "histórico z +0,5) | penalidade −5: faca caindo (queda forte recente)"
+ ],
+ "eventos_recentes": [
+  {
+   "data": "2026-12-31",
+   "fonte": "Google News",
+   "resumo": "banco.bradesco (home-1) (Brasil Inovador)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5ocXI1YkxHYTQ5RW1YRnNUWjFMLXdtNGg0a2NrZHlSNlZKVXA4eEF4a3BWM2RNcW1iZEJMMko2bE02Smw5VGdhV0ZyWHNQZmMtTGp5Z0RFTGtnVnVMLUR1QU03eXZ0aF9Hd0wtQkNxYw?oc=5"
+  },
+  {
+   "data": "2026-12-31",
+   "fonte": "Google News",
+   "resumo": "Caixa, Banco do Brasil, Itaú, Bradesco e Santander só reabrem as agências na segunda-feira (04), depois de quatro dias de portas fechadas (Portal 6)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxORXlldFZmdWhGNFN5dHU4VHVvak9xU2Vfck5BeVFZakJWZDJnVG1QUGRfMTV5bkhZOTBEWmdmTXBTYWZJWmdzRWliUzRheHhNczl4WXk4UlZZU3gxRGU1Nm05YUtHOTR2OGtHQm5kX1ZvdERYVk1rbS1JMWhvYzdncDgzNjFjd3VneDZiazJEVXkzZndKcVFuRTYwQUpKQlg1Y3NRSVQ3MFBMcmxHWWg1dkh2NExrMG9KVGt6Z2w5Rl9rQTRzMXZDSmpRMW9BaGdGNUE4Z0M1a1hpYkZWdWZ0VHpxQzVfcVRSbjgzbm1maFhmWnNlbmJLbE1R?oc=5"
+  },
+  {
+   "data": "2026-12-31",
+   "fonte": "Google News",
+   "resumo": "Bradesco é condenado após mulher cair no golpe do falso leilão e ter conta esvaziada (Estadão MT)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNWnJqdVRHb1phcTFtdlliX1M4U1kxMGMxUEw5aFBXTlp1SGZHSnhXTHRrZVFJd1pWOW1zSVhUWXEtVkJKV2xaUEU5cmVCUkxYMjFWdGlfd3Zram5GbElfSmMyMURJUkNPSDlTNjBBMVdKd2xabUFPWmViY0tXbkJjSl9vM1h0cGd4RVo3akxGLVdCalpPWGltTUZJb0MzMzdJQjQ1REtudk9wMXNPdnl3S1JXRE5RR1g5SEI3bHR2MF81OEZqWVNkZ1VVV0sxV3pJOC1Ua213?oc=5"
+  },
+  {
+   "data": "2026-12-31",
+   "fonte": "Google News",
+   "resumo": "Bradesco vai pagar R$ 19 mil a cliente vítima do golpe da falsa central em MT (Midia Jur)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQT1h4LUcwOFBFcW5TWDU1dG93ZHVxQkdTSHoxWXlMcW1STEgtTDdaUkdLOFBpTnUtQnFmQ2NNLU03TWFEeTBZemd5ak1JVEVKTTA0VWt2eGpBRjZyYjJtd1hGZ0h2MjV0ZFhnNjZVeEFFVXQ2ZWU2dFRmTDl1WnkxUjlhbHVFV2RoWXJoYXk1RkNQdzYzc0RGSW1QaU5TZVBPUmJlXzZjRGR6NDlGVktyVEY0bVRtQkt6U2c?oc=5"
+  },
+  {
+   "data": "2026-12-31",
+   "fonte": "Google News",
+   "resumo": "TOTVS, Bradesco e outras empresas têm mais de 7,5 mil vagas remotas e híbridas no Brasil (Agência Sertão)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPUFBDVm1ZQlhpU016MWxBY09UUG5QTDhfclFhbjlWODJfV1cwcFF0dWFqUktVYXNlQjRFVnh0d25RR2FhcU42bkhSZVMtQlplNjh4NWw1anRKME9Cd2hYSm1SZzFNQ3NEMlgyZVlOYnhfTHZ0V09temNFcENDajZ0VmJTTUZhYWU1d3h6bHFaYy0yZ21pSUlKZ1JpTzRnSVdwWkVkMm5RQkVaQy1vWlN5NUkyR3RjMDVuUkNCNEpnVWl6ZjQ?oc=5"
+  },
+  {
+   "data": "2026-12-31",
+   "fonte": "Google News",
+   "resumo": "FUNDO DE INVESTIMENTO DE ÍNDICE - CLASSE DE INVESTIMENTO ETF BRADESCO IMA-B5+ - RESP LIMITAD (B5MB11.SA) Seasonal returns chart (Yahoo Finance UK)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5OdEFyUi0wTFlqTEdjaXdZR1ladFItSFNaSmJpX3RQLVduYUJNY2dSWkZmejJWMjBiWC1YZ2dfV1JOMEhiLWxNNkVVSHdkNGdxdUFUTzh6bUNMX1ozNTJ4bGV5b1J1amY5?oc=5"
+  },
+  {
+   "data": "2026-12-30",
+   "fonte": "Google News",
+   "resumo": "Bradesco (BBDC4) em 2027: lucro bilionário, dividendos e os desafios para recuperar valor (O Petróleo)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOV2ozVVh5eGM3TXBwcXpuNW82THBHbVVuTWxqR2ljbXBzUnNLUlJsbUhEck51TDd2aURJN0dkNjFteThTR0RIRWVRNjdQRkR3QkNuOG1zYkJreERNMHNHYWtSbHJLcXNZTldkRVVfdUg2MnlscFJONnRTT2puRWo4aU5aOEFyS3lYbnNZdGU2OEtXa2Rub1FmU3piRzliTzEtSTFjTkxQNGYtbTltczFXbw?oc=5"
+  },
+  {
+   "data": "2026-12-30",
+   "fonte": "Google News",
+   "resumo": "Perfin e Bradesco aportam R$ 1,5 bi na holding da Corsan (SpaceMoney)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQNEJva21jMVJVYzU4REU4cjNDcHFCT2xBWjM4eFZpXzBRbjdvbk9mQ2h0VzNHT2d2ZGdialY3MmQzWHg1LVNFbXdpYlBwZkJDZ3h0UTNwdS1YV1I2YmlOUDE4QlpIODhiMXRZQm9TajNLN1ZBZm14OHhndEZrMUoxQktyaVRyVkpZcVllVXZIYUVpRFFoNzBxN1JNeUJNazhHXzVqUDRzWXBlZw?oc=5"
+  },
+  {
+   "data": "2026-12-30",
+   "fonte": "Google News",
+   "resumo": "De escriturário a presidente do Bradesco, Trabuco assume a Fazenda de Lula (Jovem Pan)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPN0tEZXE1TTBuNm1pLWlZZXRaV2ctVndGdlhwRjA1RTBKTDhCSDZxcXBCZXRwV2gxSzk1ekNNcjNGSExycHF3dmktZlBCa0djLXI0QlNneFZGcGMtdlRtWU9jSVFnM1hOYUhhT3dsX3ZIUkNRcUl2WXpuVzFnSWJ1UG5wcWJMdmNfMGM3SjliWmoxZURhZVB0Zm5IM2V2TUxBSHJrS1Q4TXljaW8?oc=5"
+  },
+  {
+   "data": "2026-12-30",
+   "fonte": "Google News",
+   "resumo": "Bradesco anuncia fechamento da agência de Pedra Branca (Revista Central)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPeDRsVEhuZjVPMVdrd2tLVThtaE0zT0x4SWFYcUEtMlllaHFtSW9jSTRTQVgxdWtaTUNFX1Y5V0s1VENjanFydHN6M2VJcDVsQXZpQVJXVjl5a0pCRkpoTVVHaG9BZVFUZzlGMjhxLUtHTGZLT3hudDZEMlJDbnRaeGVZMXY4Sk1BaFczckJn?oc=5"
+  }
+ ],
+ "perguntas": [
+  "O crescimento em PF · Veículos é sustentável ou é apetite de risco fora do ciclo?",
+  "A cobertura está baixa: o banco precisará reforçar provisão (e cortar lucro) nos próximos tri?",
+  "O que precisaria acontecer para esta ação ser uma armadilha de valor daqui a um ano?"
+ ]
+}

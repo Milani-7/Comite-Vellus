@@ -1,0 +1,232 @@
+{
+ "schema": "vellus.dossie/1",
+ "data": "2026-12-10",
+ "ticker": "CMIG4",
+ "empresa": "CEMIG",
+ "setor": "transmissao",
+ "perfil": "misto",
+ "rank": 3,
+ "nota": 53.1,
+ "confianca": "alta",
+ "quadrante": "OPORTUNIDADE",
+ "bate_cdi": false,
+ "retorno_implicito": 0.10565366480909498,
+ "pilares": {
+  "valor": {
+   "nota": 50.93951632750832,
+   "peso": 0.2857142857142857,
+   "porque": "Spread DY − NTN-B 10 anos -1,6% (vs pares 39/100; histórico z -1,1); EV/EBITDA 5,90x (vs pares 83/100)"
+  },
+  "qualidade": {
+   "nota": 50.87007892466666,
+   "peso": 0.14285714285714285,
+   "porque": "Custo da dívida 12,5% (vs pares 72/100; histórico z -0,8); Margem EBITDA IFRS 21,9% (vs pares 6/100; histórico z +0,5)"
+  },
+  "momento": {
+   "nota": 69.26587301587303,
+   "peso": 0.09523809523809523,
+   "porque": "EBITDA IFRS 12m (R$) (cresc. 12m) +34,0% (vs pares 83/100); Lucro 12 meses (R$) (cresc. 12m) +37,2% (vs pares 81/100)"
+  },
+  "dividendo": {
+   "nota": 55.66373081104755,
+   "peso": 0.23809523809523808,
+   "porque": "Cortes de dividendo (5 anos) 0,00 (vs pares 83/100); Dividend yield 12m (bruto) 5,8% (vs pares 39/100; histórico z -0,2)"
+  },
+  "risco": {
+   "nota": 60.10579316630998,
+   "peso": 0.19047619047619047,
+   "porque": "Volatilidade 1 ano 26,7% (vs pares 83/100); Dívida líquida / EBITDA 2,02x (vs pares 72/100; histórico z +0,2) | penalidade −5: controle estatal"
+  },
+  "eventos": {
+   "nota": 0.0,
+   "peso": 0.047619047619047616,
+   "porque": ""
+  }
+ },
+ "numeros_chave": [
+  {
+   "indicador": "ev_ebitda",
+   "nome": "EV/EBITDA",
+   "valor": 5.900448934567735,
+   "formato": "x",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.2222222222222222
+  },
+  {
+   "indicador": "dl_ebitda",
+   "nome": "Dívida líquida / EBITDA",
+   "valor": 2.0195587061709874,
+   "formato": "x",
+   "delta_ano": 0.2138021715432732,
+   "z_hist": 0.16617518152837568,
+   "percentil_pares": 0.3333333333333333
+  },
+  {
+   "indicador": "dy_12m",
+   "nome": "Dividend yield 12m (bruto)",
+   "valor": 0.05758184515143369,
+   "formato": "pct",
+   "delta_ano": -0.022618376241423446,
+   "z_hist": -0.19244815694088507,
+   "percentil_pares": 0.4444444444444444
+  },
+  {
+   "indicador": "spread_dy_ntnb",
+   "nome": "Spread DY − NTN-B 10 anos",
+   "valor": -0.015518154848566307,
+   "formato": "pct",
+   "delta_ano": -0.02231837624142345,
+   "z_hist": -1.0673171168586546,
+   "percentil_pares": 0.4444444444444444
+  },
+  {
+   "indicador": "margem_ebitda",
+   "nome": "Margem EBITDA IFRS",
+   "valor": 0.21941385568815375,
+   "formato": "pct",
+   "delta_ano": 0.04849860388614699,
+   "z_hist": 0.48871655474896947,
+   "percentil_pares": 0.1111111111111111
+  },
+  {
+   "indicador": "payout_caixa",
+   "nome": "Payout (caixa)",
+   "valor": 0.6543379146113408,
+   "formato": "pct",
+   "delta_ano": -0.11518293726283857,
+   "z_hist": 0.6331623730323339,
+   "percentil_pares": 0.5
+  },
+  {
+   "indicador": "custo_divida",
+   "nome": "Custo da dívida",
+   "valor": 0.1248886791318698,
+   "formato": "pct",
+   "delta_ano": -0.024064287296839765,
+   "z_hist": -0.809592303301566,
+   "percentil_pares": 0.3333333333333333
+  },
+  {
+   "indicador": "retorno_implicito",
+   "nome": "Retorno implícito",
+   "valor": 0.10565366480909498,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.4444444444444444
+  },
+  {
+   "indicador": "pct_transmissao",
+   "nome": "% transmissão (estimado)",
+   "valor": 0.25256131513142704,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.4444444444444444
+  },
+  {
+   "indicador": "momentum_12_1",
+   "nome": "Momentum 12−1",
+   "valor": -0.001437002134033527,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.5555555555555556
+  }
+ ],
+ "o_que_mudou": [],
+ "riscos": [
+  "Volatilidade 1 ano 26,7% (vs pares 83/100)",
+  "Dívida líquida / EBITDA 2,02x (vs pares 72/100",
+  "histórico z +0,2) | penalidade −5: controle estatal"
+ ],
+ "eventos_recentes": [
+  {
+   "data": "2026-12-09",
+   "fonte": "Google News",
+   "resumo": "Cleitinho Azevedo planeja corte de 30% nas diretorias da Cemig em Minas Gerais (Gazeta do Povo)",
+   "materialidade": 3,
+   "direcao": -1,
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQdGtNUDBqNjVleWlRWnBjaEFQUVl0Z3JhaURtSE5ubFh2RWM3SjlKQmxpR1hsMkR0QnZiME4xbGJTZTdHYVl1OW92Vk5NSlJZNDRZRHFlQ21vaWlIZ1RjemNBTnJ6YVcxYzVqdVpRczVvbXVYYzlSS2tDR0VUVmE4ZnNNWEVUal93czNzUXlXUTZ6UXMtWUtxandxTVhoT3kyQ3N6Sm8zZFlDRUxTZHpQSDh6bHY?oc=5"
+  },
+  {
+   "data": "2026-12-09",
+   "fonte": "Google News",
+   "resumo": "Cleitinho quer tesouraço na diretoria da Cemig com cortes de até 30% (Gazeta do Povo)",
+   "materialidade": 3,
+   "direcao": -1,
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNeXEzM3NLRWRSTWlXbWdGNFZieDdRRXEyN2NRMC1tTVpYLU1udUl5TGxLc0piSkxXQmNaTDhXOU5Ta0VQR2t0ZUFHd1lJemVqdm5fa3EybE1lNG5seU10T0ZGaEFZN3U4UmJqVFV6NmJUYkw4cjFzcmFQRWNtTFR2V01EZTg1SUVQUk5jUWE0U1BkbF9VOGR6VWV1VVZwZVZRRlBNTW9DZUE5ZXM?oc=5"
+  },
+  {
+   "data": "2026-12-09",
+   "fonte": "Google News",
+   "resumo": "Metrópole Parque recebe roadshow do programa Inova Cemig Tec (Portal da UFRN)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOQm9EbTZKck5feGpIb1lvbU9qWW9nWVFPbEpUT2dlRnpINmk1MVV6cmxsZ2NNWk9lTG9OemtjbEJiWXRsWDI5UzBlTk5hQlprM25fUUE0U2JHbnlNbXZ3VXBMSVo3aDV2dk52T04zTHg1M2UzaWR3UmhDOUJCM1RlZXAyR0xJTW9BSVhlSkdBZUwydENmamQtTVJQUnJvZXNTdW1MWFMyYng?oc=5"
+  },
+  {
+   "data": "2026-12-09",
+   "fonte": "Google News",
+   "resumo": "Cemig informa investimento de mais de R$ 200 milhões em três subestações de Uberlândia (Regionalzão)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQZ1VfaE81VGcwNVZTcktxbE9sNGJXNVktR1JkRVFrLTRXeXlIQ0V2bVlGSlV1NVJFS3MwYnE2Y2ZIZm9RcVgxWVpVOWdiYW1SMi1DbUg4QnRRY1BXNG10QlBGUm1XU0RxRS10WFJuX3A2dF9ENUpxMmNab1pra1pRb3NsUXFyd2NnZlBQX19uUnhxS3l4YngtZVp5MTBXQkd5Y1dTNXJRRnBXb2dmenRaNHRIN1ZMRXEtNm9US0NYSjZkdVBEMXFPS29yUQ?oc=5"
+  },
+  {
+   "data": "2026-12-09",
+   "fonte": "Google News",
+   "resumo": "Uberlândia tem mais de um poste atingido por dia, diz Cemig na Câmara (Regionalzão)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFB5Tlc5bDdNMHZfZjZiWVA3azdKeWMtZXd4aXZyOFhzcXljd0tINDktMTF0ekZYQlgzTUpObWh3SDh1R3ZMbGs2UnJlV2FNOHoyQVg3VV9abjI1eS1NUVRiNjdFOWxaTWZ0MUtBNVZPZ0VqcEhiTWZ1LWppOA?oc=5"
+  },
+  {
+   "data": "2026-12-09",
+   "fonte": "Google News",
+   "resumo": "Cemig prevê renovar concessões de Nova Ponte e Emborcação ainda em dezembro (Diário do Comércio)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOZjFQRmJsSjI0d3ZZanB5NWt3ZE5BbHV1dzNscHIzbG16WU9jM190YjBYb0VZXzdxSzNwbGJZbkVuX1FfUXltNC1QM3kxREM5T1QxMWJlVXQ3RlhEY1BrcUJ4N3JWVTBFcGQ0SFI0Y25fby1fbXVZZC1YS2NYNlUyX2dCWUhSZmFfRUE?oc=5"
+  },
+  {
+   "data": "2026-12-09",
+   "fonte": "Google News",
+   "resumo": "Carlão sai novamente em defesa da zona rural e pede o retorno da equipe operacional da CEMIG a Guaxupé (Jornal Jogo Sério)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMirwJBVV95cUxPMXVtY1RTSU1hdGZ3WjRiR1NKd0Z1dm92Zm5CYnlIc0hoU3k1VVM2Y3pQaXItVzNLaUV3N0RBT0RDVFRJMnpKUGp5YXJianpDemVWcF91VUwyWXhIZ2Qzd2RLWVI3WHRFMmVUZWplcEdPb2NSamw5SFpRWTRIcWg1OGtXZFVrR1FVQy1JOUtaMlVsQjJvVlpHSHhFSGx6dDFrUVNMNHdLN2IzZFlYYXBPS2VfSWppcUZHc1k4aF9hV3NkR1hlY3RXenpiMWZJbm5qZjFHTjZaUUNJSlA1OWRncWZJeFBOMlBkdjdIUU1LMEctRlhMQVQ1YU9FVzkwS01oQ1lTZ0YwR004dTJGbWNfMmh4dGhRTmZGc1lWYTcxV0Qwc2Z6OFR1U3Z1UExBNjQ?oc=5"
+  },
+  {
+   "data": "2026-12-09",
+   "fonte": "Google News",
+   "resumo": "Cemig apresenta em Natal programa que prevê R$ 200 milhões para projetos de inovação no setor elétrico (Portal 98 FM Natal)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxObE9KS2VrVUgtaFNHckthbjR3LXhoWjBkM3FKeEJWalhPX0s4M0xYSWl0X3JzNEVvb2RwMVNDNVpIUzEwQ01PY2VUNzFQa015NVR2YjVkclduVnk2X2xsR3JMaU16aHcyaDlZdVBZZWVRUEpxdkNsaFc2NDNJcVBld00yYVlLTVlXdVlSNXNxUkF0UXU2NEJtLXZYQQ?oc=5"
+  },
+  {
+   "data": "2026-12-09",
+   "fonte": "Google News",
+   "resumo": "Cemig lidera os anúncios na Itatiaia. Como a Unimed-BH passa à frente em três rádios? (Moon BH)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOS0ZDOGQ5dllISWxmM3ZOajczWXhvX2ZRMmNjUnM0ZV91dEZNd1doMms3YjNyY1JORXZGWjNTbGZCYVViMVVzcTAxZzZzaHIwdlJtMzVyZkdjdjVyN0ZJa2dBeXl0RWxtY1NiYU5mclhMUzNWb0VmZ2dXN2NFWjRPeHVpNFRLRVpFSU9wZWxKZ0pBc1lrYTNFOV9uR1pVb2VK?oc=5"
+  },
+  {
+   "data": "2026-12-09",
+   "fonte": "Google News",
+   "resumo": "VÍDEO: TENENTE CLEMENTE FALA SOBRE REUNIÃO COM A CEMIG QUE ACONTECE HOJE (Carmo Web TV)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxONGIweTBCMnRqcUpiTk5sUnE4amptaUZ3X3pEVndhYnhWMnN5dW9QUUx0WlhJQVZ2alV2d1dnQk5WRXotZzJoVjdYVFVpcGdqSk5GTW1iMHNrTzBDSkNiSjRnTlZZOW5XVTVRS1dkR2p6TWVaZTZZZVUwRUd0MHpTZld4eUtnU3hZNHJSV2RCUlVPSG5yclZOWHViTVZPZl9Ody12YmhxcUx1VE9GRnNwaUdSOEw5ZFJvNHl6YTFR?oc=5"
+  }
+ ],
+ "perguntas": [
+  "Algum projeto em construção está atrasado ou acima do orçamento? (o atraso é estrutural?)",
+  "Quais concessões vencem nos próximos 10 anos e qual a chance de renovação/relicitação?",
+  "Há risco de uso político (crédito direcionado, dividendos, troca de gestão) no próximo ciclo?",
+  "O que precisaria acontecer para esta ação ser uma armadilha de valor daqui a um ano?"
+ ]
+}

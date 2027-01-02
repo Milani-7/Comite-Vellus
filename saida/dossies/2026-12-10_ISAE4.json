@@ -1,0 +1,232 @@
+{
+ "schema": "vellus.dossie/1",
+ "data": "2026-12-10",
+ "ticker": "ISAE4",
+ "empresa": "ISA ENERGIA",
+ "setor": "transmissao",
+ "perfil": "pure play",
+ "rank": 4,
+ "nota": 46.5,
+ "confianca": "alta",
+ "quadrante": "OPORTUNIDADE",
+ "bate_cdi": false,
+ "retorno_implicito": 0.11954385277246653,
+ "pilares": {
+  "valor": {
+   "nota": 57.16673012023783,
+   "peso": 0.2857142857142857,
+   "porque": "EV/EBITDA 6,99x (vs pares 72/100); P/VP 0,84x (vs pares 94/100; histórico z -0,9)"
+  },
+  "qualidade": {
+   "nota": 45.078235903502076,
+   "peso": 0.14285714285714285,
+   "porque": "ROE 12 meses 13,2% (vs pares 17/100; histórico z -1,0); % transmissão (estimado) 90,1% (vs pares 83/100)"
+  },
+  "momento": {
+   "nota": 50.376984126984134,
+   "peso": 0.09523809523809523,
+   "porque": "EBITDA IFRS 12m (R$) (cresc. 12m) +29,2% (vs pares 72/100); Lucro 12 meses (R$) (cresc. 12m) +0,7% (vs pares 31/100)"
+  },
+  "dividendo": {
+   "nota": 36.29347061959277,
+   "peso": 0.23809523809523808,
+   "porque": "Cortes de dividendo (5 anos) 2,00 (vs pares 17/100); Anos pagando proventos (de 5) 4,00 (vs pares 6/100)"
+  },
+  "risco": {
+   "nota": 42.62691722149627,
+   "peso": 0.19047619047619047,
+   "porque": "Dívida líquida / EBITDA 3,16x (vs pares 17/100; histórico z +2,3); Volatilidade 1 ano 27,5% (vs pares 72/100)"
+  },
+  "eventos": {
+   "nota": 46.135521085309826,
+   "peso": 0.047619047619047616,
+   "porque": ""
+  }
+ },
+ "numeros_chave": [
+  {
+   "indicador": "ev_ebitda",
+   "nome": "EV/EBITDA",
+   "valor": 6.985325541303263,
+   "formato": "x",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.3333333333333333
+  },
+  {
+   "indicador": "dl_ebitda",
+   "nome": "Dívida líquida / EBITDA",
+   "valor": 3.164995377685745,
+   "formato": "x",
+   "delta_ano": 0.15355302809474924,
+   "z_hist": 2.298435015883994,
+   "percentil_pares": 0.8888888888888888
+  },
+  {
+   "indicador": "dy_12m",
+   "nome": "Dividend yield 12m (bruto)",
+   "valor": 0.07523778202676863,
+   "formato": "pct",
+   "delta_ano": -0.04409355421143035,
+   "z_hist": -0.26545208447631663,
+   "percentil_pares": 0.5555555555555556
+  },
+  {
+   "indicador": "spread_dy_ntnb",
+   "nome": "Spread DY − NTN-B 10 anos",
+   "valor": 0.0021377820267686337,
+   "formato": "pct",
+   "delta_ano": -0.04379355421143036,
+   "z_hist": -0.578786777394963,
+   "percentil_pares": 0.5555555555555556
+  },
+  {
+   "indicador": "margem_ebitda",
+   "nome": "Margem EBITDA IFRS",
+   "valor": 0.5091133448308235,
+   "formato": "pct",
+   "delta_ano": 0.04776252000035314,
+   "z_hist": -1.8939557468252375,
+   "percentil_pares": 0.5555555555555556
+  },
+  {
+   "indicador": "payout_caixa",
+   "nome": "Payout (caixa)",
+   "valor": 0.34935533864322765,
+   "formato": "pct",
+   "delta_ano": -0.10735265553645812,
+   "z_hist": -0.26302145187896137,
+   "percentil_pares": 0.125
+  },
+  {
+   "indicador": "custo_divida",
+   "nome": "Custo da dívida",
+   "valor": 0.12832074279370193,
+   "formato": "pct",
+   "delta_ano": -0.0013470078877319824,
+   "z_hist": 0.02402745525040507,
+   "percentil_pares": 0.4444444444444444
+  },
+  {
+   "indicador": "retorno_implicito",
+   "nome": "Retorno implícito",
+   "valor": 0.11954385277246653,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.5555555555555556
+  },
+  {
+   "indicador": "pct_transmissao",
+   "nome": "% transmissão (estimado)",
+   "valor": 0.9011849441027528,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.8888888888888888
+  },
+  {
+   "indicador": "momentum_12_1",
+   "nome": "Momentum 12−1",
+   "valor": 0.021403290168958033,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.7777777777777778
+  }
+ ],
+ "o_que_mudou": [],
+ "riscos": [
+  "Dívida líquida / EBITDA 3,16x (vs pares 17/100",
+  "histórico z +2,3)",
+  "Volatilidade 1 ano 27,5% (vs pares 72/100)",
+  "ISAE4: desdobramento/grupamento inferido pelo preço em 05/04/2019 (razão 4; não consta nos eventos da B3)"
+ ],
+ "eventos_recentes": [
+  {
+   "data": "2026-12-09",
+   "fonte": "Google News",
+   "resumo": "XP eleva ISA Energia (ISAE4) para compra e vê alta de 20% com dividendos (Investidor10)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxONXZKMm1pc1FoZVpfdmJtX0FYc2J5Rk45TVVGTE5YSWE1bGlyYkZMT2lJYWZSb1NfUFA1WmF5MUN1TjRpWlkwRmxhRFhpNVpTM2VMS0hNcVhMb1lrcjd3YXluV1oyV0VuczVCeEFBVkd6OU1WRTcwNExnQUtiM1psbDRrX29QZGU0eVE0aEFGcjAwa29qRGJxNmhMUUFVUElSSlF5d2MtVFVmdXFQR0RwTnFCS1JPN3d3LUHSAboBQVVfeXFMTjV2SjJtaXNRaGVaX3ZibV9BWHNieUZOOU1VRkxOWElhNWxpcmJGTE9pSWFmUm9TX1BQNVpheTFDdU40aVpZMEZsYURYaTVaUzNlTEtITXFYTG9Za3I3d2F5bldaMldFbnM1QnhBQVZHejlNVkU3MDRMZ0FLYjNabGw0a19vUGRlNHlRNGhBRnIwMGtvakRicTZoTFFBVVBJUkpReXdjLVRVZnVxUEdEcE5xQktSTzd3dy1B?oc=5"
+  },
+  {
+   "data": "2026-12-09",
+   "fonte": "Google News",
+   "resumo": "ISAE4: XP eleva a compra e revisa elétricas (ativovirtual.com.br)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxONThoR1dDbVhEd3ZSY3g5QW1QaFM2cUpVSWNCZXp4Wi1saUI2WnlKdzlqRnFoQVZEMGxnYl9tV3RiY1pxalprUkxLWk5yT05QcS1FeXJtVXZnc05jNWtnWWUxYlJ4bHdDcjNJbEd2d09nT2VQWUplX1Y3cVdYTmhXQTFFMnR3WWNmb1c1Y28wd2JnWjQ?oc=5"
+  },
+  {
+   "data": "2026-12-09",
+   "fonte": "Google News",
+   "resumo": "XP revê apostas no setor elétrico, eleva ISA Energia (ISAE4) para compra e reavalia outras companhias (Seu Dinheiro)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOTnFjVWFfWW5vR1BGM1E1cXloZkNiYUFhdl85RENOa3pJUFN1VzloVXlCS29wNklWR1F1VHNnak5RZVVINC1JZzhNLVZ4SEFkOFpzTWJnemhwMTlTY3MwUllaVWJGdWtMNU42TTI2MW5nWmpvQVFEVExRQzB4UFdfRnJuX2RxMWh1YVNlNU1tNEZ5QnNpaGw3dkp5RHR3V1dZYXcyV0lMd3ViYkZZRnBrQk91aVp4NmRzb1ZRV1Y2Q2JNQURWOE1RcGZwX2VaS1MwZWY1dUxWLXRZQWo1WXA4YjVZWHp3X3JrWThN?oc=5"
+  },
+  {
+   "data": "2026-12-09",
+   "fonte": "Google News",
+   "resumo": "XP eleva Isa Energia (ISAE3) para compra e vê potencial de valorização com dividendos (Guia do Investidor)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOQUJrbkIzZlNBWlZWMld1ZVRDc1hZdzVfRWFoQWlQOTJ6cUtXQWQxY3FYbEVLcXVMcmU1UGVqaW5Vb1B2NlFrUnpncG05ZFdranF4NFhhQ3RyUnhXQ3BXYkxrSmhLbWJPVklqRjVPMFgwQ0k1TmtsSnhBVlo3MUZqYkFlQ1piMHhFRllQMGZSRk9lZjNRMUNsdnlfMVBiRkxRc2VxamhVLS14eDZ2UDlNVnNhV0kzRUZVeDhUMUlUcHJKQQ?oc=5"
+  },
+  {
+   "data": "2026-12-09",
+   "fonte": "Google News",
+   "resumo": "Isa Energia ou CPFL: qual ação tem mais espaço para subir, segundo a XP? (Estadão)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPY3AzWmh3V1FZZm4wUWM4X0NxdnZ3a2RrZ0tEdkxfZFNsVnlhQ3J5LTNSdlFDbFE5X0JFbHBMQjlkeUFERjdYWFpOZl9xZGFBWjhBUWlsbThVc1NzZ1JHV2dlR04yd09vSFZUVnRLc0JzZlJEd1puT2tZRGZvbFRTUDNqZWRMNXVDczM4bjFmQ0t4dFlodHhKVHBtTjFFbFRCSDlrU1RNUHAzenFaUjJCSWxWdVNuZWQwODNDR0RtUFFCejY1QXB5SGFPQQ?oc=5"
+  },
+  {
+   "data": "2026-12-09",
+   "fonte": "Google News",
+   "resumo": "ISAE3 sobe a compra: o que muda na carteira da XP (ativovirtual.com.br)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOeURrZ29aOW9TRUp5WWhsNlo0aExNWk52WkxNZnVpYW1hWTNRdlhQWEtDZVlHYTNoNEdsVVIxRDFPRGJfa1JhZzBoeVdFMXNQSWZobGtoWkg1YmRNMFdfVTgwTFhHUmdSYVVJNFZzeGd4LW5MRG5NR3VpQU5QVHlVOVZQXzNwWURwWHFWMDR1eDB4M19BaTYwWmdpcw?oc=5"
+  },
+  {
+   "data": "2026-12-09",
+   "fonte": "Google News",
+   "resumo": "XP revisa utilities, eleva Isa Energia (ISAE3) para compra e CPFL (CPFE3) para neutra (InfoMoney)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOQzNzUHJyTzctbHhnbEtMQ3JqMGJtdnV1QzBHUjVOSTBBeU92Qkp5S1NNWVl5bjdjay1fRWlsc0tKc2I5ZlRQT2hzUENkZlFnRld6YkV6TjFBSHJHcFl2Wm1HdWJoeWFhWk00Q19rMWlPUUxjVVJWN1d3UlVLNVVNYzNrNzZqWENCNTZia2ptN1pwMzdEcDd5QW45VERZTVhaQ2ktbGhQeU9qMWJuODkwSzNNbXRhajJDVUNr0gHAAUFVX3lxTE93TTQybEdnd0Y5WUV0Q2tITW9YMGRYSkhMVHdkZGl5RzVEeHFzZDkwR1J6Q0NCWEw2VkFVWHp1RGQzejJZeFB5VjFKZmJ5Z29nVFp6OVZ2NVNxT2tBX1l6M3hmai1VaDFfTDlfSWE3V1BlUm9fWEdCUW5Ld0dXV1V3MkcwQ0RxYnVwQWtJQ0JuTWY0RnVwcE9HTGNPRkRGdUFoU3dVb01Kak9WYlYzWTJRN3B5YW5oYVo2TktuSFhWZQ?oc=5"
+  },
+  {
+   "data": "2026-12-08",
+   "fonte": "Google News",
+   "resumo": "ISA ENERGIA BRASIL reúne lideranças do setor elétrico para debater resiliência climática na transmissão de energia (Jornaldiadia)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNTzBleEY2dmtKdkRHOC15b2ZzN3NpRWsyZDFRUmJLX2wzbFFNX2szUmtiZ25fTzFOV3c2NkN4ZDctckEwMmQ4b1BCcHNPaDhWUHp5UWZGQ01nQjVGUGRaZlpXVUxTMkFjazhERGlSZ3I4RXFueXNOUld0UmJma1RGb3drZFBVRWJXN3Vlc2dWVTZEUjVIRTlEbDBUZFBZb1FSY3J2OWdCOFpaOXU0M3NYbm15d2RJU3phOWFNa3Z2SlJNSHIxQTZnT0FmRklNMWNRV0NDX0YwNmRJbEU?oc=5"
+  },
+  {
+   "data": "2026-12-08",
+   "fonte": "Google News",
+   "resumo": "ISAE4 - Isa Energia Brasil - Resultados, Dividendos, Cotação e Indicadores (Investidor10)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE90dlJ1bFEyT2x5T3FiSHkxU0c3cmV5dVoxVGtuWXRaSjNPQ19xM3lrNklXemNsSmY2WEN6elBPUUptMllSdUd1V0dnUHJZeHdUanc?oc=5"
+  },
+  {
+   "data": "2026-12-08",
+   "fonte": "Google News",
+   "resumo": "Rápidas: Banco do Brasil, Vale, Petrobras, Direcional, Magazine Luiza, Isa Energia, Aura Minerals, Camil (Finance News)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQb0xlUUlSaXdDbUJ3OVZQTEhOdExaazlid2xrMkVGbG5sOXluUG1WZVJkYmFGQzlCSXV1MzA1aW1kNEhodF9fWkJNNnBTcGczYnEtcE1BNXRIWDhIYUx1b0dJWkU1ODdrT1o0Y1ptdmd3Z1FGaWVUeFdWNThtdEpEQUxoeV9iX29PZ3V4NHpsNVR6RnNHVmc3TWRmdDhsVGxUYUFlcDEwZmloZlNGX3lSY1pnWjFWWDlWdlhuQTY0OEpXUDltT1UySUVXQlA?oc=5"
+  }
+ ],
+ "perguntas": [
+  "Algum projeto em construção está atrasado ou acima do orçamento? (o atraso é estrutural?)",
+  "Quais concessões vencem nos próximos 10 anos e qual a chance de renovação/relicitação?",
+  "O que precisaria acontecer para esta ação ser uma armadilha de valor daqui a um ano?"
+ ]
+}

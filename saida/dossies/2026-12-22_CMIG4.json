@@ -1,0 +1,232 @@
+{
+ "schema": "vellus.dossie/1",
+ "data": "2026-12-22",
+ "ticker": "CMIG4",
+ "empresa": "CEMIG",
+ "setor": "transmissao",
+ "perfil": "misto",
+ "rank": 5,
+ "nota": 53.1,
+ "confianca": "alta",
+ "quadrante": "QUALIDADE",
+ "bate_cdi": false,
+ "retorno_implicito": 0.10551670488246467,
+ "pilares": {
+  "valor": {
+   "nota": 48.97058604045564,
+   "peso": 0.25,
+   "porque": "Spread DY − NTN-B 10 anos -1,6% (vs pares 39/100; histórico z -2,0); EV/EBITDA 5,93x (vs pares 83/100)"
+  },
+  "qualidade": {
+   "nota": 50.87007892466666,
+   "peso": 0.15,
+   "porque": "Custo da dívida 12,5% (vs pares 72/100; histórico z -0,8); Margem EBITDA IFRS 21,9% (vs pares 6/100; histórico z +0,5)"
+  },
+  "momento": {
+   "nota": 69.26587301587303,
+   "peso": 0.1,
+   "porque": "EBITDA IFRS 12m (R$) (cresc. 12m) +34,0% (vs pares 83/100); Lucro 12 meses (R$) (cresc. 12m) +37,2% (vs pares 81/100)"
+  },
+  "dividendo": {
+   "nota": 52.064096389537674,
+   "peso": 0.25,
+   "porque": "Cortes de dividendo (5 anos) 0,00 (vs pares 83/100); Dividend yield 12m (bruto) 5,7% (vs pares 39/100; histórico z -0,8)"
+  },
+  "risco": {
+   "nota": 60.10579316630998,
+   "peso": 0.2,
+   "porque": "Volatilidade 1 ano 26,5% (vs pares 83/100); Dívida líquida / EBITDA 2,02x (vs pares 72/100; histórico z +0,2) | penalidade −5: controle estatal"
+  },
+  "eventos": {
+   "nota": 25.72288157186553,
+   "peso": 0.05,
+   "porque": ""
+  }
+ },
+ "numeros_chave": [
+  {
+   "indicador": "ev_ebitda",
+   "nome": "EV/EBITDA",
+   "valor": 5.9308190987180565,
+   "formato": "x",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.2222222222222222
+  },
+  {
+   "indicador": "dl_ebitda",
+   "nome": "Dívida líquida / EBITDA",
+   "valor": 2.0195587061709874,
+   "formato": "x",
+   "delta_ano": 0.2138021715432732,
+   "z_hist": 0.16617518152837568,
+   "percentil_pares": 0.3333333333333333
+  },
+  {
+   "indicador": "dy_12m",
+   "nome": "Dividend yield 12m (bruto)",
+   "valor": 0.05676796748144876,
+   "formato": "pct",
+   "delta_ano": -0.03631872313402321,
+   "z_hist": -0.7530308312450518,
+   "percentil_pares": 0.4444444444444444
+  },
+  {
+   "indicador": "spread_dy_ntnb",
+   "nome": "Spread DY − NTN-B 10 anos",
+   "valor": -0.016132032518551248,
+   "formato": "pct",
+   "delta_ano": -0.03581872313402323,
+   "z_hist": -1.9578106895845813,
+   "percentil_pares": 0.4444444444444444
+  },
+  {
+   "indicador": "margem_ebitda",
+   "nome": "Margem EBITDA IFRS",
+   "valor": 0.21941385568815375,
+   "formato": "pct",
+   "delta_ano": 0.04849860388614699,
+   "z_hist": 0.48871655474896947,
+   "percentil_pares": 0.1111111111111111
+  },
+  {
+   "indicador": "payout_caixa",
+   "nome": "Payout (caixa)",
+   "valor": 0.6543379146113408,
+   "formato": "pct",
+   "delta_ano": -0.11518293726283857,
+   "z_hist": 0.6331623730323339,
+   "percentil_pares": 0.5
+  },
+  {
+   "indicador": "custo_divida",
+   "nome": "Custo da dívida",
+   "valor": 0.1248886791318698,
+   "formato": "pct",
+   "delta_ano": -0.024064287296839765,
+   "z_hist": -0.809592303301566,
+   "percentil_pares": 0.3333333333333333
+  },
+  {
+   "indicador": "retorno_implicito",
+   "nome": "Retorno implícito",
+   "valor": 0.10551670488246467,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.4444444444444444
+  },
+  {
+   "indicador": "pct_transmissao",
+   "nome": "% transmissão (estimado)",
+   "valor": 0.25256131513142704,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.4444444444444444
+  },
+  {
+   "indicador": "momentum_12_1",
+   "nome": "Momentum 12−1",
+   "valor": 0.040295513406932715,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.7777777777777778
+  }
+ ],
+ "o_que_mudou": [],
+ "riscos": [
+  "Volatilidade 1 ano 26,5% (vs pares 83/100)",
+  "Dívida líquida / EBITDA 2,02x (vs pares 72/100",
+  "histórico z +0,2) | penalidade −5: controle estatal"
+ ],
+ "eventos_recentes": [
+  {
+   "data": "2026-12-21",
+   "fonte": "Google News",
+   "resumo": "MME prorroga por 30 anos as concessões das usinas Emborcação e Nova Ponte, da Cemig (atlaspublico.com.br)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQWHJsV0pET1pQZ3JMMmtSdEJCelRjTTh6aVFrWVZSSUpWeGVZMU00cjhIaWhsS2hEOENuRFpudzRPaEd0ckU0VVZDV3pEUUZLcmQ2TUlpS1RwOWFOLVB2cUR4Vi1uX05FNjFya2txdEhFUkg1Y2pYekMtWG1keDI5aldDVWlKTjRJRkFjSHFLY0pKb0lHT0p5RF9JOFJ6dw?oc=5"
+  },
+  {
+   "data": "2026-12-21",
+   "fonte": "Google News",
+   "resumo": "Cemig (CMIG4) tem concessões de Emborcação e Nova Ponte prorrogadas por 30 anos (Visno Invest)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQeVhiZDZ5OVNfcnU2TWgtMFVKU1pIZExZOWIwdTFoU25YWjV5Q3o4UjRVVUpNMUhvOExNM09RUUx2MDNKU3FmYVNWS2F1X0Z6MGRDV2hiUkw5WFkwMGMwSEFkNU40NFc4SHNuOWNpYVdjcE15TjR1X2tXVk5TdHp4MnNmdjJnclIySDRQeG4tUW9JN3JMbU1CSFNOUkM1TzZ2Nml1TFFjUGdqR1VlMEhGZ3dXMUdlZw?oc=5"
+  },
+  {
+   "data": "2026-12-21",
+   "fonte": "Google News",
+   "resumo": "Incidência de raios cresce 143% em Minas Gerais entre setembro e novembro, informa Cemig (BH 24 Horas)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQamRYYzU5V3BNU1N4UTN1dzZfRHNTYjZsdVlCaGc2aG1iTXVyTUNvT2dHNWNTWEVYUFMyZGxuQkg5eXMwOUluX1NXcGY4SEIzY2xqbXlVNmZBNWRncHlnd3dPR0szSFRIYWVGcEh2NUtoUFVoU0F1cU5aUTk1UmxUUWlWNGxDbW0xTkI2SHAxdGFaY2p1QURLakhFa2lVR0VuME9QWENSNEl5UUppOGhFVkh5dW00SFl5S1lDeEhMc1BtZ1k?oc=5"
+  },
+  {
+   "data": "2026-12-21",
+   "fonte": "Google News",
+   "resumo": "Governo prorroga concessão de duas hidrelétricas da Cemig; veja quais (O Tempo)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOcVdHTHNmeUs1MVdTeEphdi1qM29uNnFIeXNDTXdaS094VXduTVFmb1N4cV82VU51Q1p3THRrUk9fQXo3a2dQbUlGc240d2ZZWUFUc1hPQ2lDdHFwSnJ3eVpNYzFfUTkwLURSS0ZVVHMwR2ZOdFduMWxJZ3J1c2ZKdVFCVWxBaXlaQTM4YjlVWncxUWdWSk11LUtOYzRocmdKeUxFSjFPbkJ1LWx4SXE0VUJ4VGI?oc=5"
+  },
+  {
+   "data": "2026-12-21",
+   "fonte": "Google News",
+   "resumo": "Governo federal prorroga concessões de hidrelétricas da Cemig por 30 anos (Rádio Itatiaia)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOaDZTWEVZVTN4VUpUYWZIYnVyVlplV1d0eDZLNjl3M0pQcDFGd3BIU0ZaR0dUc2JyaG5xWkp3QXhXQzgwT1dycVZMOHZEN1pNWF9KM3J0eUZZRUlXN3JTejR3QlVNdkx5ckRxZHBsNl9RaFNfc0RLZFU3OUUyeXlwMWpNbnIxSGhXQTR6dUJ4RzNTVFpjOU1EbkpUUGZ2REE4TUluTzBTNlYwTjkwNVh0TQ?oc=5"
+  },
+  {
+   "data": "2026-12-21",
+   "fonte": "Google News",
+   "resumo": "Incidência de raios em Minas aumenta 143%; veja orientações de segurança divulgadas pela Cemig (Rádio Itatiaia)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNTEJSNElwOC10VG9zT05SWlNQU21IWWFFTFFabW83R0tXZ2NxWjFQeUVLbWFoWkltMElTQ000TVROdmhnc2JJLW5JOC00dFA3NTlUdW85aEx2OUl5bUxIVTNrcWgzODRNYUNCMmg3RV9HTHduemxpZlI2YjhlTk5xUmJleUdWaUlBTmtaaER0US1SSy1pY3FHd3F4NmNRS2xlNC1KSlFJZGxndV9LbU5rUVNuU3dPdjFJMGVWa3FGSEljU0VjeXFXOTZJRkJ4NW9kaEc5dE5n?oc=5"
+  },
+  {
+   "data": "2026-12-21",
+   "fonte": "Google News",
+   "resumo": "Cemig investe R$ 30 milhões em nova subestação que vai beneficiar 123 mil pessoas no Sul de Minas (BLOG DO MADEIRA)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQeUFzbGREWjRidDB2d2dOekJWSjJhazZPeTZzSmJ3V1RZWGROSER2ZUlXS05HRndaaDdzTXROcU51QjdNS2VIdlluTHR3TG43M0p6SF9zQjl6ZWtLYWFhVi1GRHR1VkZqcDFoYXVNaUZJYUpsREVQWFk3OHRuU1ZnblhhRmxVRVFqVURoNnEwN0NCSzdGMHV6R2NwQ2RxZUpoU3VldTNrb0F2LUd4bE16RmE0clc2bzN6algyOHpsUFFBNkJt?oc=5"
+  },
+  {
+   "data": "2026-12-21",
+   "fonte": "Google News",
+   "resumo": "Número de raios em Minas Gerais quase dobra em 2026 e Cemig alerta para riscos (Sucesso FM)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPYVRrN0M4aUVsMU5ZNENvM1o0YlVORHpuWmh3bzhneVYzX0JCS1ZVc00wakNSUmN2Sk5JQ1lhVHpFM19iMlhLVFptWHdDa2JnR0ViaEtOZ3VZVlNLbEh2Qnl4N1h3dVRJcWtZRXV1dkdwVW0xRGZRZFJoenR3eVNIMW9n?oc=5"
+  },
+  {
+   "data": "2026-12-21",
+   "fonte": "Google News",
+   "resumo": "Incidência de raios em Minas cresce 143% e Cemig reforça segurança elétrica (RCWTV)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNdTFRWFVhRUVpRjd4ckhUdzBjZ2pRUDhDVlpnV3I5OXhGRG8zS21fSXZES1hfNDI3dWhvSGlnVndPUF9FMVVoYzBNblY1VUdHNWtoZVRMaTdVV1VDRUpBaWktWENtU2VnYnd0MWliVXJkVGRrbGhOXzE5YktQMHZMQVItNDQxd2dTWktWY1J1cHdfQzl2YUtmd3ZCU2hsTjNGbnBqaTIxeThPQTQ?oc=5"
+  },
+  {
+   "data": "2026-12-21",
+   "fonte": "Google News",
+   "resumo": "Minas Gerais registra salto de 143% em incidência de raios e Cemig faz alerta (MRNews)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQR3h5LTg0M0d2NmlzUk1qM29waElOQjFlQVlzd2lCTjBzRkRuQlFFT3gwRlFVQnBBb2lTNEx6MmVJUEJHRms2dFhZbzN2QUVyQWowSTlNOU5IR1RaaW05UVhJOUdjNFZmTHVTeHoyVHl4SUx3Q2lmWkxTYlVlVGZqcmRlWV9ndUdSbkNST0pWTEV6Ymd4MV9maXBONmtXakFDYnF5N2JGSld3MjhlXzd6X05hTm5ROHRtQ2twNg?oc=5"
+  }
+ ],
+ "perguntas": [
+  "Algum projeto em construção está atrasado ou acima do orçamento? (o atraso é estrutural?)",
+  "Quais concessões vencem nos próximos 10 anos e qual a chance de renovação/relicitação?",
+  "Há risco de uso político (crédito direcionado, dividendos, troca de gestão) no próximo ciclo?",
+  "O que precisaria acontecer para esta ação ser uma armadilha de valor daqui a um ano?"
+ ]
+}

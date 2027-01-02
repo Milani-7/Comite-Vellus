@@ -1,0 +1,267 @@
+{
+ "schema": "vellus.dossie/1",
+ "data": "2026-12-30",
+ "ticker": "BBDC4",
+ "empresa": "BRADESCO",
+ "setor": "bancos",
+ "perfil": "grande de varejo",
+ "rank": 3,
+ "nota": 51.4,
+ "confianca": "alta",
+ "quadrante": "OPORTUNIDADE",
+ "bate_cdi": true,
+ "retorno_implicito": 0.14119585911023708,
+ "pilares": {
+  "valor": {
+   "nota": 58.80644440696112,
+   "peso": 0.19047619047619047,
+   "porque": "P/VP 0,72x (vs pares 61/100; histórico z -1,2); P/L 5,53x (vs pares 61/100; histórico z -1,9)"
+  },
+  "qualidade": {
+   "nota": 34.538666867347274,
+   "peso": 0.3333333333333333,
+   "porque": "Formação de inadimplência 12m (estimada) 6,7% (vs pares 25/100); ROE 12 meses 13,8% (vs pares 23/100; histórico z -0,0)"
+  },
+  "momento": {
+   "nota": 66.63333333333333,
+   "peso": 0.09523809523809523,
+   "porque": "Inadimplência (E–H até 2024; ativos problemáticos 2025+) (Δ12m) +0,4% (vs pares 77/100); Índice de eficiência (Δ12m) -4,9% (vs pares 83/100)"
+  },
+  "dividendo": {
+   "nota": 57.931486664858774,
+   "peso": 0.19047619047619047,
+   "porque": "Dividend yield 12m (bruto) 8,6% (vs pares 90/100; histórico z +0,5); Cortes de dividendo (5 anos) 2,00 (vs pares 3/100)"
+  },
+  "risco": {
+   "nota": 46.13411499336673,
+   "peso": 0.14285714285714285,
+   "porque": "Peso da maior modalidade 15,8% (vs pares 97/100); Folga sobre Basileia mínima 5,5% (vs pares 70/100; histórico z +0,5) | penalidade −5: faca caindo (queda forte recente)"
+  },
+  "eventos": {
+   "nota": 100.0,
+   "peso": 0.047619047619047616,
+   "porque": ""
+  }
+ },
+ "numeros_chave": [
+  {
+   "indicador": "roe_12m",
+   "nome": "ROE 12 meses",
+   "valor": 0.138424593994463,
+   "formato": "pct",
+   "delta_ano": 0.002037828108801626,
+   "z_hist": -0.021008860630520647,
+   "percentil_pares": 0.26666666666666666
+  },
+  {
+   "indicador": "pvp",
+   "nome": "P/VP",
+   "valor": 0.7172226750149772,
+   "formato": "x",
+   "delta_ano": -0.31237484427206386,
+   "z_hist": -1.2303068759747686,
+   "percentil_pares": 0.4666666666666667
+  },
+  {
+   "indicador": "pvp_justo",
+   "nome": "P/VP justo (Gordon)",
+   "valor": 0.4970381409506941,
+   "formato": "x",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.2
+  },
+  {
+   "indicador": "retorno_implicito",
+   "nome": "Retorno implícito",
+   "valor": 0.14119585911023708,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.5
+  },
+  {
+   "indicador": "npl",
+   "nome": "Inadimplência (E–H até 2024; ativos problemáticos 2025+)",
+   "valor": 0.08193865410334354,
+   "formato": "pct",
+   "delta_ano": 0.004124577535795412,
+   "z_hist": null,
+   "percentil_pares": 0.6
+  },
+  {
+   "indicador": "cobertura",
+   "nome": "Cobertura",
+   "valor": 0.736191164594761,
+   "formato": "x",
+   "delta_ano": -0.12131570485647702,
+   "z_hist": null,
+   "percentil_pares": 0.26666666666666666
+  },
+  {
+   "indicador": "formacao_npl_12m",
+   "nome": "Formação de inadimplência 12m (estimada)",
+   "valor": 0.06726677328902794,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.7857142857142857
+  },
+  {
+   "indicador": "custo_do_risco",
+   "nome": "Custo do risco",
+   "valor": 0.046154992092691124,
+   "formato": "pct",
+   "delta_ano": 0.002228317736833123,
+   "z_hist": null,
+   "percentil_pares": 0.7333333333333333
+  },
+  {
+   "indicador": "eficiencia",
+   "nome": "Índice de eficiência",
+   "valor": 0.49458517852060224,
+   "formato": "pct",
+   "delta_ano": -0.04852405565567364,
+   "z_hist": null,
+   "percentil_pares": 0.7333333333333333
+  },
+  {
+   "indicador": "basileia",
+   "nome": "Índice de Basileia",
+   "valor": 0.159658606272108,
+   "formato": "pct",
+   "delta_ano": 0.0011132278053460065,
+   "z_hist": 0.4679326130610299,
+   "percentil_pares": 0.7333333333333333
+  },
+  {
+   "indicador": "cet1",
+   "nome": "Capital principal (CET1)",
+   "valor": 0.121330821515182,
+   "formato": "pct",
+   "delta_ano": 0.007392263448720002,
+   "z_hist": 0.7306393214398547,
+   "percentil_pares": 0.5333333333333333
+  },
+  {
+   "indicador": "credito_cresc_12m",
+   "nome": "Crescimento da carteira 12m",
+   "valor": 0.11680063486159198,
+   "formato": "pct",
+   "delta_ano": -0.10716364191399697,
+   "z_hist": null,
+   "percentil_pares": 0.6666666666666666
+  },
+  {
+   "indicador": "dy_12m",
+   "nome": "Dividend yield 12m (bruto)",
+   "valor": 0.0862482843794579,
+   "formato": "pct",
+   "delta_ano": 0.0072953389698922205,
+   "z_hist": 0.522304650726808,
+   "percentil_pares": 0.9333333333333333
+  },
+  {
+   "indicador": "momentum_12_1",
+   "nome": "Momentum 12−1",
+   "valor": -0.060876237854953996,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.26666666666666666
+  }
+ ],
+ "o_que_mudou": [],
+ "riscos": [
+  "Peso da maior modalidade 15,8% (vs pares 97/100)",
+  "Folga sobre Basileia mínima 5,5% (vs pares 70/100",
+  "histórico z +0,5) | penalidade −5: faca caindo (queda forte recente)"
+ ],
+ "eventos_recentes": [
+  {
+   "data": "2026-12-29",
+   "fonte": "Google News",
+   "resumo": "Bradesco amplia em 14% os proventos de 2026, para R$ 16,5 bilhões (Times Brasil | CNBC)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPRHo5NDR0ZUF5MWFFY0dJTkczZkktWFlySFJDVjUwMXRtVlJ6bzNMenBlZ0oxOTF1TVJ2ZzVnLVlrTVpueUhMQVcwV3ZObmtSNUJHUWZqMUlaVkZlb1ZwSGtZMXRzUVZEN3M0eVZzUmR1NS1xUWNfdVBIVHBNWk5zb1M2WG5LUEtfU2VockgtS1ZwaGE0VEF3SmV0WnI5cUwwckc3eFg5TExNemdVS1RnZnVUZGFWZUhTRzZfOQ?oc=5"
+  },
+  {
+   "data": "2026-12-29",
+   "fonte": "Google News",
+   "resumo": "Fundo da Perfin e do Bradesco entra na Vêneto, holding da Aegea, em operação de R$1,5 bilhão (atlaspublico.com.br)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNOHNDZGoxcTZLaVhxd0QzMUtndkluOVRsZjNhN005NUpuTkdVQURYRVkyOUh3c2dTU0tpOUNfcVB6dEt3dGNFNnlBcjRITDJZb1lHYTJwM0dkclJxaXVLeWxESE5Wanp4a1dKWDQydVMydjJNNjFjSXZLZmF6aTJXUDhXXzJNd0d3NDI5NDhxVGplYUdLSG8wRlRyMVI4ZlV5TEhUODBnSQ?oc=5"
+  },
+  {
+   "data": "2026-12-29",
+   "fonte": "Google News",
+   "resumo": "Bradesco reorganiza comitês do conselho após saída de Trabuco para a Fazenda (Times Brasil | CNBC)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNZ25RbWd1UDV0RFpIdm5COWtqVGozM3RxN0lTTGV6NUZIVFFJMng4U0JEUkZXc214MkNRRHJmOU1BMmJ6dkFtLS1JaXJsMlp1Y3p1dGpJbXhYcEZZQVNUajNybENDN3dyNVkySzBrMjNLeXRubFR4RHFGS1RncXFtdkxrZnNrQVZESnNuc2NlODBsRWUwaDBSZU1JSWo?oc=5"
+  },
+  {
+   "data": "2026-12-29",
+   "fonte": "Google News",
+   "resumo": "Bradesco zera a primeira anuidade de 11 cartões premium, incluindo o Amex Platinum (gamepad.com.br)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE16bG02bzlod0VQaEVFSnZGWFRINmF2WkRjc0xKLXFuRm95MWhoNFR1RmtHRFlZNUMwNWg0WXpnczJtbG9PVEE?oc=5"
+  },
+  {
+   "data": "2026-12-29",
+   "fonte": "Google News",
+   "resumo": "Sindicato denuncia tentativa do Bradesco de interferir na vida privada dos bancários (Sindicato dos Bancários de BH)",
+   "materialidade": 3,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNYnp1LUFiNmEyWlgxOHFKamNmaXJZSUR6MTRweXRmYVl1RGRMNi1OeUJjQXYzNlU4VUU2cHd6bUE5Z0xEcGlWNGp0UFlRMHVjbF9BQmszRjREYnMwODBwbnNtZGw2eU5ONk1nYVJLbjg5MXU0ZjBsclAzTmdXeHU5d2FPbkNLT0hSV0RlRVAweXZVMEVmY0N0OExtNkxyTU5LS1drVmdaZWQ1UWNCMFRwaVJCVXU0VmZLRXM0dF9yMDFIWWFa?oc=5"
+  },
+  {
+   "data": "2026-12-29",
+   "fonte": "Google News",
+   "resumo": "Bradesco pagou R$ 115 mi fora da folha pública da Câmara (Marrapá)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNNzhKd1djTG5MZzMzRjVTQ081N3JrQ0tCckVUaGZUTEk4RzJlbElGd0t0Uk1WcTZVcW1kaVREM3ZPVDlTb3htaDEwRVlES1ZUeTVieVpzVTBGYXgxM1hHOW1wdk9Dd0ptUmViZ0t3dDJwQVRXUWtNNDlVbzg1YmNPOXpjT3JocjRtbDhOVlZYV3Y4YXZhVEhpTw?oc=5"
+  },
+  {
+   "data": "2026-12-29",
+   "fonte": "Google News",
+   "resumo": "Câmara pagou R$ 229,8 mi via Bradesco na folha secreta (Marrapá)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNNzhKd1djTG5MZzMzRjVTQ081N3JrQ0tCckVUaGZUTEk4RzJlbElGd0t0Uk1WcTZVcW1kaVREM3ZPVDlTb3htaDEwRVlES1ZUeTVieVpzVTBGYXgxM1hHOW1wdk9Dd0ptUmViZ0t3dDJwQVRXUWtNNDlVbzg1YmNPOXpjT3JocjRtbDhOVlZYV3Y4YXZhVEhpTw?oc=5"
+  },
+  {
+   "data": "2026-12-29",
+   "fonte": "Google News",
+   "resumo": "Bradesco Seguros patrocina Jogo das Estrelas em São Paulo e fecha ciclo anual de eventos (Brasil Inovador)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPZ3VzYUEwT0VKQnVwT2txV0p6bWNRV2s3UFZpbVVCcnhadUNGM3RSWEtaSXhBUDdIQ294Q0ZvY2F2c0R1ODFwTjlXUThPcnByRVBxT1VIRWNCY1RVRUQyRU1qTmJWeHVPZ3Y0V1NoMU10U0gwMTk5Nk5wY3I0SlFpMnhTSy1rdXhEOU9yUjI0Yk52Si1MNVQ2dlRrV283UFRpLW5aQ1pSRjlUd3ZJZmJHai12Mi00MEdIQmpj?oc=5"
+  },
+  {
+   "data": "2026-12-29",
+   "fonte": "Google News",
+   "resumo": "Banco do Brasil (BBAS3) ou Bradesco (BBDC4): qual pagou mais dividendos em 12 meses? (ativovirtual.com.br)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQSVNyOXlHQm5adDFxaXRPTXlpMldGclZBekZuWFIwaGo1NmlEWEllYU5WU09rNHg4M1hlc1B0ZkYtRkljRnJZRWEzOVlkbXUyX0NObmltMWxnMXV6LWlvakYyTUdFMmY0c0Z1SXQwUjlMVmtBZWNWQlZlajdlVEh1WWkwREJaS3ZUWHFDYTg4Y05aSWVnSzJ5YjcwSE9DdmdkdTV3YkxHNUE4QQ?oc=5"
+  },
+  {
+   "data": "2026-12-28",
+   "fonte": "Google News",
+   "resumo": "Bradesco e Livelo oferecem até 8 pontos por dólar em compras internacionais e devolução do IOF (gamepad.com.br)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE9uNWM3ZjlUbHJrQzlGZ0NlbXYwNzFwMXB4SjhIak5CRTV3cXcyZjBIME11aVJERTlmc3k3SjN0ZkItRWM3eXc?oc=5"
+  }
+ ],
+ "perguntas": [
+  "O crescimento em PF · Veículos é sustentável ou é apetite de risco fora do ciclo?",
+  "A cobertura está baixa: o banco precisará reforçar provisão (e cortar lucro) nos próximos tri?",
+  "O que precisaria acontecer para esta ação ser uma armadilha de valor daqui a um ano?"
+ ]
+}

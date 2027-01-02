@@ -1,0 +1,231 @@
+{
+ "schema": "vellus.dossie/1",
+ "data": "2026-12-26",
+ "ticker": "CPLE3",
+ "empresa": "COPEL",
+ "setor": "transmissao",
+ "perfil": "misto",
+ "rank": 2,
+ "nota": 49.7,
+ "confianca": "alta",
+ "quadrante": "OPORTUNIDADE",
+ "bate_cdi": false,
+ "retorno_implicito": 0.13407131756726973,
+ "pilares": {
+  "valor": {
+   "nota": 53.87340798302895,
+   "peso": 0.25,
+   "porque": "Spread DY − NTN-B 10 anos 1,6% (vs pares 83/100; histórico z +0,3); Retorno implícito − CDI líquido 1,8% (vs pares 72/100)"
+  },
+  "qualidade": {
+   "nota": 40.57186385388771,
+   "peso": 0.15,
+   "porque": "% transmissão (estimado) 21,7% (vs pares 28/100); Margem EBITDA IFRS 27,3% (vs pares 17/100; histórico z +0,7)"
+  },
+  "momento": {
+   "nota": 71.76587301587303,
+   "peso": 0.1,
+   "porque": "Lucro 12 meses (R$) (cresc. 12m) +55,6% (vs pares 94/100); ROE 12 meses (Δ12m) +4,9% (vs pares 83/100)"
+  },
+  "dividendo": {
+   "nota": 59.308144800918654,
+   "peso": 0.25,
+   "porque": "Dividend yield 12m (bruto) 8,9% (vs pares 83/100; histórico z +0,6); Payout (caixa) 86,5% (vs pares 19/100; histórico z +1,5)"
+  },
+  "risco": {
+   "nota": 40.92662862519698,
+   "peso": 0.2,
+   "porque": "Queda desde a máxima de 52 semanas -14,1% (vs pares 83/100); Beta 1 ano 0,98x (vs pares 17/100) | penalidade −5: controle estatal"
+  },
+  "eventos": {
+   "nota": 0.0,
+   "peso": 0.05,
+   "porque": ""
+  }
+ },
+ "numeros_chave": [
+  {
+   "indicador": "ev_ebitda",
+   "nome": "EV/EBITDA",
+   "valor": 8.536345954774763,
+   "formato": "x",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.6666666666666666
+  },
+  {
+   "indicador": "dl_ebitda",
+   "nome": "Dívida líquida / EBITDA",
+   "valor": 2.6500432770212896,
+   "formato": "x",
+   "delta_ano": -0.18711245488673844,
+   "z_hist": 0.4506869972596657,
+   "percentil_pares": 0.5555555555555556
+  },
+  {
+   "indicador": "dy_12m",
+   "nome": "Dividend yield 12m (bruto)",
+   "valor": 0.08920091510986843,
+   "formato": "pct",
+   "delta_ano": -0.004331141689061221,
+   "z_hist": 0.5650859316149416,
+   "percentil_pares": 0.8888888888888888
+  },
+  {
+   "indicador": "spread_dy_ntnb",
+   "nome": "Spread DY − NTN-B 10 anos",
+   "valor": 0.016100915109868427,
+   "formato": "pct",
+   "delta_ano": -0.004031141689061227,
+   "z_hist": 0.3337563451954543,
+   "percentil_pares": 0.8888888888888888
+  },
+  {
+   "indicador": "margem_ebitda",
+   "nome": "Margem EBITDA IFRS",
+   "valor": 0.2727833036628909,
+   "formato": "pct",
+   "delta_ano": 0.03320420378944022,
+   "z_hist": 0.7252573676429295,
+   "percentil_pares": 0.2222222222222222
+  },
+  {
+   "indicador": "payout_caixa",
+   "nome": "Payout (caixa)",
+   "valor": 0.8647517026606227,
+   "formato": "pct",
+   "delta_ano": -0.15379993890766086,
+   "z_hist": 1.4596387218764724,
+   "percentil_pares": 0.875
+  },
+  {
+   "indicador": "custo_divida",
+   "nome": "Custo da dívida",
+   "valor": 0.14716360523094058,
+   "formato": "pct",
+   "delta_ano": -0.015438348126653179,
+   "z_hist": 0.06772374285223565,
+   "percentil_pares": 0.6666666666666666
+  },
+  {
+   "indicador": "retorno_implicito",
+   "nome": "Retorno implícito",
+   "valor": 0.13407131756726973,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.7777777777777778
+  },
+  {
+   "indicador": "pct_transmissao",
+   "nome": "% transmissão (estimado)",
+   "valor": 0.21722893255820655,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.3333333333333333
+  },
+  {
+   "indicador": "momentum_12_1",
+   "nome": "Momentum 12−1",
+   "valor": 0.2282176239202256,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 1.0
+  }
+ ],
+ "o_que_mudou": [],
+ "riscos": [
+  "Queda desde a máxima de 52 semanas -14,1% (vs pares 83/100)",
+  "Beta 1 ano 0,98x (vs pares 17/100) | penalidade −5: controle estatal"
+ ],
+ "eventos_recentes": [
+  {
+   "data": "2026-12-25",
+   "fonte": "Google News",
+   "resumo": "Aparelho queimou? Veja como pedir ressarcimento à Copel (Jornal Ponta Grossa)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOQ3JLck9Jc1QtdDJDQjF3bW9MZHlrT2xQUWU4bVBlVDQxUzlWV2xUNG5PdmkwVWlELVJJZUxUMy1fbGFQX0h4eElhODN3UF9VVC1yai1NcnFaNDZLSE5fX09vSmg1ZVpYVk51OWlFR1BXYnVaZUt4OTBGMHB6R0JkNXlYQ3N0RWxZNlVLWTNmb2ZpaWFBQVRrazM3eUpTTk9YRUJNM0t5dWs3dw?oc=5"
+  },
+  {
+   "data": "2026-12-25",
+   "fonte": "Google News",
+   "resumo": "Copel destina mais de R$ 110 milhões à rede elétrica na Costa Oeste (XV Curitiba)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE05WW1yajhrZlJqLUVzNElZSWlLZVc1eGc3NmlEd1NsTVk0dGNwY2hENUd3WUluUHExVTlvcDRpMTFURVJ5LUUwTFJhbVVLMXdIc05aaU9iQ3dqWkYtRFp2elRUUjE1ZGhVVVE?oc=5"
+  },
+  {
+   "data": "2026-12-25",
+   "fonte": "Google News",
+   "resumo": "Copel orienta sobre cuidados com eletricidade nas festas de fim de ano (XV Curitiba)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFAyazZqanRvVGNjVFhlLUR5WW9CSEZobE1ySlJ2YjgyRnlkenU2alNHazlLaU44cm54YmtwN2YzYnV3TW4zVVpxTWtVNnRqRVE2ZHhkenBSa1NvUEJvQzBITzVNMVJoZ3FrVFZxX3R3?oc=5"
+  },
+  {
+   "data": "2026-12-25",
+   "fonte": "Google News",
+   "resumo": "Copel prepara rede elétrica do Litoral para receber turistas no verão (Tarobá)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOanJKVldHa2dVbW1GSnJDR0l5MzlaVnJ6VmdDblFkSXJKdjFpUU40X3N2cl9YZmp2bHgwSTV4SGRyay1IRzJnOTRRUG91U1E2N20tcFFMTGN3cS1LM1FQLV81YTFKejZGTzI4dmhNSjRoUW9FWGNIaGhaOWxSNkhuX2VHNjNiWHBQTjVOZ2phOUpaY09WeERpOVdaU3VGVmMyM2JtUEtDR25ZRUE?oc=5"
+  },
+  {
+   "data": "2026-12-25",
+   "fonte": "Google News",
+   "resumo": "Copel inicia Operação Verão com investimento de mais de R$ 110 milhões; São Jorge d'Oeste e Capitão Leônidas Marques estão entre os municípios atendidos (Jornal de Beltrão)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMinwJBVV95cUxOcG9Rd1FFQl9rRU9YX0UwckhfVkhkejBYMGZVYkMzRWc5MHVDelpSdy1QUWVmdVBLSUxkQWRCaUF4NklqOEtzQzQ4TGstMUtwSlJreWlacjVlV05aSklJVmxaSVJ0NVptRDBmWnB1WFBkZFI4d29YMXJtalAzZmw3VkQxMG1SRmx6VTdWMlM2SWxfZ3VRX0FsWWFPR1hmbTdud2ZJMVM4VFFmU1RFRms5WW9IXzd0R0RTbGZJNGtNMENxS1RISHRHc1NLWHhVcVlMVl9QVi1QZHZSRkRCUk1wMGxhU0lqR2R0cU03a2ljZ3p2MUl3U0JkNmF6Q2FicFI3aFlCcU5lTFduNFAwQVJsT2ljZjgwVUJmQWh2b1hndw?oc=5"
+  },
+  {
+   "data": "2026-12-24",
+   "fonte": "Google News",
+   "resumo": "Cartilhas do Copel Agro orientam produtores sobre manutenção elétrica nas propriedades rurais (O Presente)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNakZObmFRbEFDaVkxcDA4bHRwSUNGVnd4LXdCZjB4cE1aS1paVXA4b1RWS3JyUnVKYndvaDQ5ZkczMmVUYWQ1dE1tVmZrSDVGVmU1VlJnaXUzRk02Rzg3TWJ3bTNZNHhNaFRWUXladmtwMFJnZTRQd2N2Y1Jfd2N3M3hxeGNkbXhvSkVPeFR2STBBVTlDQkIycm12X2NkX1VzQkNCR1JIanhLQmtuVGVsaXhPUk13SFpZSTNWMURJVFVfcjZUeFZkdGlB?oc=5"
+  },
+  {
+   "data": "2026-12-24",
+   "fonte": "Google News",
+   "resumo": "Copel alerta para riscos de soltar pipas perto da rede elétrica (CBN Londrina)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPN0taRnRoV2pOVnpGUXVqREpmQ2Q2VkJxaEt6QnJlcS1Od0dxRjg2ck1YQUl4RUNMSzM2UE8yWktxZUUtem1UN3NZd2ROY0tHalVnVU81ME0yNmxjLS1UMlFhLTZMYkxQRUpBeXZyc2JSbUdzcDN6UXhYY2Jva0tGYmhjdmtNZVpHaGpCWWxJblp5TGllWkphbzdTOVBxblhU?oc=5"
+  },
+  {
+   "data": "2026-12-24",
+   "fonte": "Google News",
+   "resumo": "Marechal Rondon está entre os 12 municípios que recebem investimentos de mais de R$ 110 milhões da Copel (O Presente)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPNVBWcGtUdmpOY2l5YmVsX0VsV1JBRlJ3cTByUEpUd0Z1R3pMVDhPRUdiTDIwTHFTWDhYVDdYZVJzSEs0YW1PWTh1SjRUQnI5Y21fbmNkZ2hmQk9vQTJLZDlLUVNOcGF1eVBDdi1Md1hkZnUySWpzMVFiaTFEZzIxT1o0MUVPWS1YR3k5QzQ1eUE0OHB1Q1dudEZVek9ud3RINTNta09KWmxKa3FCTnhINkRnTmtzMW9MN1JTYUJZeGNHSFNtUDltbjktQUl0b2JLdWltSDIwNFVDdTJmSXpHWTN2aElRWjk5U1A3V19B?oc=5"
+  },
+  {
+   "data": "2026-12-24",
+   "fonte": "Google News",
+   "resumo": "Copel contrata 175 atendentes e reduz menu eletrônico (Diário do Sudoeste)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQOW16aGVvcUhQcHM0RWdzUS1maE9UcFlkV2hob3FkNWNwZFJBakMtdDZaTXk3S2loTGJlRVZNSG9RVTVkbkg5WE9hbmtHUV9RYUZwY1B5clpBTlZINDJIVFRBdDZzVUVLSzFTZjJuSFBRY2pudDJ6MTAyUHVLUmhSOVBOekpJcG1jd2V5YUpMOA?oc=5"
+  },
+  {
+   "data": "2026-12-24",
+   "fonte": "Google News",
+   "resumo": "Copel alerta para cuidados com eletricidade nas festas e férias (Nova Era News)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQRXNWMjdRXzllZWhYY0xxTFdYc0Vvem5nWmdSYmxZSi13aHU1dzd2QmE1eHlIejlZRUVhZ3ctbDVZYklXLUdSVF93Wk1udm9oRjI1X0FpSGhtc1lDay1Cd1hCZzI4OFRfbVVIdHRCY3oxZC1PWEMyeVphNEtNc3ozcm9yaVFUZk1zQWExRk55ak9oTHJ4OGc?oc=5"
+  }
+ ],
+ "perguntas": [
+  "Algum projeto em construção está atrasado ou acima do orçamento? (o atraso é estrutural?)",
+  "Quais concessões vencem nos próximos 10 anos e qual a chance de renovação/relicitação?",
+  "Há risco de uso político (crédito direcionado, dividendos, troca de gestão) no próximo ciclo?",
+  "O que precisaria acontecer para esta ação ser uma armadilha de valor daqui a um ano?"
+ ]
+}

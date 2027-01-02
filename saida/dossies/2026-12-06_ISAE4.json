@@ -1,0 +1,232 @@
+{
+ "schema": "vellus.dossie/1",
+ "data": "2026-12-06",
+ "ticker": "ISAE4",
+ "empresa": "ISA ENERGIA",
+ "setor": "transmissao",
+ "perfil": "pure play",
+ "rank": 3,
+ "nota": 46.9,
+ "confianca": "alta",
+ "quadrante": "OPORTUNIDADE",
+ "bate_cdi": false,
+ "retorno_implicito": 0.11781503228256741,
+ "pilares": {
+  "valor": {
+   "nota": 56.7882291702848,
+   "peso": 0.2857142857142857,
+   "porque": "EV/EBITDA 7,04x (vs pares 72/100); P/VP 0,86x (vs pares 94/100; histórico z -0,8)"
+  },
+  "qualidade": {
+   "nota": 45.078235903502076,
+   "peso": 0.14285714285714285,
+   "porque": "ROE 12 meses 13,2% (vs pares 17/100; histórico z -1,0); % transmissão (estimado) 90,1% (vs pares 83/100)"
+  },
+  "momento": {
+   "nota": 50.376984126984134,
+   "peso": 0.09523809523809523,
+   "porque": "EBITDA IFRS 12m (R$) (cresc. 12m) +29,2% (vs pares 72/100); Lucro 12 meses (R$) (cresc. 12m) +0,7% (vs pares 31/100)"
+  },
+  "dividendo": {
+   "nota": 36.17310086058662,
+   "peso": 0.23809523809523808,
+   "porque": "Cortes de dividendo (5 anos) 2,00 (vs pares 17/100); Anos pagando proventos (de 5) 4,00 (vs pares 6/100)"
+  },
+  "risco": {
+   "nota": 42.62691722149627,
+   "peso": 0.19047619047619047,
+   "porque": "Dívida líquida / EBITDA 3,16x (vs pares 17/100; histórico z +2,3); Volatilidade 1 ano 27,5% (vs pares 72/100)"
+  },
+  "eventos": {
+   "nota": 56.23428422107091,
+   "peso": 0.047619047619047616,
+   "porque": ""
+  }
+ },
+ "numeros_chave": [
+  {
+   "indicador": "ev_ebitda",
+   "nome": "EV/EBITDA",
+   "valor": 7.044939108658409,
+   "formato": "x",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.3333333333333333
+  },
+  {
+   "indicador": "dl_ebitda",
+   "nome": "Dívida líquida / EBITDA",
+   "valor": 3.164995377685745,
+   "formato": "x",
+   "delta_ano": 0.15355302809474924,
+   "z_hist": 2.298435015883994,
+   "percentil_pares": 0.8888888888888888
+  },
+  {
+   "indicador": "dy_12m",
+   "nome": "Dividend yield 12m (bruto)",
+   "valor": 0.07472343334599316,
+   "formato": "pct",
+   "delta_ano": -0.04460790289220583,
+   "z_hist": -0.2826820938566747,
+   "percentil_pares": 0.5555555555555556
+  },
+  {
+   "indicador": "spread_dy_ntnb",
+   "nome": "Spread DY − NTN-B 10 anos",
+   "valor": 0.001023433345993155,
+   "formato": "pct",
+   "delta_ano": -0.04490790289220584,
+   "z_hist": -0.6076705371347693,
+   "percentil_pares": 0.5555555555555556
+  },
+  {
+   "indicador": "margem_ebitda",
+   "nome": "Margem EBITDA IFRS",
+   "valor": 0.5091133448308235,
+   "formato": "pct",
+   "delta_ano": 0.04776252000035314,
+   "z_hist": -1.8939557468252375,
+   "percentil_pares": 0.5555555555555556
+  },
+  {
+   "indicador": "payout_caixa",
+   "nome": "Payout (caixa)",
+   "valor": 0.34935533864322765,
+   "formato": "pct",
+   "delta_ano": -0.10735265553645812,
+   "z_hist": -0.26302145187896137,
+   "percentil_pares": 0.125
+  },
+  {
+   "indicador": "custo_divida",
+   "nome": "Custo da dívida",
+   "valor": 0.12832074279370193,
+   "formato": "pct",
+   "delta_ano": -0.0013470078877319824,
+   "z_hist": 0.02402745525040507,
+   "percentil_pares": 0.4444444444444444
+  },
+  {
+   "indicador": "retorno_implicito",
+   "nome": "Retorno implícito",
+   "valor": 0.11781503228256741,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.5555555555555556
+  },
+  {
+   "indicador": "pct_transmissao",
+   "nome": "% transmissão (estimado)",
+   "valor": 0.9011849441027528,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.8888888888888888
+  },
+  {
+   "indicador": "momentum_12_1",
+   "nome": "Momentum 12−1",
+   "valor": -0.017414321947292866,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.6666666666666666
+  }
+ ],
+ "o_que_mudou": [],
+ "riscos": [
+  "Dívida líquida / EBITDA 3,16x (vs pares 17/100",
+  "histórico z +2,3)",
+  "Volatilidade 1 ano 27,5% (vs pares 72/100)",
+  "ISAE4: desdobramento/grupamento inferido pelo preço em 05/04/2019 (razão 4; não consta nos eventos da B3)"
+ ],
+ "eventos_recentes": [
+  {
+   "data": "2026-12-06",
+   "fonte": "Google News",
+   "resumo": "Assista ao estudo do Ibovespa, Vale3, Petr4, Csmg3, Flry3 e de Isae4 (Finance News)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOYWFTYnFwaWU4N1J6ZWMwMUM1a2Z5dW1CZWZ6SGIxTklTMzhkZ2cyVXA5QjBhenVVR1RpRjFYNG9kbEVMMzdjeFZKWUU0VmhyT1RmNkZ1dU41VllmZzRsTEpxRGVWVFZzUHYxTVU3Sk11bExTdVNpUW5pS0lmQzBBRDZLVVgxNFVWbU9hRF9QbEhka2RyaDdaM3pQT1V2UERLcVE?oc=5"
+  },
+  {
+   "data": "2026-12-05",
+   "fonte": "Google News",
+   "resumo": "ISA ENERGIA BRASIL investe R$ 84 mi em linha de transmissão em SP (Brasil Inovador)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOSzJLakxVQ1U4OS03RlBpX3U4RmVvZlZZcjNfVlMtMmZvR2VpYjQzZ1VoWmJZTy1sVGtTN2luNEozZEZlV1d2OFJhZFVYU3l1OHEteDJiaF8teXZWUTctWG5icjVaNU9Xbzlab2RGcGl5bTdlV2FjaEhOaFVTLWx4Y1RyLXotRzdPRWRBTUNFczRlb01BRmI5ZGx5TQ?oc=5"
+  },
+  {
+   "data": "2026-12-02",
+   "fonte": "CVM IPE",
+   "resumo": "Comunicado ao Mercado: Alteração de participação relevante - SPX",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1596070&numSequencia=1120776&numVersao=1"
+  },
+  {
+   "data": "2026-11-30",
+   "fonte": "CVM IPE",
+   "resumo": "Comunicado ao Mercado: Alteração de participação relevante",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1594936&numSequencia=1119642&numVersao=1"
+  },
+  {
+   "data": "2026-11-23",
+   "fonte": "CVM IPE",
+   "resumo": "Comunicado ao Mercado: Conferência NY",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1592304&numSequencia=1117010&numVersao=1"
+  },
+  {
+   "data": "2026-11-04",
+   "fonte": "CVM IPE",
+   "resumo": "Comunicado ao Mercado: Divulgação de resultados",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1583707&numSequencia=1108413&numVersao=1"
+  },
+  {
+   "data": "2026-11-03",
+   "fonte": "CVM IPE",
+   "resumo": "Dados Econômico-Financeiros: Demonstrações Financeiras Intermediárias 3T26",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1583545&numSequencia=1108251&numVersao=1"
+  },
+  {
+   "data": "2026-11-03",
+   "fonte": "CVM IPE",
+   "resumo": "Dados Econômico-Financeiros: Divulgação de resultados 3T26",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1583549&numSequencia=1108255&numVersao=1"
+  },
+  {
+   "data": "2026-10-19",
+   "fonte": "CVM IPE",
+   "resumo": "Comunicado ao Mercado: Participação em evento online",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1578388&numSequencia=1103094&numVersao=1"
+  },
+  {
+   "data": "2026-10-13",
+   "fonte": "CVM IPE",
+   "resumo": "Comunicado ao Mercado: Alteração de participação relevante",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1576753&numSequencia=1101459&numVersao=1"
+  }
+ ],
+ "perguntas": [
+  "Algum projeto em construção está atrasado ou acima do orçamento? (o atraso é estrutural?)",
+  "Quais concessões vencem nos próximos 10 anos e qual a chance de renovação/relicitação?",
+  "O que precisaria acontecer para esta ação ser uma armadilha de valor daqui a um ano?"
+ ]
+}

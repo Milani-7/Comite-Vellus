@@ -1,0 +1,269 @@
+{
+ "schema": "vellus.dossie/1",
+ "data": "2026-12-30",
+ "ticker": "SANB11",
+ "empresa": "SANTANDER BR",
+ "setor": "bancos",
+ "perfil": "grande de varejo",
+ "rank": 5,
+ "nota": 51.2,
+ "confianca": "alta",
+ "quadrante": "QUALIDADE",
+ "bate_cdi": false,
+ "retorno_implicito": 0.13484745579515214,
+ "pilares": {
+  "valor": {
+   "nota": 45.6393844305017,
+   "peso": 0.19047619047619047,
+   "porque": "Retorno implícito − CDI líquido 1,9% (vs pares 39/100); Desconto para o P/VP justo -35,7% (vs pares 39/100)"
+  },
+  "qualidade": {
+   "nota": 43.86619566753979,
+   "peso": 0.3333333333333333,
+   "porque": "Índice de eficiência 30,1% (vs pares 90/100); ROE 12 meses 14,0% (vs pares 30/100; histórico z -0,6)"
+  },
+  "momento": {
+   "nota": 54.5,
+   "peso": 0.09523809523809523,
+   "porque": "Custo do risco (Δ12m) -0,6% (vs pares 83/100); Formação de inadimplência 12m (estimada) (Δtri) -0,4% (vs pares 82/100)"
+  },
+  "dividendo": {
+   "nota": 60.4911216327759,
+   "peso": 0.19047619047619047,
+   "porque": "Dividend yield 12m (bruto) 8,0% (vs pares 83/100; histórico z +0,9); Capacidade de payout 1,77x (vs pares 23/100; histórico z -0,8)"
+  },
+  "risco": {
+   "nota": 51.37920809367659,
+   "peso": 0.14285714285714285,
+   "porque": "Capital principal (CET1) 10,9% (vs pares 23/100; histórico z -0,7); Peso da maior modalidade 17,1% (vs pares 90/100)"
+  },
+  "eventos": {
+   "nota": 79.89171296583802,
+   "peso": 0.047619047619047616,
+   "porque": ""
+  }
+ },
+ "numeros_chave": [
+  {
+   "indicador": "roe_12m",
+   "nome": "ROE 12 meses",
+   "valor": 0.140190675709866,
+   "formato": "pct",
+   "delta_ano": -0.015632184402948113,
+   "z_hist": -0.5833838770315695,
+   "percentil_pares": 0.3333333333333333
+  },
+  {
+   "indicador": "pvp",
+   "nome": "P/VP",
+   "valor": 0.9265722284754551,
+   "formato": "x",
+   "delta_ano": -0.289416264402539,
+   "z_hist": -1.134493209467322,
+   "percentil_pares": 0.6666666666666666
+  },
+  {
+   "indicador": "pvp_justo",
+   "nome": "P/VP justo (Gordon)",
+   "valor": 0.5954653658984982,
+   "formato": "x",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.26666666666666666
+  },
+  {
+   "indicador": "retorno_implicito",
+   "nome": "Retorno implícito",
+   "valor": 0.13484745579515214,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.42857142857142855
+  },
+  {
+   "indicador": "npl",
+   "nome": "Inadimplência (E–H até 2024; ativos problemáticos 2025+)",
+   "valor": 0.09058953010642679,
+   "formato": "pct",
+   "delta_ano": 0.00990875856601997,
+   "z_hist": null,
+   "percentil_pares": 0.7333333333333333
+  },
+  {
+   "indicador": "cobertura",
+   "nome": "Cobertura",
+   "valor": 0.8735177788535332,
+   "formato": "x",
+   "delta_ano": -0.11871409534841093,
+   "z_hist": null,
+   "percentil_pares": 0.4666666666666667
+  },
+  {
+   "indicador": "formacao_npl_12m",
+   "nome": "Formação de inadimplência 12m (estimada)",
+   "valor": 0.06140727822835025,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.7142857142857143
+  },
+  {
+   "indicador": "custo_do_risco",
+   "nome": "Custo do risco",
+   "valor": 0.043294988378545674,
+   "formato": "pct",
+   "delta_ano": -0.005638294940107605,
+   "z_hist": null,
+   "percentil_pares": 0.4666666666666667
+  },
+  {
+   "indicador": "eficiencia",
+   "nome": "Índice de eficiência",
+   "valor": 0.30069749851708844,
+   "formato": "pct",
+   "delta_ano": -0.026928118347591234,
+   "z_hist": null,
+   "percentil_pares": 0.13333333333333333
+  },
+  {
+   "indicador": "basileia",
+   "nome": "Índice de Basileia",
+   "valor": 0.150938574884631,
+   "formato": "pct",
+   "delta_ano": -0.0011630529467510087,
+   "z_hist": 0.08845930399849501,
+   "percentil_pares": 0.4
+  },
+  {
+   "indicador": "cet1",
+   "nome": "Capital principal (CET1)",
+   "valor": 0.108756484940877,
+   "formato": "pct",
+   "delta_ano": -0.008598149605424002,
+   "z_hist": -0.7398081456013303,
+   "percentil_pares": 0.26666666666666666
+  },
+  {
+   "indicador": "credito_cresc_12m",
+   "nome": "Crescimento da carteira 12m",
+   "valor": 0.028781313392659102,
+   "formato": "pct",
+   "delta_ano": 0.025824778762314926,
+   "z_hist": null,
+   "percentil_pares": 0.3333333333333333
+  },
+  {
+   "indicador": "dy_12m",
+   "nome": "Dividend yield 12m (bruto)",
+   "valor": 0.07957435999194139,
+   "formato": "pct",
+   "delta_ano": 0.024489491957590245,
+   "z_hist": 0.8750289785808673,
+   "percentil_pares": 0.8666666666666667
+  },
+  {
+   "indicador": "momentum_12_1",
+   "nome": "Momentum 12−1",
+   "valor": -0.07385780977031997,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.2
+  }
+ ],
+ "o_que_mudou": [],
+ "riscos": [
+  "Capital principal (CET1) 10,9% (vs pares 23/100",
+  "histórico z -0,7)",
+  "Peso da maior modalidade 17,1% (vs pares 90/100)"
+ ],
+ "eventos_recentes": [
+  {
+   "data": "2026-12-28",
+   "fonte": "Google News",
+   "resumo": "Santander lança oferta para trocar ações do Santander Brasil por BDRs do grupo espanhol (ADVFN)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNSFBmR0U1YWhvYi1PNThYM2k5U1FHc3lVU2c0RVBoVTlOYTkwcXNxVUlteWthLTcxUzdNV1RhTjhxWHdvU3lrZW1KdXNReTdjVnNIQjFXUXRfVzBFQ2VaTlNUdnJreDE1clVPVzdhVy1CZlYwZ0pTOE5uMzh4cmRfN181XzJYckQ1alhUcXg2OE41eE1qcjZFQlNBU2h3V0doMk5oTElyWm1CUGNyanQ5LUtqaHB2a2VpdlAyY3FEWXA?oc=5"
+  },
+  {
+   "data": "2026-12-28",
+   "fonte": "Google News",
+   "resumo": "Mattos Filho assessora Santander Brasil em oferta pública de aquisição (Migalhas)",
+   "materialidade": 3,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQYkxodmIzTFZRdlM1UGNJMlBTUEhnS0IzbmJCTGhMYlJNVzBCVHEtVy13R183YmNCcWRucVF6ZXJUMkFoeWNBUXdxVmZzWWNWcVFUM0FPbTBDR24xM2gyOFVScnBYUWl4UWVCbXl5cDRYdERvSWVRb0N4TnRJcWJNNkh3cTJwRG9jZk1PTF9VUmgyUHdyTDJhUy1xMUQ1a3VVTzdGdjZ3dHIxaEhseEQ0UXRQNA?oc=5"
+  },
+  {
+   "data": "2026-12-28",
+   "fonte": "Google News",
+   "resumo": "Santander Brasil (SANB11): Santander troca units por 0,4246 BDR em leilão (ativovirtual.com.br)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQNF9DRnI5TTZteHZZMkF6eTlMLWU3dE83am9XX3ZrZlNrQjBYMHFFZEZtdE5hb0RqVWVPQlJCdkNfWkJDUHpKTHJfX0xrQWk3UUVFM0ZHX0Z4R2pxZmdQWm4yZlh1THE4ZkN3aEgwWk5TemM4R3JUN1B5NFJKNWN1Z0dJOElnR1oyQmdWbzl0a3pac3NFODdGcFBEamZJSzRJcHlJd2lkZzZCSExfNHdkZktsUHN6WHM?oc=5"
+  },
+  {
+   "data": "2026-12-24",
+   "fonte": "Google News",
+   "resumo": "Tem papéis do Santander (SANB11)? Entenda a oferta de troca de papéis (Valor Investe)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOTHpRek51NnliblRMcUxLMjVFMTZ3Q05oaVg0d2FTbTFhU05uQnNZSTZ4YTBoQTRGN1dyYWFXNUJpa0s4clVtck5PQ3liVG5pNzVFZzk1al81VHYwYXZBUTM1UVdDU2RqcHpUbTJMdDVvRUJqaXB4cjFZNjNwZWdOWFZxWGZ5QndzZWUyREhLSF90NHdCUG1IVm1NdDlSdlNPbi1qcEJyMlhIcjUwdXdVVzJDcmtnSUlpVzNpX0ZlWllDVWRfSUZJcHRzRThGd3ZVQnE0RWpjWmt6a09kLS0wdkNucjItVEE4WWhv0gH6AUFVX3lxTFBuanhIZjh2QUZ6amtIend2Q2I0cnAtRjNYUEFqQTJwNjk1YWE5RDhibHYtYzBMLUQxMmxiaEFHNWlYX21lN3N4bHgyYU5YSVpiMlI2cTBDSjR6bTk1NWtXTFc3WXJneDdXWmVDa1E0RlRDeVNlYnFfNXhhc3RwNlFqbHA1bTBwNENyYzNhVWRiRFZSLVBTM0kxR3RpdnVNRkszYlBZLTVEeHlEV3ZKTEhPMHhCS0p3MmV1RjNOZ0pLLUdGTC0xRVRYTEFGTndUR0JiNkZRdDRxNzBRTGFIOWVVeGlPV3BsNEpNSDlCbnN2d0w0dUNNNFhqeGc?oc=5"
+  },
+  {
+   "data": "2026-12-23",
+   "fonte": "Google News",
+   "resumo": "Santander lança oferta para controlar 100% do Santander Brasil em operação de até 1.700 milhões (Jornal Económico)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNVkdybnpUalJGeDVPc2FBWkhETTc5bF9Vb3RieHJGUUxrdUo4VllhLUtlRXhJRmJPUnN1ZWo0NzBSekg2dnNORW9rWEM0T0VMTHNJaUQyQWN5MEFUd1A4OGRwN2tmZU4yM0ZUX0l3c0lIWjBQNk8zUGs3QWo4cURPVkhXUVJtdlBpY2dYN014cEQ0T215bUtvMjViRjZuTkxDY1o5NzBoa2xRODRHdkwxQXBQZHZBMU5LSjdqSFI5S1N0UXZhT3dHQkpYYVl5LU1NbkE?oc=5"
+  },
+  {
+   "data": "2026-12-23",
+   "fonte": "Google News",
+   "resumo": "Santander (SANB11): como funciona a troca e o leilão para BDR (Acionista.com.br)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1wQU9VX0Y5TWZaZ2xENU85b1R5YnVaN0M5Skx0dXBaTXRkTHhkWEFua2tvN1NhOXNPQ1lBUlpHZXlrSzhrMXBlR2MxZklaNW1rVFBEZExIMkJ0N19lU1VmeE51TQ?oc=5"
+  },
+  {
+   "data": "2026-12-23",
+   "fonte": "Google News",
+   "resumo": "CVM autoriza troca de papéis do Santander Brasil por BDRs (SpaceMoney)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNekZ1LXlWYVgyTFdFVnZnai1CZkR4dlF0Nk1ZRXlyTHJ5aTQwcVRXNnpBS3dFc1Ata3FoMVpfbEhVa0JQYWVzRGxRVE15c29wenBDV2Y1SVdFN1JHYmhDWmhZbHRQQm5wSFkwVFlVWjZkV2VQSlk2RjJIdVBKVGppMXRjeVU?oc=5"
+  },
+  {
+   "data": "2026-12-23",
+   "fonte": "Google News",
+   "resumo": "SANB11: CVM concede registros para oferta de permuta do Santander (Suno - Investimentos Inteligentes)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1XVmRrME9VbGRQNmcwZmVOQmQ3ODBVS2h3OWpQX0ZLb2p2RG0tbnNJWUtiS3pvem1PMmhXa3hxUGtuME5Ja183TjIwZ1htR1BlNWg1MDBnbUxyQnoxMEhadWRLbHpNVmlTYjlPbXBmOGVsck5JVWMxc9IBfkFVX3lxTE1xbi1Ba3BKbklpOS1GVnIySEs0YVJvYjRLeHB5Ui1IQ0IzMlUxdVV6Vnh3SGh3ZC1YaDh1bG9pLWt4R3pMem1yV2pCRFNQRTJQbEJyV211WV9xd09EN1RFNHJydW5MWHlGUEkzVDd1cE80a3IxdU5OQzFWd0ZQQQ?oc=5"
+  },
+  {
+   "data": "2026-12-23",
+   "fonte": "Google News",
+   "resumo": "Santander lança oferta de até € 1,7 bilhão pelos 10% restantes do Santander Brasil (Funds Society)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQNkVfQS1ya2hjY1JLY3JFeUg5Y01qSklzT2FTZmd3d3lCcjdKdEZTV1lTOGhPX1hBZkEyZG44WWVwYVNadk4yV1d5T2Z2bTZkMGxTUGR4b01EVXZLRDRfbWo3Z3luTjZGLXQ4V3ZmWnpPemUxbUVQcDRBc0VjRUFLejNBRm5Hb2dHcElVblB5bkRNTUpoMkx0NnNhT1hjclVDaUMtcTA1cjRzZVg4VS1paTRMc2daeU10OEE?oc=5"
+  },
+  {
+   "data": "2026-12-23",
+   "fonte": "Google News",
+   "resumo": "Santander (SANB11) lança OPA de permuta de ações; veja o que muda para os acionistas (Gazeta Mercantil)",
+   "materialidade": 3,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5JWk04TUJhS2gwTVExNDZyX2J1dXBWdmtRTFlFVmx3MG1vNnJBRmFBblhXSksxa1FNNjVlRmp1bXNoN2thQmNMbi1Bd25aVktWUEQ3ajhKYkNOb1M0a2pDZzFCeEJOY292REpNalB2OEhjZHN0TEM3aQ?oc=5"
+  }
+ ],
+ "perguntas": [
+  "O crescimento em PJ · Capital de Giro é sustentável ou é apetite de risco fora do ciclo?",
+  "A alta da inadimplência é pontual (um setor/cliente) ou espalhada pela carteira?",
+  "A cobertura está baixa: o banco precisará reforçar provisão (e cortar lucro) nos próximos tri?",
+  "Há risco de uso político (crédito direcionado, dividendos, troca de gestão) no próximo ciclo?",
+  "O que precisaria acontecer para esta ação ser uma armadilha de valor daqui a um ano?"
+ ]
+}

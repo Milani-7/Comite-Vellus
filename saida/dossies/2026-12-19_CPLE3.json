@@ -1,0 +1,232 @@
+{
+ "schema": "vellus.dossie/1",
+ "data": "2026-12-19",
+ "ticker": "CPLE3",
+ "empresa": "COPEL",
+ "setor": "transmissao",
+ "perfil": "misto",
+ "rank": 4,
+ "nota": 49.1,
+ "confianca": "alta",
+ "quadrante": "OPORTUNIDADE",
+ "bate_cdi": false,
+ "retorno_implicito": 0.13522133514936155,
+ "pilares": {
+  "valor": {
+   "nota": 51.98419275640077,
+   "peso": 0.25,
+   "porque": "Spread DY − NTN-B 10 anos 1,7% (vs pares 83/100; histórico z +0,4); EV/EBITDA 8,41x (vs pares 28/100)"
+  },
+  "qualidade": {
+   "nota": 40.57186385388771,
+   "peso": 0.15,
+   "porque": "% transmissão (estimado) 21,7% (vs pares 28/100); Margem EBITDA IFRS 27,3% (vs pares 17/100; histórico z +0,7)"
+  },
+  "momento": {
+   "nota": 71.76587301587303,
+   "peso": 0.1,
+   "porque": "Lucro 12 meses (R$) (cresc. 12m) +55,6% (vs pares 94/100); ROE 12 meses (Δ12m) +4,9% (vs pares 83/100)"
+  },
+  "dividendo": {
+   "nota": 59.60357629602418,
+   "peso": 0.25,
+   "porque": "Dividend yield 12m (bruto) 9,1% (vs pares 83/100; histórico z +0,6); Payout (caixa) 86,5% (vs pares 19/100; histórico z +1,5)"
+  },
+  "risco": {
+   "nota": 39.81551751408587,
+   "peso": 0.2,
+   "porque": "Beta 1 ano 0,99x (vs pares 17/100); Dívida líquida / EBITDA 2,65x (vs pares 50/100; histórico z +0,5) | penalidade −5: controle estatal"
+  },
+  "eventos": {
+   "nota": 0.0,
+   "peso": 0.05,
+   "porque": ""
+  }
+ },
+ "numeros_chave": [
+  {
+   "indicador": "ev_ebitda",
+   "nome": "EV/EBITDA",
+   "valor": 8.41247262268133,
+   "formato": "x",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.7777777777777778
+  },
+  {
+   "indicador": "dl_ebitda",
+   "nome": "Dívida líquida / EBITDA",
+   "valor": 2.6500432770212896,
+   "formato": "x",
+   "delta_ano": -0.18711245488673844,
+   "z_hist": 0.4506869972596657,
+   "percentil_pares": 0.5555555555555556
+  },
+  {
+   "indicador": "dy_12m",
+   "nome": "Dividend yield 12m (bruto)",
+   "valor": 0.09111921435954301,
+   "formato": "pct",
+   "delta_ano": -0.0024128424393866366,
+   "z_hist": 0.6135422542810507,
+   "percentil_pares": 0.8888888888888888
+  },
+  {
+   "indicador": "spread_dy_ntnb",
+   "nome": "Spread DY − NTN-B 10 anos",
+   "valor": 0.017219214359543017,
+   "formato": "pct",
+   "delta_ano": -0.002912842439386637,
+   "z_hist": 0.3631132479320994,
+   "percentil_pares": 0.8888888888888888
+  },
+  {
+   "indicador": "margem_ebitda",
+   "nome": "Margem EBITDA IFRS",
+   "valor": 0.2727833036628909,
+   "formato": "pct",
+   "delta_ano": 0.03320420378944022,
+   "z_hist": 0.7252573676429295,
+   "percentil_pares": 0.2222222222222222
+  },
+  {
+   "indicador": "payout_caixa",
+   "nome": "Payout (caixa)",
+   "valor": 0.8647517026606227,
+   "formato": "pct",
+   "delta_ano": -0.15379993890766086,
+   "z_hist": 1.4596387218764724,
+   "percentil_pares": 0.875
+  },
+  {
+   "indicador": "custo_divida",
+   "nome": "Custo da dívida",
+   "valor": 0.14716360523094058,
+   "formato": "pct",
+   "delta_ano": -0.015438348126653179,
+   "z_hist": 0.06772374285223565,
+   "percentil_pares": 0.6666666666666666
+  },
+  {
+   "indicador": "retorno_implicito",
+   "nome": "Retorno implícito",
+   "valor": 0.13522133514936155,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.7777777777777778
+  },
+  {
+   "indicador": "pct_transmissao",
+   "nome": "% transmissão (estimado)",
+   "valor": 0.21722893255820655,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.3333333333333333
+  },
+  {
+   "indicador": "momentum_12_1",
+   "nome": "Momentum 12−1",
+   "valor": 0.2396864740816289,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 1.0
+  }
+ ],
+ "o_que_mudou": [],
+ "riscos": [
+  "Beta 1 ano 0,99x (vs pares 17/100)",
+  "Dívida líquida / EBITDA 2,65x (vs pares 50/100",
+  "histórico z +0,5) | penalidade −5: controle estatal"
+ ],
+ "eventos_recentes": [
+  {
+   "data": "2026-12-18",
+   "fonte": "Google News",
+   "resumo": "AMUVI reúne prefeitos e representantes da Copel para discutir melhorias no fornecimento de energia elétrica no Vale do Ivaí (Jornal Repórter do Vale)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPSUN0ZkwwcHJSTl9FZzVlbnhLcVptNkdPYVhLUm9NYW5kNmh2eWZDTU9Lbk9rS3RMQzViYy1EdHN6ZXFjTWFWREY1ODMxWGFncVBRZFZnLXN2eHlIUHR5a3hxLWFHcE9qd0xrZ1d6MXRyQ3dhbUIxalBudVNPd2I0VE5Odi15UnhocTRpa3JCejRFZTlpdlgzd0dPWjVQZ1ZzTFhZSDFJdGY1ZEtnZWVvUGF0MmdadmlMc3RyM0tadjN1WmJVUTdtU0liSG1WcVBHeFhwTTYwWVo4NVhwdTU1MXJaWTBjN0VRbDZXMzJ3?oc=5"
+  },
+  {
+   "data": "2026-12-18",
+   "fonte": "Google News",
+   "resumo": "Copel advances project to increase power capacity of Salto Caxias Dam by 75% (bntonline.com.br)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNTmZIaWFvMUMycF9CbXVzN1JpcnpRSkJiX1B6RmVGREd5VktsbGZSVWFMUUxqcVpMak9hcWVGS0YxYk9RQkdZTU5hUTRWbFR5X1hwT1BjZXpra2JYUG54d1ljQS1EdWN5emJSbUI5Z1JQRUd1ODhlXy01cEIwTVpWcDJGdnU0UzFDZVN3VzZfM2t2bDBFbGp3UjZGaExXX0pRYjd1NkxkUnp4eE5QSHktRQ?oc=5"
+  },
+  {
+   "data": "2026-12-18",
+   "fonte": "Google News",
+   "resumo": "Copel avança em projeto para ampliar em 75% a potência da Usina Salto Caxias (Correio do Lago)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOUVVfc18xUmQtOW5WZXFXZ3pRMGV6MlhaY1l2OG9RVG5VRmVLUmt3UlVKM2xHMWFkUFFqNkItMXpoSGxYbUhNUC1tdzY5NEhKZlczS1NkVk1SNXdMSTRNWUQzckNoSmV5b0dYR2pDOVlIS2pBd0RnbXMwYzJmMjlLMl9tTmwwTkZzM3p5YThSc2c1WE1zLVFHazQ1YWkwZmR3bURGWldxZzhfZV9UbDJEWG0zTFMtYWlVZUExWGtFdC1tdw?oc=5"
+  },
+  {
+   "data": "2026-12-18",
+   "fonte": "Google News",
+   "resumo": "R$ 73 milhões: Copel moderniza rede elétrica nas praias de água doce do Norte do Paraná (TNOnline)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOV2hHVVp5SW0zWGtOQkdjX2dlS19qSThWekwwSktHQkFXRzlJLVRYc3dPTDhKSnVULWkxZjltVHJJa2NGMEYybmMweExLOERlXzlyNHJBMElaWTQ2dHNRWGp4d1J1RHJHS2pKVUJmbk56MWFjbDZVTGE2SnFmcmpNYlNfVFJhR1JuU2VvdDd2YUZ4Nk9HUnZKOGFmTWZ2THR3MmMwWV9LQVA2cjJVSUF3Ni1UQURzQWJOS0d2VHlVR1BWOC13dm1GSU4xWXQ3VFJZWVY40gHeAUFVX3lxTFBWTWpCRjB4NE5TazR4RlRidzdPbkRMeEhjcVZlY0p6aXVPandDeHpvMGYyQVcwb0QySEpnRE1PQldNNThhOFRyODlnZ3JxVXNjZE9Za2Z0MDVJWVlmdTVETHJvSDAxVGk0Wi05TWxxSHVRa3dWQ2s4Y2l6REZGLUN5U2Y3Rmdjb3pWT1djSWczVjJEOEs3R3NmZzluLTdkbkd2bzF2YUxwVUE0YUVIQTZILXFwaC0zclU4bFJXV0NLdEoyMWMxNzhxbk9hR2s1REpMdTZDZmVlMlBzN0F4Zw?oc=5"
+  },
+  {
+   "data": "2026-12-18",
+   "fonte": "Google News",
+   "resumo": "Copel abre 55 vagas para ampliar quadro próprio (Jornal do Oeste)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPQmpFbnh3b05tdkpsYS1vMnJHVklfS1AzSjlydkVQaFhjdk5uaHdEZXZTcERoRXQzZVVzLUhQcVBYQjJpOUxJNjU5anBqLWE5XzYtV21WVHR2LUd3QVBXczh3SDcyZ0NUaWJOWTBwa01ZXzJ5YjEtTmE4REwxdGktdXVNbUNmY1hyb0dWMjdaZURtTXFTUS1lYnRGaEZCLXo1U3BGTFg4aENzX25qcE91d0xYWQ?oc=5"
+  },
+  {
+   "data": "2026-12-18",
+   "fonte": "Google News",
+   "resumo": "IVAIPORÃ – Mutirão da Copel retira 600 quilos de cabos irregulares dos postes (blog do berimbau)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQUUZXY2Ywc3dIVU0zY3FtbGhjR2RaMXlaMzhqalNfMzJXZk9hYWNPdVV3ZEp6TU12bHlTeHIySXZRYlNjZ011Qnh3UDduTU1DZlFaeFZOQUJBNUU1RnBWcldjamxVM3VUREtNU3Z3SzA3YmpNbkg5dkFjSEE0MzQ5NExPLVpXd2daeXlLN0NaOHVHcHZNMTNVcHJXYkUtdm00ZmhwNHVB?oc=5"
+  },
+  {
+   "data": "2026-12-18",
+   "fonte": "Google News",
+   "resumo": "Tutora procura pelo pássaro José, desaparecido nas proximidades da subestação da Copel (Portal da Cidade - Umuarama / PR)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOd0lacm1NcW9ET09WZzZ2YTlpVEtkd054c3VYQ2ZKTTk2aGhTakxLWDNoY3ZJSjNKR2g3eEdNdmFaMlFOYWd2UHJNTzVKYXZtTzc1elFzSmVDRE5TUHlMcG83YnFrcndkRXl1aTVqR1VEZno5TzEyY2ZwLWRyVFlNSk9oZVBSNmJ2bUxJQ0tGVjVlbXJWbGhQN09mbi13UG02RUY4MWZZRGVaWmpZaTVRUFQ4Mnp0R19RNWx4RFpEeld3cHo0SDRlT0pCNGpLSHV0Ni1pZmNhb3NlenlJN2JQOE9yQmp2NWZ0Ymc?oc=5"
+  },
+  {
+   "data": "2026-12-18",
+   "fonte": "Google News",
+   "resumo": "A pedido do Sistema Faep, Copel leva plano de ação aos sindicatos rurais do Paraná (O Presente)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPaGJWdTNRakFkZGg0Y1hlTWhobGI5UHZoVFFOc25kUXZwXy0tdzdTMGFJN0djcGpEblBwTWVweDk0am5JdUJvUzdTY0U4UkNrQVdkVDMwZmFEVzl1dno4X3RDdnNHMmlXUXRJZ2huUFFwMllyQVpXUjgtWi1FZzNaNmI5WE5OMmN3QW90UEFzRUVGS1VkazlmZXdWRUE5MExkQ3VlSk9QRmp2UGlEbjhPcWlQWnRQZnEwV3MybmFYaFk?oc=5"
+  },
+  {
+   "data": "2026-12-18",
+   "fonte": "Google News",
+   "resumo": "Morador reclama de poda feita pela Copel em árvore no Jardim Alcântara, em Londrina (G1)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxPVHhIdnJMVEdoNXBYbkgwTG12bUh5WnQ1OWlpRU5yTTdORWRsY0lLWC1YTHZISjIycFl1R21jTEhmbWdSVEd2N2N0N1pkVEp3ZEhQUm5HajZFLUlSQ0VFcFA0NXYybnBOWV9LTy01LTNac2Q4dkdfQnIwaFQ1aS1adVZHTzE1a000RGhuOGlFbFVBQ2F3RElDbXVYMWtIRUhydFlreVJPTGhtWVdTcEl4Z3BmTGNVdkdZNUFZMmpCRzJPTEoxR1pGc1pXYWpsQmRPMERBU3JUTGFLQlVXQ0ExSTYtZ0tha2lDYXhZWjNKWTJEVVpQRmRHdFlsTTVaVEJaZE55V9IBkwJBVV95cUxOVzkzdVQ4RGtyaDdLUVRZWUtLbDY2TkFOSUVINUNnUFMxdjlIU1hYLVh4SU9iV0FPNjQtbGNMTXNXOGZXVHc1YXFqN3FkR1YwLWxSbzVaOUVNMC1yRmR6NFhhaFBFVGRKcjd2eGRUbE4xQ1V6SFBTalFDbldyWFpYVThMQk1MaF9LaHJGV2U0TC14Zk9aR1VqNnRfZzdfb2g2NzZwZFowRmQ5YXZLdHpaRVdaV1pCV2stb2dOajFkTXVfRTBCXzZucDd0cnVCc1JOYkhqSEhpY3lrLUpMbG4xM2NTQzVBdmFFbkpxdjZaeUFCS1pjOFFwbWZKWFhBM0pQUDk3djlBa2laZklXSEh0X2tUSQ?oc=5"
+  },
+  {
+   "data": "2026-12-18",
+   "fonte": "Google News",
+   "resumo": "Copel reforça manutenção preventiva da rede elétrica com novas etapas de podas em Apucarana (Jornal Repórter do Vale)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOVXhpOXhrYjB0YmhsZWFIRUoxNjFobjRTNDBsSHNyUWE5Zk9CbjNRM0t3SDJseERLSmN2d0NtV3BnNWlDLVFaeDVPekF3ZmFiemoyendUM3NoSmx1Y0x5ay1Wd1pYUG95QVJHUjNhWUpURkJTWl9RYmtPODE3d1hVZFUyTEJZR3lSWGhFYTJDaU5JR0VWQUVqYnd0ODhodG1hZ0xTWGhmNHVaZFZLZ28ydW5ZcW45aHB1RXJyOExEWWR2bnM?oc=5"
+  }
+ ],
+ "perguntas": [
+  "Algum projeto em construção está atrasado ou acima do orçamento? (o atraso é estrutural?)",
+  "Quais concessões vencem nos próximos 10 anos e qual a chance de renovação/relicitação?",
+  "Há risco de uso político (crédito direcionado, dividendos, troca de gestão) no próximo ciclo?",
+  "O que precisaria acontecer para esta ação ser uma armadilha de valor daqui a um ano?"
+ ]
+}

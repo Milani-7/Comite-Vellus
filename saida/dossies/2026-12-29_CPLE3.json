@@ -1,0 +1,231 @@
+{
+ "schema": "vellus.dossie/1",
+ "data": "2026-12-29",
+ "ticker": "CPLE3",
+ "empresa": "COPEL",
+ "setor": "transmissao",
+ "perfil": "misto",
+ "rank": 4,
+ "nota": 49.8,
+ "confianca": "alta",
+ "quadrante": "OPORTUNIDADE",
+ "bate_cdi": false,
+ "retorno_implicito": 0.13508671018791613,
+ "pilares": {
+  "valor": {
+   "nota": 54.07912005791888,
+   "peso": 0.25,
+   "porque": "Spread DY − NTN-B 10 anos 1,7% (vs pares 83/100; histórico z +0,4); Retorno implícito − CDI líquido 1,9% (vs pares 72/100)"
+  },
+  "qualidade": {
+   "nota": 40.57186385388771,
+   "peso": 0.15,
+   "porque": "% transmissão (estimado) 21,7% (vs pares 28/100); Margem EBITDA IFRS 27,3% (vs pares 17/100; histórico z +0,7)"
+  },
+  "momento": {
+   "nota": 71.76587301587303,
+   "peso": 0.1,
+   "porque": "Lucro 12 meses (R$) (cresc. 12m) +55,6% (vs pares 94/100); ROE 12 meses (Δ12m) +4,9% (vs pares 83/100)"
+  },
+  "dividendo": {
+   "nota": 59.47381777630839,
+   "peso": 0.25,
+   "porque": "Dividend yield 12m (bruto) 9,0% (vs pares 83/100; histórico z +0,6); Payout (caixa) 86,5% (vs pares 19/100; histórico z +1,5)"
+  },
+  "risco": {
+   "nota": 40.92662862519698,
+   "peso": 0.2,
+   "porque": "Queda desde a máxima de 52 semanas -15,1% (vs pares 83/100); Beta 1 ano 0,98x (vs pares 17/100) | penalidade −5: controle estatal"
+  },
+  "eventos": {
+   "nota": 0.0,
+   "peso": 0.05,
+   "porque": ""
+  }
+ },
+ "numeros_chave": [
+  {
+   "indicador": "ev_ebitda",
+   "nome": "EV/EBITDA",
+   "valor": 8.466667205472207,
+   "formato": "x",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.6666666666666666
+  },
+  {
+   "indicador": "dl_ebitda",
+   "nome": "Dívida líquida / EBITDA",
+   "valor": 2.6500432770212896,
+   "formato": "x",
+   "delta_ano": -0.18711245488673844,
+   "z_hist": 0.4506869972596657,
+   "percentil_pares": 0.5555555555555556
+  },
+  {
+   "indicador": "dy_12m",
+   "nome": "Dividend yield 12m (bruto)",
+   "valor": 0.09026990077696405,
+   "formato": "pct",
+   "delta_ano": -0.003262156021965598,
+   "z_hist": 0.5920885561632326,
+   "percentil_pares": 0.8888888888888888
+  },
+  {
+   "indicador": "spread_dy_ntnb",
+   "nome": "Spread DY − NTN-B 10 anos",
+   "valor": 0.01716990077696405,
+   "formato": "pct",
+   "delta_ano": -0.0029621560219656035,
+   "z_hist": 0.3618186981523446,
+   "percentil_pares": 0.8888888888888888
+  },
+  {
+   "indicador": "margem_ebitda",
+   "nome": "Margem EBITDA IFRS",
+   "valor": 0.2727833036628909,
+   "formato": "pct",
+   "delta_ano": 0.03320420378944022,
+   "z_hist": 0.7252573676429295,
+   "percentil_pares": 0.2222222222222222
+  },
+  {
+   "indicador": "payout_caixa",
+   "nome": "Payout (caixa)",
+   "valor": 0.8647517026606227,
+   "formato": "pct",
+   "delta_ano": -0.15379993890766086,
+   "z_hist": 1.4596387218764724,
+   "percentil_pares": 0.875
+  },
+  {
+   "indicador": "custo_divida",
+   "nome": "Custo da dívida",
+   "valor": 0.14716360523094058,
+   "formato": "pct",
+   "delta_ano": -0.015438348126653179,
+   "z_hist": 0.06772374285223565,
+   "percentil_pares": 0.6666666666666666
+  },
+  {
+   "indicador": "retorno_implicito",
+   "nome": "Retorno implícito",
+   "valor": 0.13508671018791613,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.7777777777777778
+  },
+  {
+   "indicador": "pct_transmissao",
+   "nome": "% transmissão (estimado)",
+   "valor": 0.21722893255820655,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.3333333333333333
+  },
+  {
+   "indicador": "momentum_12_1",
+   "nome": "Momentum 12−1",
+   "valor": 0.24616696296995877,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 1.0
+  }
+ ],
+ "o_que_mudou": [],
+ "riscos": [
+  "Queda desde a máxima de 52 semanas -15,1% (vs pares 83/100)",
+  "Beta 1 ano 0,98x (vs pares 17/100) | penalidade −5: controle estatal"
+ ],
+ "eventos_recentes": [
+  {
+   "data": "2026-12-28",
+   "fonte": "Google News",
+   "resumo": "Copel gera 175 novos empregos e amplia atendimento humanizado aos consumidores do Paraná (MZ Notícia)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNRWpFaWRkZ1EtY1ZJMHVmQzBtelNRSHF5bjlGSWhHVkh6M3RxNVBrakxkYkE4UnlabEF3WVJHYzQzcjc3NmR2T0tESVJjYklRSE8xWGRDa0RwNl82bmNHUktFeEZacHY4QzE3LWFRQzA2U2hhTnpBZ0ViNzNLWWN2LWFUZmdkMVJpZlduRzVPbllJNHlmcVZHSkFBZDV0d1d3d2RYWlJVaFlzOGZsYlBqZV81OHI?oc=5"
+  },
+  {
+   "data": "2026-12-28",
+   "fonte": "Google News",
+   "resumo": "Antes da morte de 68 mil tilápias, Ministério Público já investigava falhas da Copel nas áreas rurais do Paraná (Blog da Jornalista Luciana Pombo)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPSU8tZGF6VjliZ216U3RxYkIxYWozNTVmTEY1R1FWeHRpQ0VYSXFDeFdpYmNwTTFILWtSTEl0ZWtxMDVndlhjbWRLLVBXNlFER3hMaVBfYUlRZm9KU0ZIZmY4YmpueGFTM09UQkJOeE12Y1FobDQ5VTBaZ1NoMVViVUNuWW44RnFKZWRnejN5WVA2OVROenJsV0ZrSmpNa2dITm5NOVFLeUJ1WGdleTRBZlNPR0xzWF80YWdPUnI4VFNFdVBGMUlnTzUyRU1fSnZkNUhWZG5wXzZMZnZ0TmhCTdIB3wFBVV95cUxOSEYtaGhibG1Qd0UzYURSRGdVY0FuTHJwd0RwRHVnZE9TYnZxMDlteXFvN1g4QWtmTkJCcl8taEh4MWNXS29YYmdyV2NvWVI5WGpIZjJleXAybVFZcDBmR1ZCVzJBQ1gtQlhrMFQ4QUI4SWxYalg5cVVMQ0NadzV0a1pRSXBRWXVmZjROU2ZSUnBLVldabFRUZV84SnRIckhQTUs3eHZ5TWk2dmwxa1p4c1NGbElwdDEyekR5QW90cmh0LXBTZFMwMlozaG9EVFZUNWRNZGE5d0hHTVdNZDJv?oc=5"
+  },
+  {
+   "data": "2026-12-28",
+   "fonte": "Google News",
+   "resumo": "Copel conclui obras de R$ 162 milhões em sete subestações do Paraná (Portal Rondon)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOY0VnemgyVzEydmdtNW56Q3BVZVlHVmZtVFo1czlvTl9SUjFRMFVUQlVURnNNMlI1d0VUSXBqTlU1UXV2dEprampfTGVXbjdKejJpUzBDaUJtX1lYd0tMbzE0cUtXOUdWX3BnR3BocXhScUc1dW5sUjhOVXlkN1hwLThB?oc=5"
+  },
+  {
+   "data": "2026-12-28",
+   "fonte": "Google News",
+   "resumo": "Ministério Público abre inquérito para investigar falhas da Copel no fornecimento de energia no campo (Riomafra Mix)",
+   "materialidade": 3,
+   "direcao": -1,
+   "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPQUVCUzg0ZDZxcUVNRUVnYmNWR1Q5NzFsb3dKcllfOUh3cnUxWDZZdUFaX2F4Z0Z3aGdrOF9UN2tkeXJCaTc0eXk0TmpNS3U0SmdHRGtFRTdONkhLd0NDYTFMS2ROSl9sa250NWtCQXlZRGk2Y01qdW1QeFBMRWNXRF9ONkprUkFCaXdCSEZOaXFNSE9RRktxSVh1TGp0ZFgyNHB2TmltcndCaXg2N0NMTTBnRERRY1RHTkxvNGRjaGxSbXI0eDRJLTFVREpYaC1Xb09pc1ZTWVRvZGVmbk41Rw?oc=5"
+  },
+  {
+   "data": "2026-12-28",
+   "fonte": "Google News",
+   "resumo": "PRODUTOR PERDE 68 MIL TILÁPIAS NO PARANÁ; COPEL PREVÊ NOVA SUBESTAÇÃO EM NOVA AURORA SOMENTE PARA 2029 (Blog da Jornalista Luciana Pombo)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQRERGdld4bVJSQi11NUZsaHQwcWxPNTVwTzFqNXZxSGpjTUhOYkR1MFpnU2w2ZWgxM2RPcnpkMEUyc0YxT0JnUk5MVEpKWm4tQ0w1d0tUYmJLcUdUdkxmX2Y4U0hIeWRhRi1ILXZKVnNHY0syNDlqWnB6alA5QXhPYlR3YXpvaHRYVlJFYktpV3l6VVVCTFZVVnByS2ZPTUtlVGRIYUpmNkdlc0JmOW1hdE83OEJLU1BBc1FablN1eEwzUjF3M1lFbHo1TW5CQ3Y5SXRxS0cwcEdrd0Z3NFNOdtIB3wFBVV95cUxNQUotdkhmREozeUJDRjhpUGp3eXA2Ym44N2lfMmlWN1EtaFNIM2ZtcU1vbmE0S3M0ZkZuaHVxUlZqNVoxRWpwYjM4RjlDbUF4SzdDVkJBT2hNSkUtc2Rtb1hud3JWc1ZQTXV2RGIwOFFtRzZkczBsRXJwdHFvRkVZWWlndWZkbFpXN09kZWNQN3pEWWVleDFRUTdSb1dVUllTQ0NjdS1oeTY5c0wwVE1Cazd6a1hBclZ4T3J0aDBhTXNDYW14dTduYVpLS3RndkJMT19JR2pYcXJENVBobXhN?oc=5"
+  },
+  {
+   "data": "2026-12-28",
+   "fonte": "Google News",
+   "resumo": "Copel encerra plano de investimento de R$ 162 milhões no Paraná (Bem Paraná)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNM1VPbTlVeEg0eU51UEowZ1B2b09TNnlqbm91YTVQT01PNkgxM3lkV2xJR0NMT3cwc1lmbWpMZHpMZjViUDVSc1hBV243d2JXeWxUUXNmSzQ1Q3RZaUEtN0cwUW9ic3VaamNtbFQxTHBQX0J5OHZXTEF4LTBWcUJCUzZlR2R1SGx2aFM0MzR6OFd6RU15RGIzdjVDN1dramt6TnlISHNBTnMwY3c4VFRj0gG0AUFVX3lxTE1UQTZxSVhmaUU0NHhaRG95alNhRXBFem9LVEFGWER4cXNlei1fdW11STNWakllWXFDbTJIemZaWVhQY0ZtTEV6NndkN0ZGMXdKTllqMS1XNm9LLVMtbHpIdUVqLV9rRXhBeE5IdXB0T2Joa3hyMmhSSkRIZFB6bVpaNlRNVF9iYVlsVkNUdzByMUtWczBMcE9zbTN3RWViUXBSRVFEb255aExlRVN4LWt6aFJTZA?oc=5"
+  },
+  {
+   "data": "2026-12-28",
+   "fonte": "Google News",
+   "resumo": "Copel conclui plano de investimento de R$ 162 milhões em transmissão de energia em 2026 (TNOnline)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQcGRaYTRHbTY2YWc2VGRpTGxTU2VEQ3ZYV0xHN0pOM2t2dENFT3NBR0lBZl9tT0RkWUJuVEJoaUZ4RUc2d3pSeUdZN0xDNXBPWVlTalFuUXNqd3dKUFVJWmtpaWxHQU0wY2E3cUVfS0tfWnJRdVJGeEtTTG5ub21DcUQxWXNadDMwT2Y0am5HUE9DNXNwNEJsWWhsOUh1b1psb1VRYW5JOXBwdjJLQm1hNUl4dWdWOWh3WDh0Tm9qVF9OcHYtOThjQzlIZ3VMUy1ocGNYWdIB3wFBVV95cUxPWDhFYVFQZ3ZQQ3pILTRqOFBnQmpFc2RUOUFuQ0JZbzk5UUlnQTZ1MkNoV1JFUWZybm1oVFJ5SFNRd3JuMkRpX3p6ZXBTOUdPUzZRNC1JNlVjeE84TGN4OGVmWkR6LTc4QjhnbFd4Y09OQWdWNlBweGtFeTAxRFZnV1JlTnktd1M0bjdqSWR6SzV2ZXJkVzdEV2xzWTlVSnNuVFlWaEo0eHJNV2lwc0gxYkpqaEJGTTFRWE5OcEdMRzNKWUJ6UlJhZGoxY0hLUFJrSFRLRjd2aFhyaVgtMHNn?oc=5"
+  },
+  {
+   "data": "2026-12-28",
+   "fonte": "Google News",
+   "resumo": "Copel anuncia reforço de equipes e investimentos em regiões do Paraná (Preto no Branco)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOMWwxQ2ZuNFpwWmZQOWdxellIZloxVVlqNW1sUFNlUmswRTZRb1pFMjduNlJyeFg2ajZ5anM3NmUwZjBYMmxxXzJLZFgyNlpVSEhySmtkbVdGWFBvUUxkcEZUampjemFZdXdENVpScFlURmdiSnhlRVgyTGhEc2FNTUdGVTJSQWZtWHpiRHk3VVVqNHFRLU9XTlpuODAzMWJxbmZyZFlaQW5xbHdodThMbHlB?oc=5"
+  },
+  {
+   "data": "2026-12-28",
+   "fonte": "Google News",
+   "resumo": "Copel fortalece diálogo com prefeitos de 96 municípios do Norte, Noroeste, Centro e Centro-Oeste do Paraná (98fmNews)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPOVo4NlZnMWJBLTNKanNtSDNUMVVtcmVXdWo5d2tqcVdubXl5SGlIekd5aWI2eHVITFpETlV0UTNVUGFDVEYwOWVQOEVNRUdBRnc0ekV0T1VUWXJTSU9nMGFIX1ljQTFCdEdKM0lnVUpaU0ItbVRSa2dBUjhXX3NOanBaTFg1OGh2bmF2a181a1hIRUJSWlZxbjRRQmVMWXc1Nlg4MDFKcVVLQjFUeGt5azJmU1AzMGs2MUZPamZKYVZpRG1wTmk5bg?oc=5"
+  },
+  {
+   "data": "2026-12-28",
+   "fonte": "Google News",
+   "resumo": "Copel amplia parcerias para fortalecer fornecimento de energia no campo com participação de lideranças dos Campos Gerais (MZ Notícia)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOb2tia1lTTWxKZHhCckh3ZExjeFJ0QUY5NjVvV3FjQ1NOem1iWFRQVU91VDN3V0VHYmNtSUdoMGhSZW9kZHc5b056SjYwYVJfeUxNRDZPZE80eUlRbFQtanRlaU05TmptS24xSFRsOUNETUJDU2xqOC16UU9VWXJCcHg0LWtEVk00Zk9tSG5hTFQ4SGd1UFdJUjRLdFpnQ040ZTZvbTBGcjVycnF1MnozYklxX2hTQVoyT2RkcEJPNUh4YWZScGN4RHlaNXNwLXRKeUpRbFM1MkhKX2gwVTZN?oc=5"
+  }
+ ],
+ "perguntas": [
+  "Algum projeto em construção está atrasado ou acima do orçamento? (o atraso é estrutural?)",
+  "Quais concessões vencem nos próximos 10 anos e qual a chance de renovação/relicitação?",
+  "Há risco de uso político (crédito direcionado, dividendos, troca de gestão) no próximo ciclo?",
+  "O que precisaria acontecer para esta ação ser uma armadilha de valor daqui a um ano?"
+ ]
+}

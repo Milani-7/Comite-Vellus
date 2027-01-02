@@ -1,0 +1,232 @@
+{
+ "schema": "vellus.dossie/1",
+ "data": "2026-12-12",
+ "ticker": "CMIG4",
+ "empresa": "CEMIG",
+ "setor": "transmissao",
+ "perfil": "misto",
+ "rank": 3,
+ "nota": 53.7,
+ "confianca": "alta",
+ "quadrante": "OPORTUNIDADE",
+ "bate_cdi": false,
+ "retorno_implicito": 0.10666039262735161,
+ "pilares": {
+  "valor": {
+   "nota": 51.53619391611914,
+   "peso": 0.2857142857142857,
+   "porque": "Spread DY − NTN-B 10 anos -1,5% (vs pares 39/100; histórico z -1,0); EV/EBITDA 5,81x (vs pares 83/100)"
+  },
+  "qualidade": {
+   "nota": 50.87007892466666,
+   "peso": 0.14285714285714285,
+   "porque": "Custo da dívida 12,5% (vs pares 72/100; histórico z -0,8); Margem EBITDA IFRS 21,9% (vs pares 6/100; histórico z +0,5)"
+  },
+  "momento": {
+   "nota": 69.26587301587303,
+   "peso": 0.09523809523809523,
+   "porque": "EBITDA IFRS 12m (R$) (cresc. 12m) +34,0% (vs pares 83/100); Lucro 12 meses (R$) (cresc. 12m) +37,2% (vs pares 81/100)"
+  },
+  "dividendo": {
+   "nota": 55.98676275585058,
+   "peso": 0.23809523809523808,
+   "porque": "Cortes de dividendo (5 anos) 0,00 (vs pares 83/100); Dividend yield 12m (bruto) 5,9% (vs pares 39/100; histórico z -0,1)"
+  },
+  "risco": {
+   "nota": 60.10579316630998,
+   "peso": 0.19047619047619047,
+   "porque": "Volatilidade 1 ano 26,8% (vs pares 83/100); Dívida líquida / EBITDA 2,02x (vs pares 72/100; histórico z +0,2) | penalidade −5: controle estatal"
+  },
+  "eventos": {
+   "nota": 6.4254821304987,
+   "peso": 0.047619047619047616,
+   "porque": ""
+  }
+ },
+ "numeros_chave": [
+  {
+   "indicador": "ev_ebitda",
+   "nome": "EV/EBITDA",
+   "valor": 5.814992078291224,
+   "formato": "x",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.2222222222222222
+  },
+  {
+   "indicador": "dl_ebitda",
+   "nome": "Dívida líquida / EBITDA",
+   "valor": 2.0195587061709874,
+   "formato": "x",
+   "delta_ano": 0.2138021715432732,
+   "z_hist": 0.16617518152837568,
+   "percentil_pares": 0.3333333333333333
+  },
+  {
+   "indicador": "dy_12m",
+   "nome": "Dividend yield 12m (bruto)",
+   "valor": 0.058686154510502284,
+   "formato": "pct",
+   "delta_ano": -0.021514066882354854,
+   "z_hist": -0.14726268108259313,
+   "percentil_pares": 0.4444444444444444
+  },
+  {
+   "indicador": "spread_dy_ntnb",
+   "nome": "Spread DY − NTN-B 10 anos",
+   "valor": -0.014813845489497712,
+   "formato": "pct",
+   "delta_ano": -0.021614066882354857,
+   "z_hist": -1.020860313751981,
+   "percentil_pares": 0.4444444444444444
+  },
+  {
+   "indicador": "margem_ebitda",
+   "nome": "Margem EBITDA IFRS",
+   "valor": 0.21941385568815375,
+   "formato": "pct",
+   "delta_ano": 0.04849860388614699,
+   "z_hist": 0.48871655474896947,
+   "percentil_pares": 0.1111111111111111
+  },
+  {
+   "indicador": "payout_caixa",
+   "nome": "Payout (caixa)",
+   "valor": 0.6543379146113408,
+   "formato": "pct",
+   "delta_ano": -0.11518293726283857,
+   "z_hist": 0.6331623730323339,
+   "percentil_pares": 0.5
+  },
+  {
+   "indicador": "custo_divida",
+   "nome": "Custo da dívida",
+   "valor": 0.1248886791318698,
+   "formato": "pct",
+   "delta_ano": -0.024064287296839765,
+   "z_hist": -0.809592303301566,
+   "percentil_pares": 0.3333333333333333
+  },
+  {
+   "indicador": "retorno_implicito",
+   "nome": "Retorno implícito",
+   "valor": 0.10666039262735161,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.4444444444444444
+  },
+  {
+   "indicador": "pct_transmissao",
+   "nome": "% transmissão (estimado)",
+   "valor": 0.25256131513142704,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.4444444444444444
+  },
+  {
+   "indicador": "momentum_12_1",
+   "nome": "Momentum 12−1",
+   "valor": -0.012590984962384866,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.5555555555555556
+  }
+ ],
+ "o_que_mudou": [],
+ "riscos": [
+  "Volatilidade 1 ano 26,8% (vs pares 83/100)",
+  "Dívida líquida / EBITDA 2,02x (vs pares 72/100",
+  "histórico z +0,2) | penalidade −5: controle estatal"
+ ],
+ "eventos_recentes": [
+  {
+   "data": "2026-12-11",
+   "fonte": "Google News",
+   "resumo": "Cemig prevê investimentos de R$ 40,5 bilhões entre 2027 e 2031 (Agência iNFRA)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPNWEwSy03ZlRDc3NleWpfcVNfOUxCd0VUNVVaVVg3cThWVkw5TWp2MWxWZktvRnBYMjkxNzlQbzVYaFZHaWF4WGt6VlRzOVZkVWxTN2tMRmE3SDRWdkFSbUpJMXZyWDFLWFJGLUxTVmFIUmNrM3JaRGx6aVd6WEY4UFJkc0xGRzJuT0VHV3FlQ3BpUmQ5NlE?oc=5"
+  },
+  {
+   "data": "2026-12-11",
+   "fonte": "Google News",
+   "resumo": "Cemig tem lucro de R$ 1,7 bilhão no 3° trimestre (CNN Brasil)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNVHF6c0RjaEtaYVFPeHQ2TUlFOWY5NExZT1V0SDFBTVAyOEZkS29IbHNGYnpheE9RSklvdW96TDZ3ZWhkTmpvY0lUZVhhTmM2M1d6TTNKQUYza0puYXg1UU9JMjZiWnZ5UzdXZjBub3B4dzlHQXZERXhnUjlucVVoRFlKdlVSMWlp?oc=5"
+  },
+  {
+   "data": "2026-12-11",
+   "fonte": "Google News",
+   "resumo": "Cemig planeja aplicar R$ 40,5 bilhões no setor elétrico até 2031 (Brasil 247)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQaDJlNEdBN3daSHB5elFBQ0ZrN2g1MDkzNjhJbEZjZlBSM2JEakJPZlZHcXdKczFpN2hSckNuWHJnYW5YbGZ1VlYxSVhBR2Zsb3pISUVZdzFqU3hsMUd2TXU2a1l0MTB6NDlJMjhKM2VwVC1uNzlraFBibEJzNG1wZ1VpWlFxNDZOVUhRdUd0NXRxYWJQSWJWNzBXSXZnSVE?oc=5"
+  },
+  {
+   "data": "2026-12-11",
+   "fonte": "Google News",
+   "resumo": "Cemig (CMIG4) quer acelerar investimentos, mas terá que lidar com a tesourada de Cleitinho (Seu Dinheiro)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQaFRnUk5GRTV6XzJ2dWdiMGYxTVdwbW90cHYyVkxPNlVQQkNRaWRUaGJheFo0ZHNkeFlRaU9IRWZ3LUlsWHFvVURJeFNKaXZsUVV3QmtxbjhtdGQ4d2FFckItRTJnYUk3YVRQQURSZmtISU9DMkx6N2tvemV6NEFYR2p3aW5SVHRBX2RNU3ZoQWhIRUpwYlc2cTdVTnFIWWdEcmw0TU1lbXYtb0I2bmItNmE4NzVjc1UyVldYcmRuTmd5d3JnM0F0MGo3eVpZOHJN?oc=5"
+  },
+  {
+   "data": "2026-12-11",
+   "fonte": "Google News",
+   "resumo": "Fato relevante Cemig (CMIG4): para onde vai o caixa da companhia até (ativovirtual.com.br)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQQ1hHNGhPMzFpR0lOX0Y5SXc0VGNLVEEyMmpUOUd5Vjg2SmttRkMwSFFSRWJTLVNaRkx1NnR3S3RObXZsWGJOWFRYRmY3ZXFVRnVGSUpqVGJWU2xEWHZzelVZbjBXcWM0MjBYRllqR2RfWU5CRmpGd01qS1dBcGprQW12U2tEbjk0WTZpYnZMcjd1VEUzRl9fSkpnUF9ZVDFfaW94VXhmX1FNUkhmTlM4bFZB?oc=5"
+  },
+  {
+   "data": "2026-12-11",
+   "fonte": "Google News",
+   "resumo": "Em novo governo, Cemig (CMIG4) acelera investimentos para 2027 e quer R$ 40 bi até 2031 (Money Times)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOU2NlM3VfYWM0YWdLTTJyUEpSM1NEZEw1TFNCbnpCWXRBdE8yMFZhdk8xMzd1bjZPVFRtZGZtcXo2ekxFaWpENjJ6V2JLZHZkRlZIV19ySU9zVk1zVWkwTHQ5VXJhV3NyWHdpRndRMGZCRHdqZEVfME4yellSX2xicGpZaXhmM3NyZ19xLW1FbEZRbzFZd2Y4aGNJRWc1bGxFZ2hrTE1MNm1VVy1fR2tRd0hTY0Y?oc=5"
+  },
+  {
+   "data": "2026-12-11",
+   "fonte": "Google News",
+   "resumo": "Cemig divulga plano de investimentos de R$ 40,5 bilhões para 2027 a 2031 (atlaspublico.com.br)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOcTh6bGRTbU5qN0xUeXMyZjRYT0hCMmNQVGxpMVNVamlOX1VDd0hhd01MTHpZZ0tleXU0LVdVZFR3NUhGNnFDUVlhOEJBNm5BR0J6S0czV05LNGdKWU5GUVBPRnBlTUVlTnZ2RjRDYzdUVGZTa3k2enYxT0oybTBqSF9BTnhiMFZubDhndVhSckZIOVhNdjY5RUZKSjRyZVJYeXhzaEd3?oc=5"
+  },
+  {
+   "data": "2026-12-11",
+   "fonte": "Google News",
+   "resumo": "Cemig (CMIG3; CMIG4) prevê investir R$ 40,5 bi no plano 2027/2031 (Visno Invest)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPNWJHdk9BRTBXVllqNEZhcU91cDFoSk1yYmhYZlI3RXBKMjVqQjctNjFFS0VjdnpiaWpKaVJ1MXRZeC1rX2pTdTlOZ1VBNHBsSHpQYnFpTVF2M1lhNUI0SVJzOVB6Z19IY2NDSjFDaXo3Z0haNzgzeWVkSVdJeDlyakJtWW9HQ0dVSjdlUUJxVUNWeVl2bEV1S2ktWnd5dGM?oc=5"
+  },
+  {
+   "data": "2026-12-11",
+   "fonte": "Google News",
+   "resumo": "Cemig inaugura subestação de R$ 35 milhões (Editora Brasil Energia)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNMUo5ZEYxQUxBbVBkdjFLVEd6MDZrdjgyRGlmdWZpalROdGxxYzFwSGNpVEgyYVRsQzJlZ1pzSWZzVGkyV19pcXhLMlU2YkZOdVpmSXRxOTdySm9YaDdtMlcwLXBRTlJTUkFxTmxqbnBOOUxfWVJJbElqeFRSYV93cERvVUdQc0dINmlMVVFfY0pIQk1oUkE?oc=5"
+  },
+  {
+   "data": "2026-12-11",
+   "fonte": "Google News",
+   "resumo": "Aporte bilionário: Cemig (CMIG4) planeja investir R$ 40,5 bilhões entre 2027 e 2031 para expansão (+55 Invest)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1xTXRkMHlOQVlPeGp1QU95Q2ROeWJnUkVrN25PMzZlTlFES0E2dW1uWVV1Ym0ycjkyRzRhakxNVW8tWXczaml2NVNhNUcwWmZ6NE5IWUlHTXMxMFNPVklybGhBalVHUW5rSUJKY29hMzFQMGlqYXdF?oc=5"
+  }
+ ],
+ "perguntas": [
+  "Algum projeto em construção está atrasado ou acima do orçamento? (o atraso é estrutural?)",
+  "Quais concessões vencem nos próximos 10 anos e qual a chance de renovação/relicitação?",
+  "Há risco de uso político (crédito direcionado, dividendos, troca de gestão) no próximo ciclo?",
+  "O que precisaria acontecer para esta ação ser uma armadilha de valor daqui a um ano?"
+ ]
+}

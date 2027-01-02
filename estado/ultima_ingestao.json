@@ -1,0 +1,107 @@
+{
+ "quando": "2027-01-02T03:48:30",
+ "etapas": [
+  {
+   "etapa": "B3 · cotações (COTAHIST)",
+   "ok": false,
+   "detalhe": "RuntimeError: anos sem cotação: 2027: HTTP 404 (os demais foram gravados: +0)",
+   "s": 11.9
+  },
+  {
+   "etapa": "CVM · cadastro",
+   "ok": true,
+   "detalhe": "2535 companhias; 0 mudanças registradas",
+   "s": 0.1
+  },
+  {
+   "etapa": "Universo automático",
+   "ok": false,
+   "detalhe": "HTTP 403",
+   "s": 0.2
+  },
+  {
+   "etapa": "CVM · ITR/DFP",
+   "ok": true,
+   "detalhe": "+0 linhas contábeis; 40 empresas desde 2016; 0 documentos novos no índice (4264 reapresentações no total, todas as empresas)",
+   "s": 98.0
+  },
+  {
+   "etapa": "CVM · ações emitidas (composição do capital)",
+   "ok": true,
+   "detalhe": "+0 registros de quantidade de ações",
+   "s": 0.7
+  },
+  {
+   "etapa": "CVM · histórico de tickers (FCA)",
+   "ok": true,
+   "detalhe": "+0 (histórico de códigos de negociação por empresa)",
+   "s": 3.2
+  },
+  {
+   "etapa": "CVM · pareceres de auditoria",
+   "ok": true,
+   "detalhe": "+0; relatórios do auditor: Sem Ressalva: 357, Com Ressalva: 9",
+   "s": 1.9
+  },
+  {
+   "etapa": "CVM · IPE (histórico)",
+   "ok": false,
+   "detalhe": "HTTP 404",
+   "s": 8.5
+  },
+  {
+   "etapa": "BCB · IF.data",
+   "ok": false,
+   "detalhe": "HTTP 500",
+   "s": 8.9
+  },
+  {
+   "etapa": "Universo · subgrupos e gravação",
+   "ok": true,
+   "detalhe": "universo não foi descoberto hoje (ver etapa acima)",
+   "s": 0.0
+  },
+  {
+   "etapa": "BCB SGS/Focus + Tesouro NTN-B",
+   "ok": false,
+   "detalhe": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+   "s": 9.7
+  },
+  {
+   "etapa": "B3 · proventos",
+   "ok": true,
+   "detalhe": "+0 proventos; falhas: ['ABC BRASIL: HTTP 403', 'AFLUENTE T: HTTP 403', 'ALFA HOLDING: HTTP 403']",
+   "s": 0.5
+  },
+  {
+   "etapa": "B3 · desdobramentos e grupamentos",
+   "ok": false,
+   "detalhe": "HTTP 403",
+   "s": 0.0
+  },
+  {
+   "etapa": "B3 · quantidade de ações",
+   "ok": false,
+   "detalhe": "HTTP 403",
+   "s": 0.0
+  },
+  {
+   "etapa": "CVM · acionistas (FRE)",
+   "ok": true,
+   "detalhe": "+0 posições acionárias (FRE)",
+   "s": 2.9
+  },
+  {
+   "etapa": "Índices (Ibovespa)",
+   "ok": true,
+   "detalhe": "+0 dias do Ibovespa (Yahoo; índices setoriais são montados com as ações do universo)",
+   "s": 0.1
+  },
+  {
+   "etapa": "ONS · linhas de transmissão",
+   "ok": true,
+   "detalhe": "+0 linhas de transmissão",
+   "s": 0.2
+  }
+ ]
+}

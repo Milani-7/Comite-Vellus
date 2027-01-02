@@ -1,0 +1,231 @@
+{
+ "schema": "vellus.dossie/1",
+ "data": "2026-12-06",
+ "ticker": "CPLE3",
+ "empresa": "COPEL",
+ "setor": "transmissao",
+ "perfil": "misto",
+ "rank": 5,
+ "nota": 51.9,
+ "confianca": "alta",
+ "quadrante": "QUALIDADE",
+ "bate_cdi": false,
+ "retorno_implicito": 0.13192801816540983,
+ "pilares": {
+  "valor": {
+   "nota": 49.45138595321867,
+   "peso": 0.2857142857142857,
+   "porque": "Spread DY − NTN-B 10 anos 1,5% (vs pares 83/100; histórico z +0,3); EV/EBITDA 8,56x (vs pares 17/100)"
+  },
+  "qualidade": {
+   "nota": 40.57186385388771,
+   "peso": 0.14285714285714285,
+   "porque": "% transmissão (estimado) 21,7% (vs pares 28/100); Margem EBITDA IFRS 27,3% (vs pares 17/100; histórico z +0,7)"
+  },
+  "momento": {
+   "nota": 71.76587301587303,
+   "peso": 0.09523809523809523,
+   "porque": "Lucro 12 meses (R$) (cresc. 12m) +55,6% (vs pares 94/100); ROE 12 meses (Δ12m) +4,9% (vs pares 83/100)"
+  },
+  "dividendo": {
+   "nota": 59.26237132449406,
+   "peso": 0.23809523809523808,
+   "porque": "Dividend yield 12m (bruto) 8,9% (vs pares 83/100; histórico z +0,6); Payout (caixa) 86,5% (vs pares 19/100; histórico z +1,5)"
+  },
+  "risco": {
+   "nota": 40.92662862519698,
+   "peso": 0.19047619047619047,
+   "porque": "Queda desde a máxima de 52 semanas -13,8% (vs pares 83/100); Beta 1 ano 0,99x (vs pares 17/100) | penalidade −5: controle estatal"
+  },
+  "eventos": {
+   "nota": 68.87294881203351,
+   "peso": 0.047619047619047616,
+   "porque": ""
+  }
+ },
+ "numeros_chave": [
+  {
+   "indicador": "ev_ebitda",
+   "nome": "EV/EBITDA",
+   "valor": 8.555701162914362,
+   "formato": "x",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.8888888888888888
+  },
+  {
+   "indicador": "dl_ebitda",
+   "nome": "Dívida líquida / EBITDA",
+   "valor": 2.6500432770212896,
+   "formato": "x",
+   "delta_ano": -0.18711245488673844,
+   "z_hist": 0.4506869972596657,
+   "percentil_pares": 0.5555555555555556
+  },
+  {
+   "indicador": "dy_12m",
+   "nome": "Dividend yield 12m (bruto)",
+   "valor": 0.08890845309311475,
+   "formato": "pct",
+   "delta_ano": -0.0046236037058148965,
+   "z_hist": 0.5576983283232231,
+   "percentil_pares": 0.8888888888888888
+  },
+  {
+   "indicador": "spread_dy_ntnb",
+   "nome": "Spread DY − NTN-B 10 anos",
+   "valor": 0.015208453093114749,
+   "formato": "pct",
+   "delta_ano": -0.004923603705814905,
+   "z_hist": 0.3103279823224471,
+   "percentil_pares": 0.8888888888888888
+  },
+  {
+   "indicador": "margem_ebitda",
+   "nome": "Margem EBITDA IFRS",
+   "valor": 0.2727833036628909,
+   "formato": "pct",
+   "delta_ano": 0.03320420378944022,
+   "z_hist": 0.7252573676429295,
+   "percentil_pares": 0.2222222222222222
+  },
+  {
+   "indicador": "payout_caixa",
+   "nome": "Payout (caixa)",
+   "valor": 0.8647517026606227,
+   "formato": "pct",
+   "delta_ano": -0.15379993890766086,
+   "z_hist": 1.4596387218764724,
+   "percentil_pares": 0.875
+  },
+  {
+   "indicador": "custo_divida",
+   "nome": "Custo da dívida",
+   "valor": 0.14716360523094058,
+   "formato": "pct",
+   "delta_ano": -0.015438348126653179,
+   "z_hist": 0.06772374285223565,
+   "percentil_pares": 0.6666666666666666
+  },
+  {
+   "indicador": "retorno_implicito",
+   "nome": "Retorno implícito",
+   "valor": 0.13192801816540983,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.7777777777777778
+  },
+  {
+   "indicador": "pct_transmissao",
+   "nome": "% transmissão (estimado)",
+   "valor": 0.21722893255820655,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.3333333333333333
+  },
+  {
+   "indicador": "momentum_12_1",
+   "nome": "Momentum 12−1",
+   "valor": 0.15686250117546763,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 1.0
+  }
+ ],
+ "o_que_mudou": [],
+ "riscos": [
+  "Queda desde a máxima de 52 semanas -13,8% (vs pares 83/100)",
+  "Beta 1 ano 0,99x (vs pares 17/100) | penalidade −5: controle estatal"
+ ],
+ "eventos_recentes": [
+  {
+   "data": "2026-12-06",
+   "fonte": "Google News",
+   "resumo": "Procon de Londrina notifica Copel por quedas e interrupções de energia - Folha de Londrina (Folha de Londrina)",
+   "materialidade": 2,
+   "direcao": -1,
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPTEU2QTYyTFFmeDF5dEVDM3dNc2xKZHFJRXM4NlpUMWtFYWtsMXVsRmRuYktkZkpDZnRjWGRUaERhNHBvS25aQU1CTE0zcmM5NHdyRTlpOTM3VVhGbkowaUlhUXpzdmpMNndTNHJ2RzBWd0JVbkpXYWZSbzVna2Y2VTNrZVQ0WjVqQUYxX1czdmJYSlU3dnVxM2FYcVBmaG90cUdHWUpOaHlUVnBKT0VLV3RlVnpoWVRhNUZxVXF4X3NYQmPSAcsBQVVfeXFMTzNPNXBpYVlWTUFwbktIVDVtMHN2YmVpcFd6elUweGpLeFRYWTRJNXRaTnVJOGozYzU5NmloMnNoYy1HR0E3eWxEUmJCNTdGZWVnbzVWMDNKejFEcEo0TDgzT01vZGlNN2V4WXVTOXZ4ejYzMS1Rd3hFQUg2VW0zN096OE1hUFY4SnpHbkdEU2FhajZ5VW51b0tCclRnSjZaTDVXOTl4b2dwRzNIczNLVXZibEJDdnktWjBoMW81dS1ITXkzeV9JWkFPb2s?oc=5"
+  },
+  {
+   "data": "2026-12-06",
+   "fonte": "Google News",
+   "resumo": "Dividendos da semana: CPLE3 lidera com R$ 0,2933 por ação em JCP; 5 proventos (Visno Invest)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQZGhsSG5rdERIcHVtdFVXbkNNR0xrTFJOa0M4TmgtekhQNU8zNHFXdVRkNzk1dEJEOGM3bGFMaEUtMlFqQU1Cb0ljY0Y5dFlBM1MtTktkSUZRZjBqNlBSQ3hsVFAtY2tIdmRpZzFuODhaN3RlMHVnekNpQUp0d2w5a2h4b1ZPcFZDR0RkdnMxVFdWTXBEYjRZZzM0ZHdYWGxheDI2Wk9uc1pjc2FZbnFpNg?oc=5"
+  },
+  {
+   "data": "2026-12-06",
+   "fonte": "Google News",
+   "resumo": "Prefeito de Palmeira agradece equipes da Copel após Gol atingir poste e deixar comércio sem energia (D'Ponta News)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQd0dfZmVRUlhfaVQ3dEFRRnFHYzlNMm5aNTdwZC1Qa3BHWXlzdm5wd3ZrSzEyeE9sbHN5NkJaSkpRS0d6bXRNNm9wM2xudmFQZFdXaVpoUlMxN2VUbVBTMFh4emhFR3pBZFlYc2xMblZHVlRsWWdLcGNsQzM2eVhoQXA3RUY4UVFaSkVYMWNIYTBlVkF2R3A0eVVnZVNLbWlKMmxzVmNSR1BvOFd5V1RrYTZ0aXA1M3pVaktuNE1uX0lfeUtHd3k1U0lHVkF0UFExOUVTck1rNA?oc=5"
+  },
+  {
+   "data": "2026-12-06",
+   "fonte": "Google News",
+   "resumo": "Procon de Londrina e 50 cidades do Paraná notificam a Copel por falhas (Bonde)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQNGlrVFI0RkNRNDhWN3lWM3g0b2xmdHRGamRudUVDTUtyVFQyXzk3X0RrbkNIYjRBZ0J5SnJhalpDVTVodHB1bGY2aXhka3dHOHBkb1VxU18yU0ZtZHBzOFJtUlVmOUU1Y1UyTUprREVxZmYxTXFEV3ZocGNSQVFhMTA0eGdxYUpwYUpkV3Bpb01sNVo5bkVjeTNYUUpwbF9HVmYwTUpuelo?oc=5"
+  },
+  {
+   "data": "2026-12-06",
+   "fonte": "Google News",
+   "resumo": "Copel e Ipardes ampliam parceria para apoiar planejamento energético no Paraná (Sou Enfermagem)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOUzNqUjV0WGdPRXVUdHdxNF94OVV6SmduSnlfbHR6SkMzTkZtVGhuWk5JMWd0aDNnMkhjRUQ2aHktZkxqLVdIanppQ3FVLXRlS2QyeS1MWWl0NDJGQUVVWFFXV0RLaEhQN3RpNm0wSmFUdHdrdHdmSlU2QzdsTWUtM2RIamVWRkZJeXJfY1ZNS2NKLU9xZG5hTTY3OUE2QnBRZUdNcTJHVFRzV2NxaXBuRGh3QndqdzFDSHlqS2xR?oc=5"
+  },
+  {
+   "data": "2026-12-05",
+   "fonte": "Google News",
+   "resumo": "Procon cobra explicações da Copel após 180 reclamações em Londrina (Tarobá)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQcVdjVmFNZ0RhS3JKUWg5V3dfd3BLalVWVGpfZ201NUFjZWpTWG0zeENxRXNtUGJzeXR4YnNsazVLNXVKTUVaMUJrREFnZEFvN0dqSDUwejcyby1NYVpEbGNyRmxQRDRheDMyRHVnYWwyQ3RaRmZuR19MZ3Nza21PZm02Y1laQnRfXzV0SXU3RWNrR1pHRVZfdUx0M2JwYjJoM0RmWG1Qbw?oc=5"
+  },
+  {
+   "data": "2026-12-05",
+   "fonte": "Google News",
+   "resumo": "Trânsito é liberado na Rua Conceição, em Palmeira, após trabalhos da Copel (Rádio Ipiranga)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPeURIY0cxTTU4UGpOQTdfOFltcUZjeHpoWW1mUVVrNUNicGJJZ0VpOEk2dHZvOTc4VnBYSHhNRkhvcEt2N3phdV9QRXBJRU91X1ZRQVY1Nm0xR2g4OVBNaWRDSjJXQWtsb0xFR1VhdUI3MUw0TmdiaEdJcThTa296T0ZwY0NDYWE3bkExcGs3RjJRUnN0bEZpVDBDd2FsX0JfZ3B0WnFTYTM4S0U0MjNXZXR2TQ?oc=5"
+  },
+  {
+   "data": "2026-12-05",
+   "fonte": "Google News",
+   "resumo": "Copel não respeita nem os idosos (Blog do Esmael)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1YTFVwM08yM0ItS0l1eVlSMzZRMDlxMjAzZWJxeUJHYmtyUkhSYWRXUG56WkFmcmlRNnFZT0ZYY0xWVUlxZzN3Vy1EUkhmYjJZN2JvU19xWkJuSm8?oc=5"
+  },
+  {
+   "data": "2026-12-05",
+   "fonte": "Google News",
+   "resumo": "Produtores de Toledo falam sobre falta de energia com executivos da Copel (Gazeta de Toledo)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOTnVSbXEwWnBRRER5LXF3Ym5MQ3NFamZSdW9VdGFicFZ5VmsxZDFFbEozQkxvNzIzbV9FOU5HdkhNcDVWN2hoSHZjTkZucVBkOWdrZmJQdFZlZmpmOFNtVTN2c1NwQmZRZ0l0aEk5NUZyY1dQVkphS1p3MkxnblBRdUotR0I2WVZHNVhvR3Q1V2lvb1ZfdkN0QmJXSzVzRXExbkJKcU9QTQ?oc=5"
+  },
+  {
+   "data": "2026-12-05",
+   "fonte": "Google News",
+   "resumo": "Agricultor invade Copel com facão e ameaça matar gerente no Paraná após ficar sem luz; suspeito é identificado (Banda B)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQbDBPR0Z2NkNPanJBREhFQlFCQmRKUlEtbzJ1OVQyRjMwdjBCZkYxWDd6eEltT3ViWHhOQl9XVzdxMmR6eXF4UWlXUGFiN3g3ZnpUTklqd1dQX1RsTGxFZ3hmdjVRRWhmaWp6ZHItWXVNam1FSlJRZWMwMkNxdHRhdUlFd0xPenhsTGRtR3cxMDBMd9IBlwFBVV95cUxPTHJpdjUwQnM2NTdXOGFzVVJ5UU15SWNwVGpEdmVsbFFuWGlhRTFfU1IzclFCc1lVaGQwb0w3dktrbk5udlJ5QVR6LXgwVkx3X1FNQU1rWklqRml3dnQxUHRrSE93NThGSWw4aHJOQkp4Yzc1U2M1T2V1dG1UNDVOWjNZdUZOX2pqcXNKbEM0WHNmZloyR0d3?oc=5"
+  }
+ ],
+ "perguntas": [
+  "Algum projeto em construção está atrasado ou acima do orçamento? (o atraso é estrutural?)",
+  "Quais concessões vencem nos próximos 10 anos e qual a chance de renovação/relicitação?",
+  "Há risco de uso político (crédito direcionado, dividendos, troca de gestão) no próximo ciclo?",
+  "O que precisaria acontecer para esta ação ser uma armadilha de valor daqui a um ano?"
+ ]
+}

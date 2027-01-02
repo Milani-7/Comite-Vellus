@@ -1,0 +1,270 @@
+{
+ "schema": "vellus.dossie/1",
+ "data": "2026-12-29",
+ "ticker": "PINE4",
+ "empresa": "PINE",
+ "setor": "bancos",
+ "perfil": "médio/nicho",
+ "rank": 2,
+ "nota": 56.3,
+ "confianca": "alta",
+ "quadrante": "OPORTUNIDADE",
+ "bate_cdi": true,
+ "retorno_implicito": 0.1715560089344564,
+ "pilares": {
+  "valor": {
+   "nota": 57.42336034283882,
+   "peso": 0.19047619047619047,
+   "porque": "P/VP 1,45x (vs pares 25/100; histórico z +1,7); P/L 3,99x (vs pares 89/100; histórico z -0,9)"
+  },
+  "qualidade": {
+   "nota": 71.96616051721266,
+   "peso": 0.3333333333333333,
+   "porque": "ROE 12 meses 43,6% (vs pares 97/100; histórico z +2,0); Índice de eficiência 27,2% (vs pares 97/100)"
+  },
+  "momento": {
+   "nota": 61.366666666666674,
+   "peso": 0.09523809523809523,
+   "porque": "ROE 12 meses (Δ12m) +16,6% (vs pares 97/100); Formação de inadimplência 12m (estimada) (Δtri) +2,2% (vs pares 4/100)"
+  },
+  "dividendo": {
+   "nota": 43.6021977422342,
+   "peso": 0.19047619047619047,
+   "porque": "Capacidade de payout 0,74x (vs pares 3/100; histórico z -1,2); Dividend yield 12m (bruto) 7,1% (vs pares 63/100; histórico z +0,5)"
+  },
+  "risco": {
+   "nota": 24.180143605277465,
+   "peso": 0.14285714285714285,
+   "porque": "Capital principal (CET1) 9,3% (vs pares 3/100; histórico z -0,6); Volatilidade 1 ano 58,2% (vs pares 10/100)"
+  },
+  "eventos": {
+   "nota": 78.91734521472401,
+   "peso": 0.047619047619047616,
+   "porque": ""
+  }
+ },
+ "numeros_chave": [
+  {
+   "indicador": "roe_12m",
+   "nome": "ROE 12 meses",
+   "valor": 0.43616634267423776,
+   "formato": "pct",
+   "delta_ano": 0.16640919110325791,
+   "z_hist": 2.0116220589184044,
+   "percentil_pares": 1.0
+  },
+  {
+   "indicador": "pvp",
+   "nome": "P/VP",
+   "valor": 1.4498206796504598,
+   "formato": "x",
+   "delta_ano": -0.8739994167519072,
+   "z_hist": 1.718891280129856,
+   "percentil_pares": 0.8
+  },
+  {
+   "indicador": "pvp_justo",
+   "nome": "P/VP justo (Gordon)",
+   "valor": 1.3583748749459843,
+   "formato": "x",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.8666666666666667
+  },
+  {
+   "indicador": "retorno_implicito",
+   "nome": "Retorno implícito",
+   "valor": 0.1715560089344564,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.7142857142857143
+  },
+  {
+   "indicador": "npl",
+   "nome": "Inadimplência (E–H até 2024; ativos problemáticos 2025+)",
+   "valor": 0.0628581473361367,
+   "formato": "pct",
+   "delta_ano": 0.010862279628934053,
+   "z_hist": null,
+   "percentil_pares": 0.4
+  },
+  {
+   "indicador": "cobertura",
+   "nome": "Cobertura",
+   "valor": 1.0354160571712292,
+   "formato": "x",
+   "delta_ano": 0.1977809416486893,
+   "z_hist": null,
+   "percentil_pares": 0.9333333333333333
+  },
+  {
+   "indicador": "formacao_npl_12m",
+   "nome": "Formação de inadimplência 12m (estimada)",
+   "valor": 0.04244384390714143,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.42857142857142855
+  },
+  {
+   "indicador": "custo_do_risco",
+   "nome": "Custo do risco",
+   "valor": 0.04333364021768756,
+   "formato": "pct",
+   "delta_ano": 0.021393058497386524,
+   "z_hist": null,
+   "percentil_pares": 0.5333333333333333
+  },
+  {
+   "indicador": "eficiencia",
+   "nome": "Índice de eficiência",
+   "valor": 0.2716319017741508,
+   "formato": "pct",
+   "delta_ano": -0.11316363743453511,
+   "z_hist": null,
+   "percentil_pares": 0.06666666666666667
+  },
+  {
+   "indicador": "basileia",
+   "nome": "Índice de Basileia",
+   "valor": 0.127888539646923,
+   "formato": "pct",
+   "delta_ano": -0.00862886351761899,
+   "z_hist": 0.2941855350106775,
+   "percentil_pares": 0.06666666666666667
+  },
+  {
+   "indicador": "cet1",
+   "nome": "Capital principal (CET1)",
+   "valor": 0.0930270121534407,
+   "formato": "pct",
+   "delta_ano": -0.0004157372206882032,
+   "z_hist": -0.6087688136513684,
+   "percentil_pares": 0.06666666666666667
+  },
+  {
+   "indicador": "credito_cresc_12m",
+   "nome": "Crescimento da carteira 12m",
+   "valor": 0.760257953131309,
+   "formato": "pct",
+   "delta_ano": 0.5239342326009628,
+   "z_hist": null,
+   "percentil_pares": 1.0
+  },
+  {
+   "indicador": "dy_12m",
+   "nome": "Dividend yield 12m (bruto)",
+   "valor": 0.07108291150442478,
+   "formato": "pct",
+   "delta_ano": 0.023306347510372735,
+   "z_hist": 0.46364754757307536,
+   "percentil_pares": 0.7333333333333333
+  },
+  {
+   "indicador": "momentum_12_1",
+   "nome": "Momentum 12−1",
+   "valor": -0.051739747087502286,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.4
+  }
+ ],
+ "o_que_mudou": [],
+ "riscos": [
+  "Capital principal (CET1) 9,3% (vs pares 3/100",
+  "histórico z -0,6)",
+  "Volatilidade 1 ano 58,2% (vs pares 10/100)"
+ ],
+ "eventos_recentes": [
+  {
+   "data": "2026-12-28",
+   "fonte": "Google News",
+   "resumo": "Banco Pine pode pegar empréstimo de até US$ 100 milhões com IFC (Valor Econômico)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQd2lnLXpQU0hsZ2ZDOWVBcTFKbm1mOUswV1IzUkRxYUJRcDNWQ2V0bHlTcmw0T3A5WDBsZ0xLTm1aMll1cmp4TjdUTE5weVQtenFuRDh1LXNuZERyRWdSa2gzNnlxZDdqc3FBbjEtRzVWQzdvTkdIY3Bsel9PSlhOQl9KbUFpR1VEc3NIbzlsdUJabExYcHFxOWEwZzRFSF9YZDI2WFVpWmNNNFRoXzNZNk1LamZRQmJZ0gHHAUFVX3lxTE14b1kzVnRTaC1KSFVudDNoQzNDNWQtSWJhNWxLQlRHZVlXQU9BbzJweXVrTGM4UC1Kc2QxaTFWMUtIZWNZT0I2M3dfaFFpX0pXZGxXY1BDUWdEWk1iWEt0YTBOZEZVNWxvS09hRDFLZHQtV0Rjb1B5N2NYaVEydTJ0bkpVZHlINEFyeElTOVpVWlo3YmR6aHR3eUNRM1IzOF95dndVWngtVXJkbjg1SVJudEYzMGVzbV9vX043S255ekJhN3h6cFk?oc=5"
+  },
+  {
+   "data": "2026-12-27",
+   "fonte": "Google News",
+   "resumo": "Pine (PINE4) lidera dividendos bancários em 2027, com yield de 10% (Guia do Investidor)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxObWl2LTUyZzQ0dnpjRTJBc0p2WHRfN1pFMTVCTlVQUGNsZ3RGaHRhZ1RHUmU1bTZ1cFBzNWF0YVQ1VlFxSlpnSUVYZGI1bHhRN3NLVF9FdmE3M2t0MDJzV0ZWYnJidnRRYzRWemY3SnJfdHcydWpYTGRFQjNlekVqel9zMFk?oc=5"
+  },
+  {
+   "data": "2026-12-17",
+   "fonte": "Google News",
+   "resumo": "Banco Pine: dois administradores passam de 5% das PN (SpaceMoney)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNYVBDeXZ0ZlA4QlNqM29RaUo0Q2hnaF9zdU90ZEhWbHdldUM4YWlDeWQ5M3RTWWdTN3JkWTVLSGVmZlhuSGhsUVNoX2RLZ3IwQkhjN1JDX2gyNG1BUmZXZEg1NXRUdXItd3puQ1Q4R2EtZ1B2N1lNUnd1cjZ0Y2ZZTFdFTlVmdExZc2hocTVnN0VVSUltOVFGTHU5ZW9mbnZidUhTME1fRHJsOWM?oc=5"
+  },
+  {
+   "data": "2026-12-17",
+   "fonte": "Google News",
+   "resumo": "Noberto e Rodrigo Pinheiro superam 5% das ações PN do Banco Pine (PINE4) (Visno Invest)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNQzZPMU5nTmV3dmx5WW45VlUteVJidGpUbm1NdWZYaTRsTVdWR28wTzJObGJhcXl6QW1iZHZwdjZBLWRCdS1XSVFTc3B2UEMzWTV4eFk1bFBEQmNsaVpQZVdyZC1sRGFpNDNyaGd6NGUyQ0pkeGRoZGUyMF9xY2FlYVFRN1MxWXlYX2lNRE05WXFVR1ZVTjh6WGM2VzZialdjamNRdDR6VzlNRU0?oc=5"
+  },
+  {
+   "data": "2026-12-17",
+   "fonte": "CVM IPE",
+   "resumo": "Comunicado ao Mercado: Comunicado ao Mercado - Aquisição de participação relevante",
+   "materialidade": 3,
+   "direcao": 0,
+   "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1602008&numSequencia=1126714&numVersao=1"
+  },
+  {
+   "data": "2026-12-15",
+   "fonte": "Google News",
+   "resumo": "Banco Pine (PINE4) autoriza recompra de 10 milhões de ações e prevê possível cancelamento dos papéis (Guia do Investidor)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNc05xRVFpektKb2NtdnhMVzc3OTh4anhjQm9iZnVYd2h0R0Nua2tDcG50Z1RrUWRYZXF0U0lJQzlwQ0RPSVRna25RbkRDZ0ppZ3AwWDNQbzc0dXBhX2gzLVRJZWUyWkFueUh5bzk5YVVXSE9lMm5JLTFsdG5RS0k2Q3R5SDFqY2cxcVJIMmFyZXlxbDU3WFFUOU1oY0hzTWdEeE51aVNnQVI0SEp5bGFVT1VobmxMXzFoUDZvWU5YSGFfazBrNVpweGpsV2hLendCekMyUHRn?oc=5"
+  },
+  {
+   "data": "2026-12-15",
+   "fonte": "Google News",
+   "resumo": "Petrobras, Pine, M. Dias, Blau, Kepler Weber e mais ações para acompanhar hoje (InfoMoney)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQTkNTNS1adVNkVkktcEE2RzE3bHdic3NJSjNtNmhCZHAtM214dEJNcDlqY3RlWjVWN1dfSnBLalRtczZITXVsWTZMeks0YU5tVEYtQlhqM1Q1Q2RuUlFRSDR5ME8xcHZuLXVqU1NUVVRDeGpxUzFtM3YwLU9qYjNuTC1US254REhsTEl5bTdrWmVvVkp2ZWloU3gtcndiVFhGRkZFSURsWFl2R2FDYTdMQUx30gG3AUFVX3lxTE1zY2hIMjJyWHNJeXlYd1BJNGh5M2Y3UmZoWVYtbjROY1oyRTlRTzBQamVaVHBUYWpzajk3REV1bHJJajNtQ1FSbWwySF96c29nUnRUMy1WWEFHS0NLblhRblBILXR1RFVJSUJZSEladkQwajcydFNyV09uZEtwUjg0VWFQc0pkellJVzZvemFlOVVidkVGVERTc0E2M2JucndxaDlYaU1hbHlaVnF5bmI5b3dTQWVNRQ?oc=5"
+  },
+  {
+   "data": "2026-12-15",
+   "fonte": "Google News",
+   "resumo": "Banco Pine (PINE4; PINE3) aprovou a aquisição de até 10 milhões de ações (InfoMoney)",
+   "materialidade": 3,
+   "direcao": 1,
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQMmx0d3JON0xPS1RyWWQxcnpWaFRORC1Ha05qd3VNNmJFVVBVSElYa253Vm90UG1xQkwzaDg0WWJRZm9RR2hJQWFUb3VISldPUFQ2TFNDRENtZl9oMW9KUEJXVTFFOHJvLUpnRDg5TFBwV2F4TFhacThQMlQxRXdicHV2TFg3SFQ1NFdiTDBiS1EybUZ0QTNkN1dOVmJYZmw2VFh5Q2czdEJZazVm0gGyAUFVX3lxTE9adDFWa2J0dUZNM0t6M2dwOGkxZzE5bl9Jd0NwX25BZ1V4RVhJQXNMTkk3ai1GR0dUQTFmQ0p2Qm9tRm5LQUhsRmFqb3BHdHRXSEI4ZWFjV19YVW1oNm84QkhGQjQ1VXdsSzhEQ0VVUVp6c0JLYVRqaUtNTmJVMnE1a1d6bWtTbzV2NDVvZHpheTIzcmQ5NzdqVkZrRktmRC1MenBVWU5SZWk4eXByMF81dkE?oc=5"
+  },
+  {
+   "data": "2026-12-14",
+   "fonte": "Google News",
+   "resumo": "Fato relevante Banco Pine (PINE4): a recompra que mira a remuneração dos administradores (ativovirtual.com.br)",
+   "materialidade": 2,
+   "direcao": 1,
+   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQTnhNMUhxVDJJbjE3cUlMVUktVG1SZVhPSVJtaWlCOWd0Y01nVlVrWWZRT2YwS2l5N01ZdTkwSVpjdUVzMGxxV1ZGTE11TFgzdy1QLUR4TDhzVmpBUnNtcmx2Nk5OeHkzQmNSRkRrS0ludjdHazdtdWE4RUh0aXBGeUVEQXZWcXNyTnBYd0NZUVp6RDgzY09fQWtsTGdDZXlrODRVTHNpWTFtM0NObE5UWFdPZkxHNW5jLTFJdEFLNl9uLWNYcnVIVS1BLWI?oc=5"
+  },
+  {
+   "data": "2026-12-14",
+   "fonte": "Google News",
+   "resumo": "Banco Pine poderá adquirir até 10 milhões de ações de sua própria emissão (Finance News)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQTGNiTENhaDJ5NGhYZnFDZEpwU2dON1liV1dwOTNqTmZqaUliS3JfcjZ4bFJEclFoR3BzUVZIaTdOVDlwamxILTZmbXUtMHZQbFJJal8xMTRBM1c0aWVyQndnWUdicWFlUXpESVBQdmU1dy1SbGc3Z3RWTWFlU3k0YVJ5VUlXaDhEekgwRXQ4SnRodDk3SFJsc2hYV3VPWHpFM2lxY2VqeXRBSFVtWkE?oc=5"
+  }
+ ],
+ "perguntas": [
+  "O crescimento em PF · Empréstimo com Consignação em Folha é sustentável ou é apetite de risco fora do ciclo?",
+  "A carteira cresceu 76,0% em 12 meses: com que garantias e em que safras?",
+  "A alta da inadimplência é pontual (um setor/cliente) ou espalhada pela carteira?",
+  "A cobertura está baixa: o banco precisará reforçar provisão (e cortar lucro) nos próximos tri?",
+  "O ROE acima de 20% tem algo não recorrente (crédito tributário, venda de ativo, reversão)?",
+  "O que precisaria acontecer para esta ação ser uma armadilha de valor daqui a um ano?"
+ ]
+}

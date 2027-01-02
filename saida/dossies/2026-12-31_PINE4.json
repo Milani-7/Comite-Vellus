@@ -1,0 +1,270 @@
+{
+ "schema": "vellus.dossie/1",
+ "data": "2026-12-31",
+ "ticker": "PINE4",
+ "empresa": "PINE",
+ "setor": "bancos",
+ "perfil": "médio/nicho",
+ "rank": 2,
+ "nota": 55.8,
+ "confianca": "alta",
+ "quadrante": "OPORTUNIDADE",
+ "bate_cdi": true,
+ "retorno_implicito": 0.16696658844271228,
+ "pilares": {
+  "valor": {
+   "nota": 53.333048594007764,
+   "peso": 0.19047619047619047,
+   "porque": "P/VP 1,51x (vs pares 25/100; histórico z +1,9); P/L 4,15x (vs pares 89/100; histórico z -0,8)"
+  },
+  "qualidade": {
+   "nota": 71.96616051721266,
+   "peso": 0.3333333333333333,
+   "porque": "ROE 12 meses 43,6% (vs pares 97/100; histórico z +2,0); Índice de eficiência 27,2% (vs pares 97/100)"
+  },
+  "momento": {
+   "nota": 61.366666666666674,
+   "peso": 0.09523809523809523,
+   "porque": "ROE 12 meses (Δ12m) +16,6% (vs pares 97/100); Formação de inadimplência 12m (estimada) (Δtri) +2,2% (vs pares 4/100)"
+  },
+  "dividendo": {
+   "nota": 40.388309435803265,
+   "peso": 0.19047619047619047,
+   "porque": "Capacidade de payout 0,74x (vs pares 3/100; histórico z -1,2); Anos pagando proventos (de 5) 3,00 (vs pares 3/100)"
+  },
+  "risco": {
+   "nota": 24.180143605277465,
+   "peso": 0.14285714285714285,
+   "porque": "Capital principal (CET1) 9,3% (vs pares 3/100; histórico z -0,6); Volatilidade 1 ano 58,2% (vs pares 10/100)"
+  },
+  "eventos": {
+   "nota": 97.61148428565829,
+   "peso": 0.047619047619047616,
+   "porque": ""
+  }
+ },
+ "numeros_chave": [
+  {
+   "indicador": "roe_12m",
+   "nome": "ROE 12 meses",
+   "valor": 0.43616634267423776,
+   "formato": "pct",
+   "delta_ano": 0.16640919110325791,
+   "z_hist": 2.0116220589184044,
+   "percentil_pares": 1.0
+  },
+  {
+   "indicador": "pvp",
+   "nome": "P/VP",
+   "valor": 1.5086268638735274,
+   "formato": "x",
+   "delta_ano": -0.8151932325288396,
+   "z_hist": 1.85095104916073,
+   "percentil_pares": 0.8
+  },
+  {
+   "indicador": "pvp_justo",
+   "nome": "P/VP justo (Gordon)",
+   "valor": 1.3493225519583336,
+   "formato": "x",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.8666666666666667
+  },
+  {
+   "indicador": "retorno_implicito",
+   "nome": "Retorno implícito",
+   "valor": 0.16696658844271228,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.6428571428571429
+  },
+  {
+   "indicador": "npl",
+   "nome": "Inadimplência (E–H até 2024; ativos problemáticos 2025+)",
+   "valor": 0.0628581473361367,
+   "formato": "pct",
+   "delta_ano": 0.010862279628934053,
+   "z_hist": null,
+   "percentil_pares": 0.4
+  },
+  {
+   "indicador": "cobertura",
+   "nome": "Cobertura",
+   "valor": 1.0354160571712292,
+   "formato": "x",
+   "delta_ano": 0.1977809416486893,
+   "z_hist": null,
+   "percentil_pares": 0.9333333333333333
+  },
+  {
+   "indicador": "formacao_npl_12m",
+   "nome": "Formação de inadimplência 12m (estimada)",
+   "valor": 0.04244384390714143,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.42857142857142855
+  },
+  {
+   "indicador": "custo_do_risco",
+   "nome": "Custo do risco",
+   "valor": 0.04333364021768756,
+   "formato": "pct",
+   "delta_ano": 0.021393058497386524,
+   "z_hist": null,
+   "percentil_pares": 0.5333333333333333
+  },
+  {
+   "indicador": "eficiencia",
+   "nome": "Índice de eficiência",
+   "valor": 0.2716319017741508,
+   "formato": "pct",
+   "delta_ano": -0.11316363743453511,
+   "z_hist": null,
+   "percentil_pares": 0.06666666666666667
+  },
+  {
+   "indicador": "basileia",
+   "nome": "Índice de Basileia",
+   "valor": 0.127888539646923,
+   "formato": "pct",
+   "delta_ano": -0.00862886351761899,
+   "z_hist": 0.2941855350106775,
+   "percentil_pares": 0.06666666666666667
+  },
+  {
+   "indicador": "cet1",
+   "nome": "Capital principal (CET1)",
+   "valor": 0.0930270121534407,
+   "formato": "pct",
+   "delta_ano": -0.0004157372206882032,
+   "z_hist": -0.6087688136513684,
+   "percentil_pares": 0.06666666666666667
+  },
+  {
+   "indicador": "credito_cresc_12m",
+   "nome": "Crescimento da carteira 12m",
+   "valor": 0.760257953131309,
+   "formato": "pct",
+   "delta_ano": 0.5239342326009628,
+   "z_hist": null,
+   "percentil_pares": 1.0
+  },
+  {
+   "indicador": "dy_12m",
+   "nome": "Dividend yield 12m (bruto)",
+   "valor": 0.07139883555555555,
+   "formato": "pct",
+   "delta_ano": 0.02362227156150351,
+   "z_hist": 0.46870594004885163,
+   "percentil_pares": 0.5333333333333333
+  },
+  {
+   "indicador": "momentum_12_1",
+   "nome": "Momentum 12−1",
+   "valor": 0.03441466329406273,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.4666666666666667
+  }
+ ],
+ "o_que_mudou": [],
+ "riscos": [
+  "Capital principal (CET1) 9,3% (vs pares 3/100",
+  "histórico z -0,6)",
+  "Volatilidade 1 ano 58,2% (vs pares 10/100)"
+ ],
+ "eventos_recentes": [
+  {
+   "data": "2026-12-30",
+   "fonte": "Google News",
+   "resumo": "Rápidas: Petrobras, Vale, Banco Pine, Maxion, Irani, CSN Mineração, Tenda, Wiz, Ambev, Rede D’or, Profarma (Finance News)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPdkE1UUVZck05LTlGemFnYzd5TUwxaWRRbm4tWW0zcHExUUZ4a2JZZTN0UmZjZlBwenc2eExNQmJ3c2VoNC1QSnZBRzNLT0plZVNWSkl2VmpsUm1lU2Ixd1NMMFJsNldtZVM2ZHE1TDNHNUtVM1dUc0ZvRTFUdGxvOVR4dm5DbWlCN0l2VWVleldHQm1hbF90VTNDQ1I4MC1HNE5CODVPM1hYUzNPQ3NGY09MMGJWQUF5bHR5aDFId2k2RVo1WjNRSHNB?oc=5"
+  },
+  {
+   "data": "2026-12-30",
+   "fonte": "Google News",
+   "resumo": "Mercados neste último pregão do ano, notícia da Irani, Minerva, JCP do Banco Pine e outros destaques (Finance News)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPaC1DQ2Q3ZXZlY1lXVE9UMDlwRWYwSFVGY3U5LWR6ZGprd3ZVczYtVVc1SHlUVlZwVEdtNG9CR2lSVjZ5Y0phUkdDOWlKTjVaLWYyVG81T0Zka0lRZnUtS1J3T25KSTRHTmtNUXNNU0wzZnhxWUlvTzBVUUxuMUFWcWVGMkVHTlg2NnNBUzVyMnBhZlFCZDZpVFdyb01RR1RjMWJ5VXZFR2FPeG9Wdk5NX1U4OWxJMW1EaUdST1p5eEc5VHpHUDN5MHRxbkhUQQ?oc=5"
+  },
+  {
+   "data": "2026-12-30",
+   "fonte": "Google News",
+   "resumo": "Banco Pine aprova R$ 35,6 milhões em juros sobre capital próprio para acionistas (ADVFN)",
+   "materialidade": 2,
+   "direcao": 1,
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNRjRoQlZXNjJXbjFHTUVuSktEWkdOV29oQktCbjlJV1lYVDdQdWZBbnpBWjZKdGNIUjB4WHhoRncyNFU3RERsUF9KM0V2WlRMQUJiNlU3b0c1c3VScjA2SGhzdjZWZ21Oa0hRNHcxdWJLcTBoN3EtQkIybG1xZzVWWGpONjVJNXY0bzFHZll5MXhNRkwyX2czdzRyc29vUDFiWlBSY2FiVFBlNUdjOGFFdWxYTlJXQQ?oc=5"
+  },
+  {
+   "data": "2026-12-30",
+   "fonte": "Google News",
+   "resumo": "Banco Pine (PINE4) pagará R$ 35,5 milhões em JCP (Investidor10)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNaUFEUnYtQ1hkY3FNVnJqQjB6SXkxaUpZNFJMeWN6WmlBNTc2TkVnUXUtMjd2bUxWYUd5V0x0ellOSVRkeDN4OTZkTXZoS1NxaWJmVlBLOThZMXkzSy1icjNub0M4TFh2Rk94QVZOM3BsZ3dkZ3RtcDg0ZzN2SDRZVElQdi1LT2tKMHk3S2ZLcVNlNHlT0gGaAUFVX3lxTE1yclhaV0p1aGVWLVVKSmZwRkQ0U0pUeUFfZXFZOE8tTmFfLUlFY3RRUXJOU0NrNEF5N2NoSi1TUGcwcF85THpubWhmUzJDVHNNWXlKRmt6bTV5TnRrenVUZVFQVVhLYlV4QjdYN2dNTUo1NzVGYkFHYzN4RUdNdnAxWUZ2UHg1OFdJYzczZk4yS1FGV1JLS0M5WFE?oc=5"
+  },
+  {
+   "data": "2026-12-30",
+   "fonte": "Google News",
+   "resumo": "Após lucro recorde no trimestre, novos proventos do Banco Pine somam R$ 35,6 milhões (Economic News Brasil)",
+   "materialidade": 2,
+   "direcao": 1,
+   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFA3VXdnNWNFaDljZmx0ZzRtWUZ3bzktYkMyOHU0VG95XzNrZWp5amtWWXBQZENkc2x0Q2Z4UnY2T1pmME9oYVJlUHhocVBHcHAyNGdGN1N1Sl9OX2RjZDJjSWFPZEpjUU5zMGlqX2t6eFpoekhrdnpXSw?oc=5"
+  },
+  {
+   "data": "2026-12-30",
+   "fonte": "Google News",
+   "resumo": "32 ações mais que dobram giro na B3 em 2026; PINE4 lidera (Guia do Investidor)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPSHdjQ21TWE5SMjBTUkxnWjBuaHBaQlEwMjF3cENLQUE2N3lmQ0UzUkpwYTMxRXUzdVFWNnFEU1lpR09WcjJTdmFvQ052QWxDd3ZMSGJoSWtNdmVYV2FsWDFtUkRiSE9zanVaTlVLMEhoYnlrOW1LREh1UnBxNVhOTkVoYnFhUQ?oc=5"
+  },
+  {
+   "data": "2026-12-29",
+   "fonte": "Google News",
+   "resumo": "Banco Pine (PINE4) aprova JCP: veja quem recebe (ativovirtual.com.br)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPSFZlRnhCbkxyRkF5N2JqSU8yWkRoU1dEUlpKZDdxNXo3TDZmR0hLN0VnRjRfbnNwaFdXSG1mSS1jc2lTRWIzem1zMkEzeUhLRTV4bHN5SGV3OFY2ZGtZVnJxTXJEbTZqdURWWWNwVms3bm1KMEFpU3JfbDI2Xy1XRGxSN2ZrbzRENVBvWlNGSjJqcEZhYmc?oc=5"
+  },
+  {
+   "data": "2026-12-29",
+   "fonte": "Google News",
+   "resumo": "Banco Pine anuncia pagamento de juros sobre o capital (Finance News)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPcklVTVpsZzBaaHgzWW9icVBndVV4Q1lhV25JZkwyUVZIWVNLT0ZxMkJLc1FYNUFRY05KVWlGZFlyZkxQZWZWcjg2QjBXRzlocmsyLVVvbU1Ha1N1SmlQNUprMlY4NVVZYzlYMmpLY1A3eU5lUmxLRXVLb3ozckloWHR6UTM2di1MVnh2bWlSV3g4eVU?oc=5"
+  },
+  {
+   "data": "2026-12-29",
+   "fonte": "Google News",
+   "resumo": "Pine vai pagar R$ 0,14 por ação em JCP; veja data-com e data ex (SpaceMoney)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPQ1hWSWRCamE1VDA1US1TRXFjQ1J5T2V1OEc1ZmhreDRHc0FBaDh3T3dLS05QdWRtSDlpYm9zejkxR0ZnVGVVWGF0V3FWYXVrUkxtc1ZHV1VTMm1BaWlwSG5oODRLbkFPU1laaFp3X1E4X1I0Q3lnMHVvT1BCTVZZcUttRjI4aXlUa19ZOXc0T0llVXhoN2JPQXZlZUd2NHREZFRRbFU4WHM1QQ?oc=5"
+  },
+  {
+   "data": "2026-12-29",
+   "fonte": "Google News",
+   "resumo": "Banco Pine (PINE4) aprova JCP de R$ 0,1405 por ação; data com em 7/1 (Visno Invest)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOWlYtRm1kbHBpMlhuc3llLVdkdGpmOGRSaFYxbXJGZGJST0FvckJUcmFSUm9wSVFvLU5CQWNjbEVsY2pITUcxZmctdXo4Mjgzbl9XeEJZeXBtQXNkRUViVUxiYll6eWczVV8zQnZOT0RtMTNhQ05Ncm1zcHVubDhJdHV6OTNPMEJoYkRCUmhpbjk1c1ZHUVNBT0lxWjZDNm02eW9F?oc=5"
+  }
+ ],
+ "perguntas": [
+  "O crescimento em PF · Empréstimo com Consignação em Folha é sustentável ou é apetite de risco fora do ciclo?",
+  "A carteira cresceu 76,0% em 12 meses: com que garantias e em que safras?",
+  "A alta da inadimplência é pontual (um setor/cliente) ou espalhada pela carteira?",
+  "A cobertura está baixa: o banco precisará reforçar provisão (e cortar lucro) nos próximos tri?",
+  "O ROE acima de 20% tem algo não recorrente (crédito tributário, venda de ativo, reversão)?",
+  "O que precisaria acontecer para esta ação ser uma armadilha de valor daqui a um ano?"
+ ]
+}

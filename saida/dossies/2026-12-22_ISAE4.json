@@ -1,0 +1,232 @@
+{
+ "schema": "vellus.dossie/1",
+ "data": "2026-12-22",
+ "ticker": "ISAE4",
+ "empresa": "ISA ENERGIA",
+ "setor": "transmissao",
+ "perfil": "pure play",
+ "rank": 4,
+ "nota": 47.1,
+ "confianca": "alta",
+ "quadrante": "OPORTUNIDADE",
+ "bate_cdi": false,
+ "retorno_implicito": 0.11256547963456413,
+ "pilares": {
+  "valor": {
+   "nota": 55.28569401697776,
+   "peso": 0.25,
+   "porque": "Spread DY − NTN-B 10 anos -0,7% (vs pares 50/100; histórico z -0,8); EV/EBITDA 7,19x (vs pares 72/100)"
+  },
+  "qualidade": {
+   "nota": 45.078235903502076,
+   "peso": 0.15,
+   "porque": "ROE 12 meses 13,2% (vs pares 17/100; histórico z -1,0); % transmissão (estimado) 90,1% (vs pares 83/100)"
+  },
+  "momento": {
+   "nota": 50.376984126984134,
+   "peso": 0.1,
+   "porque": "EBITDA IFRS 12m (R$) (cresc. 12m) +29,2% (vs pares 72/100); Lucro 12 meses (R$) (cresc. 12m) +0,7% (vs pares 31/100)"
+  },
+  "dividendo": {
+   "nota": 34.313259464999774,
+   "peso": 0.25,
+   "porque": "Cortes de dividendo (5 anos) 2,00 (vs pares 17/100); Anos pagando proventos (de 5) 4,00 (vs pares 6/100)"
+  },
+  "risco": {
+   "nota": 42.62691722149627,
+   "peso": 0.2,
+   "porque": "Dívida líquida / EBITDA 3,16x (vs pares 17/100; histórico z +2,3); Volatilidade 1 ano 27,1% (vs pares 72/100)"
+  },
+  "eventos": {
+   "nota": 86.53839775169882,
+   "peso": 0.05,
+   "porque": ""
+  }
+ },
+ "numeros_chave": [
+  {
+   "indicador": "ev_ebitda",
+   "nome": "EV/EBITDA",
+   "valor": 7.190120331723888,
+   "formato": "x",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.3333333333333333
+  },
+  {
+   "indicador": "dl_ebitda",
+   "nome": "Dívida líquida / EBITDA",
+   "valor": 3.164995377685745,
+   "formato": "x",
+   "delta_ano": 0.15355302809474924,
+   "z_hist": 2.298435015883994,
+   "percentil_pares": 0.8888888888888888
+  },
+  {
+   "indicador": "dy_12m",
+   "nome": "Dividend yield 12m (bruto)",
+   "valor": 0.06632923486867148,
+   "formato": "pct",
+   "delta_ano": -0.0530021013695275,
+   "z_hist": -0.5638767851442664,
+   "percentil_pares": 0.5555555555555556
+  },
+  {
+   "indicador": "spread_dy_ntnb",
+   "nome": "Spread DY − NTN-B 10 anos",
+   "valor": -0.006570765131328524,
+   "formato": "pct",
+   "delta_ano": -0.052502101369527515,
+   "z_hist": -0.8045110844603299,
+   "percentil_pares": 0.5555555555555556
+  },
+  {
+   "indicador": "margem_ebitda",
+   "nome": "Margem EBITDA IFRS",
+   "valor": 0.5091133448308235,
+   "formato": "pct",
+   "delta_ano": 0.04776252000035314,
+   "z_hist": -1.8939557468252375,
+   "percentil_pares": 0.5555555555555556
+  },
+  {
+   "indicador": "payout_caixa",
+   "nome": "Payout (caixa)",
+   "valor": 0.34935533864322765,
+   "formato": "pct",
+   "delta_ano": -0.10735265553645812,
+   "z_hist": -0.26302145187896137,
+   "percentil_pares": 0.125
+  },
+  {
+   "indicador": "custo_divida",
+   "nome": "Custo da dívida",
+   "valor": 0.12832074279370193,
+   "formato": "pct",
+   "delta_ano": -0.0013470078877319824,
+   "z_hist": 0.02402745525040507,
+   "percentil_pares": 0.4444444444444444
+  },
+  {
+   "indicador": "retorno_implicito",
+   "nome": "Retorno implícito",
+   "valor": 0.11256547963456413,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.5555555555555556
+  },
+  {
+   "indicador": "pct_transmissao",
+   "nome": "% transmissão (estimado)",
+   "valor": 0.9011849441027528,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.8888888888888888
+  },
+  {
+   "indicador": "momentum_12_1",
+   "nome": "Momentum 12−1",
+   "valor": 0.021326268690183614,
+   "formato": "pct",
+   "delta_ano": null,
+   "z_hist": null,
+   "percentil_pares": 0.4444444444444444
+  }
+ ],
+ "o_que_mudou": [],
+ "riscos": [
+  "Dívida líquida / EBITDA 3,16x (vs pares 17/100",
+  "histórico z +2,3)",
+  "Volatilidade 1 ano 27,1% (vs pares 72/100)",
+  "ISAE4: desdobramento/grupamento inferido pelo preço em 05/04/2019 (razão 4; não consta nos eventos da B3)"
+ ],
+ "eventos_recentes": [
+  {
+   "data": "2026-12-21",
+   "fonte": "Google News",
+   "resumo": "ISA Energia Brasil conclui linha de R$ 59,5 milhões para reforço elétrico no Vale do Paraíba (Brasil Inovador)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOR01BUDBHaXp2VHVMWUhMcXdZOUd3bGp1WTJneHdQVHVqcXRpVDBnMmJqSmt4N21TRXRORnhRdTJ1ci1mNWVZVVBnd0NLMEUtaWZEa3BuZ2ZabUI2WlJ0OXkwdmwtRWlhRUpWaFlPS1JsQjU3WDRrMloxbExZU0dVSUVZSEtSQk9Fc2N2dWxUd3kySmlWUGZIN2hzOVRLTWRhSGtsR1dOWDhYQVotOXBIZWI2eXRKSWdZbVN4WmhB?oc=5"
+  },
+  {
+   "data": "2026-12-21",
+   "fonte": "Google News",
+   "resumo": "Itaú amplia participação em preferenciais da ISA Energia (SpaceMoney)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNdURIb1VjM1NGTFdqSndkUEJJWFJ3Smp2OHpxVURNYkloRVNnNm93UEpvdWFkSnM3dlF6NmQ5U0FvWTQtUnlqUVpnTWJMMlFNTG1OTXBiMFhwTTc5VG1wbTN0UGVaSGtXRGpMWGdlU0pnaWhqN2EtaGVVQVMtdHNDT3NnQjlHaEFEYm1PekFCajllTEJL?oc=5"
+  },
+  {
+   "data": "2026-12-21",
+   "fonte": "Google News",
+   "resumo": "ISA Energia recebe autorização para iniciar obras do projeto de transmissão Itatiaia (TradingView)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFB5cWNDRXF0V1REc3VUakxjMXFnbWFkclRTSEJfRm1ocS1McFRqa3lnbXRCRzU1VlJnZmgzVTEybjJfNElOVng4OFRRNzlmTzFmUWtRNWxiU0J0SHhIeFhNcHlSeklHZU5raDViUGkzc01tRVhBUmRF?oc=5"
+  },
+  {
+   "data": "2026-12-21",
+   "fonte": "Google News",
+   "resumo": "ISA Energia (ISAE3) obtém licença de instalação para projeto Itatiaia (Visno Invest)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPdWhmcFZhcVJ4RTc4UHRYRHRfTFdwZ0lpNWQ1Y0pMQzlGbUR5Skdya1ZWcThmUFlhZUN2UGZZTDZOS0FrT1FabkNacEtLV0R4eUhlT05IY00tR3dKeXJfeG8zQW01VURvbWJULVh0TWdRZjBRbEF5Q25CcXZFeUxwb3BSczZiVnNtNTI4cG1fU0JoZzJJMkJpLVRTZFdPQjMzLUVGUUxoYlc?oc=5"
+  },
+  {
+   "data": "2026-12-21",
+   "fonte": "Google News",
+   "resumo": "Itaú Asset atinge 6% das preferenciais da ISA Energia (ISAE4) (Visno Invest)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQQVhYczQtNVc3WXFiVVJEMDdPdlVOcW1SR1lXTEZLeFZZdWJYN0ZIRUN1QVB2di1DTlVaOVk0dE1uQ0F2WG84emFHQzVDaTlGX1Nxb2lIT0FoSmlXU2Rac2UzcWRHNy16Ry1yQ0JlR3kyVmZNRzV4TWVTcERtdFhEV0otNmNXbWhCQkRoWkZ1czRldUh2N1BZeW56bWo?oc=5"
+  },
+  {
+   "data": "2026-12-21",
+   "fonte": "Google News",
+   "resumo": "ISA Energia pede aval para vender área à Casa dos Ventos para data center (BNamericas)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPdkhSOE1SZmx2dGw5VHkzZFJsRVNlOHBCcVlVa1ZXWjE1cHZCVktPVmVKc2s4QlZYclVIdHFMbEFfN25YQ2Y1b3BmQTFzWjB4ZmhJU2NreE5RXzY4QmRIY0dDdkVQeE85eDdudUF2XzE2ekFIUlFjSDM5YnhTUFhyWlF0ZDkwRGo0TG1CSTlqRHBRMV8tY0dJaGdRVF9Sei1OTm0xSVhKQmtOcHltN2dLRzln?oc=5"
+  },
+  {
+   "data": "2026-12-19",
+   "fonte": "Google News",
+   "resumo": "Petrobras paga dividendos na semana do Natal junto com Isa Energia e Enel; veja o calendário (Estadão)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOTUlaUDBZTHRGMGh2MzZPTEdGR0syMktBckgyOUZ3Sm82MkItTmF2eHBFOFJuajIwaDV4V0dTVmRBazlrcTFPcDJqamg2TndlcFNUQlhfZlhzb3lOcXNJcl95X3NBaHpybnVjbFZ5bWNRLVJCdzFIc0VHbklJNWNhc3d0TkhZbjJwUXNBN2pWN09UQjE3dnZXRmhhc29WZlUtQWZWM1VXMDBJTjVEUGEzQVJhSy1ES0NlT3R4SWVmVlExeHViMUtzekU4Z2JLRHZPbWNkb2VXamk4UU5QU1HSAeMBQVVfeXFMTUlFeUhiTW05Yml6X3B0NE1hZHFRQTRvVk52bTNpTVdtT3lnNGpOaU95aVF2U1VaZ3NaRmdhZVVicnQ2WVgtM0h5b2ZPcUpMRGxzdUJ5SmkyMTkweldBYXhTclRMQ1hwdzBFUGhZOW5GNktxZlhvZ19pMGJhVHB5MlgydUNzY1U4VGdCc0pLN25rTk9XRU1iQjJ1RkNUdW4zclY3a1pzZHNwVUNEdmc3OGRHaDBuZjFCbEs3WFlhbmF1NkpGX2NTZFRHem1pX3BDMGJGTFl6NU4wdWtid3BzTkQ5ZUk?oc=5"
+  },
+  {
+   "data": "2026-12-19",
+   "fonte": "Google News",
+   "resumo": "ISAE4: lucro dispara 246% no 3T26; o que explica o salto? (Acionista.com.br)",
+   "materialidade": 2,
+   "direcao": 1,
+   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOeWRwazRNbFktQThlVHRUNmJDZlBLVXdsSEpJMjdoLVJBNGJzZDRzalBwZnR6RnNIMnNLMmpPZFEzRl9wMzd3bVdQc0RLM2FvN25qbWtLazJqTGFWVGp3TjdkNlA0R1p6dUVQSG1ZUUtKY1pteThyelhRNUpPMVR1anpuS0JRdw?oc=5"
+  },
+  {
+   "data": "2026-12-17",
+   "fonte": "Google News",
+   "resumo": "ISA Energia propõe solução para evitar reforço de R$ 2,5 bi na transmissão (MegaWhat)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNMV9JaHVTS1diN3RkWjlXenA0QjRpMEZKNGQwQ3JhMHAzVkpxUlNCcnJNZk1pc1RkdmhFM2pnVVVlRTJVbklaZjlMYUxlYjc4OVBGaGdRY1JlVEVITXhoUC16cm1fVVpqSGlnUmczbkREY09JZlozM2FHeGtSeFktdGx3RzZoWjloT3hOdmdXaVdjNWE1YXhqMHYydVNIY1FXY29wUDQ5S3ZJMFY5?oc=5"
+  },
+  {
+   "data": "2026-12-17",
+   "fonte": "Google News",
+   "resumo": "Isa Energia investe R$ 131 mi em sistema elétrico no litoral paulista (CanalEnergia)",
+   "materialidade": 2,
+   "direcao": 0,
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOU0doZGUzNWN3RFZ5TnNSa0puVDRjNDI1aWw0RTctcnZOdnJPajV3V0w3RnlHOUs1SFJMNzgtZEFCRFhOUmVxMzZma0Zka28xZ1ZNMlJBMXZxTHM3TkdZRlBDa2hSV3Rvc2ZLN2RMYUNvbDktRi1XOUk2a09fNlRVRm9FZy1zQmtKRnQ5a2F6bnBPbUJ3RTRPUFJiX2VSaXpNVkg1eUtsQThmZWczOXA4?oc=5"
+  }
+ ],
+ "perguntas": [
+  "Algum projeto em construção está atrasado ou acima do orçamento? (o atraso é estrutural?)",
+  "Quais concessões vencem nos próximos 10 anos e qual a chance de renovação/relicitação?",
+  "O que precisaria acontecer para esta ação ser uma armadilha de valor daqui a um ano?"
+ ]
+}
